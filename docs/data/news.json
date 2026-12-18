@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T13:00:44Z",
-  "updated_at_jst": "2026/12/18 22:00 JST",
+  "updated_at": "2026-12-18T14:00:48Z",
+  "updated_at_jst": "2026/12/18 23:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 31,
@@ -98,7 +98,7 @@
   "category_counts": {
     "laboratory": 8,
     "group": 30,
-    "projects": 15,
+    "projects": 17,
     "funding": 1
   },
   "items": [
@@ -400,7 +400,8 @@
       ],
       "category_ids": [
         "group",
-        "laboratory"
+        "laboratory",
+        "projects"
       ]
     },
     {
@@ -549,7 +550,8 @@
       ],
       "category_ids": [
         "group",
-        "laboratory"
+        "laboratory",
+        "projects"
       ]
     },
     {
@@ -619,5 +621,6 @@
         "projects"
       ]
     }
-  ]
+  ],
+  "collection_status": "ok"
 }
