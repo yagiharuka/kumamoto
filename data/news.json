@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T07:38:47Z",
-  "updated_at_jst": "2026/12/18 16:38 JST",
+  "updated_at": "2026-12-18T08:19:59Z",
+  "updated_at_jst": "2026/12/18 17:19 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 3,
-  "source_count": 1,
+  "article_count": 30,
+  "source_count": 7,
   "tracked_sources": [
     {
       "id": "asahi",
@@ -59,7 +59,13 @@
     }
   ],
   "source_counts": {
-    "prtimes": 3
+    "chitose": 20,
+    "prtimes": 3,
+    "publisher-16207aa9c3aa": 1,
+    "publisher-9d4de74f5ffa": 3,
+    "publisher-6310137843d8": 1,
+    "publisher-dc2559a957e0": 1,
+    "publisher-6bafa94c7a88": 1
   },
   "tracked_categories": [
     {
@@ -84,12 +90,57 @@
     }
   ],
   "category_counts": {
-    "laboratory": 1,
-    "group": 3,
-    "projects": 2,
+    "laboratory": 7,
+    "group": 29,
+    "projects": 14,
     "funding": 0
   },
   "items": [
+    {
+      "id": "7d7629ae59c371445245",
+      "title": "Byokane (Malaysia) Sdn. Bhd.、神戸天然物化学株式会社がMATSURIに参画しました",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-12-01T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE4wNEJBMlRRcWhzRmRnOVQtb1dLZHlta0wyRzJCYTRnT3NyOWU5X3ZMb04xRlEyLVJfLS1LeC1aRkZxajd1LUQ5ZE5kWlk4ZUk?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "藻類・MATSURI"
+      ],
+      "category_ids": [
+        "group",
+        "projects"
+      ]
+    },
+    {
+      "id": "cf08533448983e3d871d",
+      "title": "「川崎CNブランド2026」に認定され、大賞を受賞しました",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-11-20T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9jbjduRy1qb1Z1LUVVejJ0TFNDRTlUUGZpYzhPcTBEWWFKVm1LRFBQbkpQTTE3ZHNvS0kzemZDVGRZQTkzQUo4SW5HVVlWNWs?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "130653b86ed23e90a4d2",
+      "title": "「ちとせアカデミー」の情報発信先について",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-11-13T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBoalFHT3FwdDFjNTJ5TXFzUWM0emdIUWs0R2FfazZ3MEc5WDNtRXV4Tjl5Rm5ZeXRvY3luTW5JUlNWdEd3QzVzcGNUNWJnaTA?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
     {
       "id": "2be5ba3c218e8a8cce4b",
       "title": "「光合成、しよう。」ISEKADO×ちとせグループ、微細藻類スピルリナを使ったボタニカル・ブリューTM「ちとせのセゾン」を11月11日に発売",
@@ -126,6 +177,39 @@
       ]
     },
     {
+      "id": "5e336185a236325a7dd8",
+      "title": "「光合成、しよう。」ISEKADO×ちとせグループ、微細藻類スピルリナを使ったボタニカル・ブリューTM「ちとせのセゾン ―みどり―」を11月11日に発売",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-11-04T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE43LUtDV3o2WldvZjhHN3B1LU9lYVAxSE44anFkTTFlN085TXJRdjROdDRvcE9uUlQybUtkODNyb01DZEVOcmtfNWNpaXAtM0U?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "藻類・MATSURI"
+      ],
+      "category_ids": [
+        "group",
+        "projects"
+      ]
+    },
+    {
+      "id": "b1b721426ab422a7613b",
+      "title": "ちとせ研究所、川崎に新技術開発拠点 28年3月に",
+      "source": "化学工業日報 電子版",
+      "source_id": "publisher-16207aa9c3aa",
+      "source_group": "その他の報道",
+      "published_at": "2026-10-23T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5XbmxwREJzWVVpbUFDaHhsb2JRNnJIc3JuV1lfSnFyWEtlNEJYZ1FldXV2X3lNWXJLdGo0T01hYUE0TTFtYzVLaGIzaWZzQUhDV09V?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "研究開発"
+      ],
+      "category_ids": [
+        "laboratory"
+      ]
+    },
+    {
       "id": "5423fb062a5843dd9358",
       "title": "「(仮称)南渡田北地区北側開発計画 研究棟B」に、ちとせ研究所が新たな中核技術開発拠点を開設",
       "source": "PR TIMES",
@@ -140,6 +224,373 @@
       "category_ids": [
         "group",
         "laboratory"
+      ]
+    },
+    {
+      "id": "050d2038d7cf68d180a8",
+      "title": "「(仮称)南渡田北地区北側開発計画 研究棟B」に、ちとせ研究所が新たな中核技術開発拠点を開設―川崎市南渡田からバイオものづくりの社会実装・市場共創を加速―",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-10-21T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1ZQWNtYU9BRjJZQVp4VG9MaU9FblhNVHdKRGtaekhnNElCWWxtT09oZ3dvek5uWWxac2JudXdaUTZobkNFQUxyTmY4b010Ync?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "バイオものづくり",
+        "研究開発"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory",
+        "projects"
+      ]
+    },
+    {
+      "id": "8ae2fcd8623b0ea18943",
+      "title": "藻類への「偏愛」をカードゲームに 広告会社FMXと共同制作した「藻ノマニア」を、ゲームマーケット2026秋で販売",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-10-13T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9JTzVTd3VtWTVkVHlFQmYxV1FRZTFuMklYa0dTQmxJSW9lTS1JeG9UZi03M0ZSaWFvdHhBbU5hcWlmQlpNMXVnTGctRXhFMGc?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "藻類・MATSURI",
+        "連携・採択"
+      ],
+      "category_ids": [
+        "group",
+        "projects"
+      ]
+    },
+    {
+      "id": "f0d0847d080c28f693fa",
+      "title": "【重要】コミュニティサイト「ちとせアカデミー」への不正アクセスによる個人情報流出可能性に関するお知らせとお詫び",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-10-09T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAtZV9rUDZRMmV3aWlvdjR1V3dpVzJjV0VEXzUxQnhOaVhwWDRJMjc1cUtGSWRBZkFNRG1COUJQUXlieFJ5ajNNMDVVdWlrZU0?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "618150b190804b86c8dd",
+      "title": "【10/7–9 登壇・出展・パートナリング】BioJapan 2026にて、ちとせの高生産性組換えタンパク質発現細胞株構築プラットフォームをご紹介します(ブース番号:B-19)",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-09-28T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBYdUREdDZtdjZtTHRtUlktZnduN2R5akVyMUtzdEtOekh3N1RGWndmLXNSRGowZms5eDF6MXlfMURKOUhWNmhxbnIxcndfQWc?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "生産・事業化"
+      ],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "c99b4ababb60616a006b",
+      "title": "【9/23登壇】BioProcess International (BPI) 2026にて、CHO-MK細胞を用いた高密度播種・高生産抗体培養技術を発表",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-09-17T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9qVEFSNVMxdkJyc1lUYjdiLTFFb0EwNUNhaTNNcUVSWUlwRFlCaVBaLWlPZmMxSW5CX19yTU5mOFR2X0dmV2ljM1g0Skx2dnM?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "研究開発",
+        "生産・事業化"
+      ],
+      "category_ids": [
+        "group",
+        "projects"
+      ]
+    },
+    {
+      "id": "c323795ee0d92688cb17",
+      "title": "横浜DeNAベイスターズ選手の活躍を支える「ちとせアカデミー」、ファン参加型キャンペーンを開催!無料の「腸と心のタイプ診断」と「会員登録」で、選手サイン入りグッズが抽選で10名様に当たる!",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-08-07T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE44aWRPYTBwcFhxVC1KcWVtOTY5UnE2ZVZXUmt4UWJYRnZ6YlRuWmFQR3FrS3JOaWdsdGZWUVQ4SmpvZGU3WHBnX1lPeU5ZdVk?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "b1de6ffaee22b3e14daa",
+      "title": "ちとせ研究所がAAV産生細胞株を樹立、AAV9ベクターの産生で完全粒子比率90%近くを達成",
+      "source": "日経バイオテクONLINE",
+      "source_id": "publisher-9d4de74f5ffa",
+      "source_group": "その他の報道",
+      "published_at": "2026-07-07T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9qRldEM21KczNSRlJneEhtVTh2MlMwQTdaSzJRTG01XzVyQ09DQzAxOXRzdHBzNktEQkRSb3h6dDFZVW9xaFdUVUFjRWRwbHdEMnhGZUpKUGw0V3l5QkJGVS1WUS1UZw?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "研究開発"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "b80f963a7cd6ee940d94",
+      "title": "ドイツ連邦ライナー大臣ら政府一行がちとせを訪問: 藻類が持つ経済・産業的ポテンシャルで認識一致、二国間協力のさらなる深化へ",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-06-30T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE14ZlBjWGdXYVNIR0dWdnVkOHNySC10X2tvREdiTnlXY0cyczdjMkh0MFJ2SmRmb1hSWXowcTBhRF9iQzlhWDFsUzBCb1FPWGs?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "藻類・MATSURI"
+      ],
+      "category_ids": [
+        "group",
+        "projects"
+      ]
+    },
+    {
+      "id": "ca06382a136ebadaa921",
+      "title": "ちとせ研究所、バイオ人材の現場感で細胞培養制御向けセンサーやAI制御技術を開発しサービス化へ",
+      "source": "日経バイオテクONLINE",
+      "source_id": "publisher-9d4de74f5ffa",
+      "source_group": "その他の報道",
+      "published_at": "2026-05-13T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5FdjZMUGMtOGpsVVktMUVqQUdiNzFoTjFiSVBrUV9hMDU4U09MMGNndTUwemdROFo3UXRyTFNjajItMWh0OGFuRDVSR0ROOTVVNGtIaU5XajhuWm53Vlk1X0ZDT252QQ?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "研究開発",
+        "生産・事業化"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "8ba81bb80f5df950e511",
+      "title": "ちとせ×JAXA、国際宇宙ステーションで宇宙用スピルリナ培養システムの実証実験を開始",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-05-07T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1Jbno2SXhlMUdReml0NVNwS3Nwdnl1eFEtOHdkMlZ0Ni1mY0RfRk9wWnFsR0J5MEQzVU9nTEJMUUQ2czNSdTFlZ2N2QXJFZXM?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "研究開発",
+        "生産・事業化"
+      ],
+      "category_ids": [
+        "group",
+        "projects"
+      ]
+    },
+    {
+      "id": "6dd69ab86459c92643eb",
+      "title": "2025年度最後のMATSURIイベント「MATSURIパートナー限定情報共有会『ともに広げるMATSURIのこれから』」を開催いたしました",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-03-18T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE15aVJiTUhacnZxUGd2c2NSTlBTMy1WOTFvZjU2RC10M2oydWl1cFlOVWsweUhhU3JqWFNfRmFES1o5Q0NWeTVBYnZMb3QxNWM?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "藻類・MATSURI"
+      ],
+      "category_ids": [
+        "group",
+        "projects"
+      ]
+    },
+    {
+      "id": "97a4265e25e2462430b8",
+      "title": "東南アジア4カ国の日本国大使館にて開催された「天皇誕生日祝賀レセプション」に参加いたしました",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-03-10T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1sVGVBcFdfRUVfaV9FVHNiSTROLXh3MHFHSTZ3T3lyUzdnTHpoVXdGcXZYY2tJWU8tSDVDQzMxSWFWczJKb3drMEZBRm1RWEU?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "26e11065ae9b626697a8",
+      "title": "「廃棄物処理」を「原料生産」へ。生物変換技術を複合実装した「C-BED」パイロット拠点構築を山梨県北杜市で開始 〜総額270億円規模のNEDO事業を通じ、未利用資源の価値化を実証〜",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-03-10T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0tSEhnTHBZbHRSbDNINUhJNV9ORHBLdGxab2pzLXNNM3JHS1pVdG1aRldzREdMclpzQ0g1bGF5aGFsUEZkYm83a29qVm15RG8?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "研究開発",
+        "生産・事業化"
+      ],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "0056434764065561bd67",
+      "title": "国産HAT細胞によるAAV製造プラットフォームの確立 ― 遺伝子治療の実用化と普及に向けた新たな一歩 ―",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-03-04T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE8wRXltYnZWYldIbldPbDFWckR6RmZPUkJyQkUwUFlMQkhiVUxGZW1NX2dvb00xUDN5bEdMSEJyUGVqTlNmRHBEUjZfOEJjOUU?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "e2f8a0f2eaaf23fb295f",
+      "title": "「藻の味噌汁~スピルリナ~」が全国発売へ!MATSURIから生まれた一杯が、2026年3月1日より店頭に",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-02-26T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1YQjEwT2ZFY0JqLTlZUUVaVFB1TDMtTjVXYmlJS0VVaVlRRGN1UWtISEhtSVQ2cDJiM2ZQeWxMSHVJTFlfQ1hod1o2RmhWWDg?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "藻類・MATSURI"
+      ],
+      "category_ids": [
+        "group",
+        "projects"
+      ]
+    },
+    {
+      "id": "0d8f002040fa12ea80f3",
+      "title": "微生物培養にAI導入、異業種9社連携 ちとせGが実用化主導",
+      "source": "NOVAIST",
+      "source_id": "publisher-6310137843d8",
+      "source_group": "その他の報道",
+      "published_at": "2026-02-16T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4zNWlUN3N0NGZMRUYwYTRTU3Nzd2psZjhFRmVobTJSOEw5VTVJSHhET0ItOHVTWFRYR20wYi00WnZqTXFMVGhvRGNBcmo2UmZtY2RXdDAzLXBVbF93ZzhUb2gxVVAwdw?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "連携・採択",
+        "生産・事業化"
+      ],
+      "category_ids": [
+        "group",
+        "projects"
+      ]
+    },
+    {
+      "id": "d5559ad6ba8db2fc20ae",
+      "title": "「データ駆動型バイオ生産」実用化へ、ちとせバイオなど10社が進めるプロジェクトの全容",
+      "source": "ニュースイッチ by 日刊工業新聞社",
+      "source_id": "publisher-dc2559a957e0",
+      "source_group": "その他の報道",
+      "published_at": "2026-02-13T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9aOWRlQlR3SGFlU0MyOVZ1QXAxNUFLVjkxblhuMHBubWRtbVYxV1VVX25ZWEo3UFp1QlVmWjU4WllsQQ?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "生産・事業化"
+      ],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "d2dce46c07e47a86ab6e",
+      "title": "東京大学とちとせ研究所、抗体医薬品製造プロセスのデジタル設計に新展開 ―自動化実験データをフル活用した培養工程の数理モデル構築―",
+      "source": "東京大学大学院工学系研究科",
+      "source_id": "publisher-6bafa94c7a88",
+      "source_group": "その他の報道",
+      "published_at": "2026-02-12T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBVNUZSSVJ4SDltOTFEQmdmWTFZOHNTNVlPbFB1aFdrN19pckdCT3VBQXRwWGRXNmYzX3RoTmV6bWRjVnVPX281T2FpcnJXUjVuV3FYOW9FczlaV1RnUU0w?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "研究開発",
+        "生産・事業化"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "6f3eb9f4eee605ac94e9",
+      "title": "東京大学とちとせ研究所、抗体医薬品製造プロセスのデジタル設計に新展開 ―自動化実験データをフル活用した培養工程の数理モデル構築―",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-02-12T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1lWFFocU9mbmRmdnVkMmozRVhRNnhQYWF6Qk0xYXh1elU5NXlMdWgzOEw0THA0bTFBSmRWcWxUTHh2QmtVQ2gxOXJzNnNldFE?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "研究開発",
+        "生産・事業化"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory",
+        "projects"
+      ]
+    },
+    {
+      "id": "094aa7c5cce99db83630",
+      "title": "ベトナムにChitose Agriculture Company Limitedを設立しました",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-02-05T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9zQmF2OE5ONDBPRXlRY2lKTnkxV3hOd1JqTnFneUlCcDhfekhEaUVvb1IzWDVDTXgxQ21teTVBMllUd0l1OWw3RTAwTG0zQTg?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "9bd7a17227359e8593a1",
+      "title": "ちとせグループ、エンジニアリング企業とAI駆動バイオ生産システム開発を手掛けるコンソ設立",
+      "source": "日経バイオテクONLINE",
+      "source_id": "publisher-9d4de74f5ffa",
+      "source_group": "その他の報道",
+      "published_at": "2026-01-20T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5wQlRRVWI4bndNX1Z0TzZPN1Q3UW1ZZFBKd1ZaTlJRbFM5N0NYaF9jemhZb01NQk5DUjZtNDRSSW53Ri1JZjVwRG4tNlBmdFNXWkNLOHRFTVl1M09mRkQzdW9Sak0yQQ?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "研究開発",
+        "生産・事業化"
+      ],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "db2299fb5ce352e255a4",
+      "title": "ちとせ×明治、AI培養制御で乳酸菌多糖の生産性を向上︎︎︎ ︎わずか11の学習データで最適条件を導出",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-01-07T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5qcnJDaWJoU0xaOG5GelZWZjN2NWNGeGREVUJkXzJYTC1zTFpoTjh3dVphMDB5N2xRb1Q1NUlCbVZXWFd2YkFDZ19hU2JHWmc?oc=5",
+      "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [
+        "生産・事業化"
+      ],
+      "category_ids": [
+        "group",
+        "projects"
       ]
     }
   ]
