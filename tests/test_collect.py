@@ -152,6 +152,41 @@ class ParsingTests(unittest.TestCase):
         self.assertIsNotNone(item)
         self.assertEqual(item["category_ids"], ["projects"])
 
+    def test_funding_reports_require_chitose_and_an_issue_term(self) -> None:
+        self.assertTrue(
+            collect.is_funding_report(
+                "ちとせ研究所に補助金返還を求める",
+                "不正受給を理由に交付決定を取り消した",
+            )
+        )
+        self.assertFalse(
+            collect.is_funding_report(
+                "別会社が補助金を不正受給",
+                "自治体が交付決定を取り消した",
+            )
+        )
+        self.assertFalse(
+            collect.is_funding_report(
+                "ちとせグループが研究成果を発表",
+                "微細藻類の培養技術を開発した",
+            )
+        )
+
+    def test_funding_item_gets_funding_category(self) -> None:
+        records = collect.parse_rss(
+            rss_item(
+                title="ちとせ研究所に補助金返還命令 - 時事通信",
+                description="不正受給を理由に交付決定を取り消した",
+            )
+        )
+        item = collect.to_item(
+            records[0],
+            datetime(2026, 7, 29, tzinfo=timezone.utc),
+            "funding",
+        )
+        self.assertIsNotNone(item)
+        self.assertEqual(item["category_ids"], ["funding"])
+
     def test_malformed_xml_raises(self) -> None:
         with self.assertRaises(collect.CollectionError):
             collect.parse_rss(b"<rss><broken>")
@@ -286,12 +321,14 @@ class StorageTests(unittest.TestCase):
     def test_snapshot_reports_thirty_minute_cadence(self) -> None:
         self.assertEqual(collect.empty_snapshot()["cadence_minutes"], 30)
 
-    def test_snapshot_lists_all_three_categories(self) -> None:
+    def test_snapshot_lists_all_categories(self) -> None:
         category_ids = [
             category["id"]
             for category in collect.empty_snapshot()["tracked_categories"]
         ]
-        self.assertEqual(category_ids, ["laboratory", "group", "projects"])
+        self.assertEqual(
+            category_ids, ["laboratory", "group", "projects", "funding"]
+        )
 
     def test_existing_items_are_migrated_to_laboratory_category(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

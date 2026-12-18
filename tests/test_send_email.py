@@ -25,6 +25,12 @@ class HourlyEmailTests(unittest.TestCase):
             "事業・プロジェクト",
         )
 
+    def test_category_text_supports_funding_articles(self) -> None:
+        self.assertEqual(
+            send_email.category_text({"category_ids": ["funding"]}),
+            "公的資金・不正受給",
+        )
+
     def test_formats_article_time_in_jst(self) -> None:
         self.assertEqual(
             send_email.format_jst("2026-07-28T15:00:00Z"),

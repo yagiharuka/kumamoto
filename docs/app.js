@@ -31,6 +31,11 @@
       name: "事業・プロジェクト",
       description: "MATSURI、微細藻類、バイオものづくり",
     },
+    {
+      id: "funding",
+      name: "公的資金・不正受給",
+      description: "不正受給、交付取消、補助金返還等",
+    },
   ];
 
   const state = {

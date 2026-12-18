@@ -25,6 +25,7 @@ CATEGORY_LABELS = {
     "laboratory": "ちとせ研究所",
     "group": "ちとせグループ",
     "projects": "事業・プロジェクト",
+    "funding": "公的資金・不正受給",
 }
 
 

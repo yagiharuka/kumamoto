@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T07:19:28Z",
-  "updated_at_jst": "2026/12/18 16:19 JST",
+  "updated_at": "2026-12-18T07:38:47Z",
+  "updated_at_jst": "2026/12/18 16:38 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 3,
@@ -76,12 +76,18 @@
       "id": "projects",
       "name": "事業・プロジェクト",
       "description": "MATSURI、微細藻類、バイオものづくり等の事業"
+    },
+    {
+      "id": "funding",
+      "name": "公的資金・不正受給",
+      "description": "不正受給、交付取消、補助金返還等に関する報道"
     }
   ],
   "category_counts": {
     "laboratory": 1,
     "group": 3,
-    "projects": 2
+    "projects": 2,
+    "funding": 0
   },
   "items": [
     {

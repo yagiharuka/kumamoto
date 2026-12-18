@@ -94,6 +94,17 @@ CATEGORIES = (
         ),
         'ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-01-01',
     ),
+    Category(
+        "funding",
+        "公的資金・不正受給",
+        "不正受給、交付取消、補助金返還等に関する報道",
+        (
+            '"ちとせ研究所" (不正受給 OR 補助金 OR 交付取消 OR 返還) after:2026-01-01',
+            'ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-01-01',
+            '"CHITOSE GROUP" (fraud OR subsidy OR repayment) after:2026-01-01',
+        ),
+        'ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-01-01',
+    ),
 )
 CATEGORIES_BY_ID = {category.id: category for category in CATEGORIES}
 
@@ -367,6 +378,19 @@ def is_project_report(title: str, description: str) -> bool:
     return has_project and has_chitose_organization_reference(combined)
 
 
+def is_funding_report(title: str, description: str) -> bool:
+    combined = normalize_text(f"{title} {description}")
+    has_funding_issue = bool(
+        re.search(
+            r"(不正受給|不適切受給|補助金(?:返還|不正|取消)|交付(?:取消|決定取消)|"
+            r"助成金(?:返還|不正)|公的資金|返還命令|fraud|subsidy|repayment)",
+            combined,
+            re.IGNORECASE,
+        )
+    )
+    return has_funding_issue and has_chitose_organization_reference(combined)
+
+
 def is_category_report(category_id: str, title: str, description: str) -> bool:
     if category_id == "laboratory":
         return is_laboratory_report(title, description)
@@ -374,6 +398,8 @@ def is_category_report(category_id: str, title: str, description: str) -> bool:
         return is_group_report(title, description)
     if category_id == "projects":
         return is_project_report(title, description)
+    if category_id == "funding":
+        return is_funding_report(title, description)
     return False
 
 
@@ -387,6 +413,8 @@ def focus_from_title(title: str) -> list[str]:
         (r"(連携|提携|共同|採択)", "連携・採択"),
         (r"(工場|プラント|生産|培養)", "生産・事業化"),
         (r"(脱炭素|サステナ|環境)", "サステナビリティ"),
+        (r"(不正受給|不適切受給|交付取消)", "不正受給・交付取消"),
+        (r"(補助金|助成金|公的資金|返還)", "公的資金"),
     )
     for pattern, label in rules:
         if re.search(pattern, title):

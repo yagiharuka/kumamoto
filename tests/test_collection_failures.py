@@ -96,7 +96,10 @@ class CollectionFailureTests(unittest.TestCase):
         detail = "query-a: CollectionError: RSS fetch failed (TimeoutError): "
         failure = collect.CollectionError("category unavailable", diagnostics=[detail])
         candidate = {"id": "kept"}
-        with patch("collect.collect_category", side_effect=[failure, ([candidate], []), ([], [])]):
+        with patch(
+            "collect.collect_category",
+            side_effect=[failure, ([candidate], []), ([], []), ([], [])],
+        ):
             candidates, warnings = collect.collect_candidates(self.now)
         self.assertEqual(candidates, [candidate])
         self.assertEqual(warnings, ["category unavailable", detail])
