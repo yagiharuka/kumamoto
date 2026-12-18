@@ -40,10 +40,20 @@ class OutletTests(unittest.TestCase):
             for alias in outlet.aliases:
                 self.assertEqual(collect.resolve_outlet(alias), outlet)
 
-    def test_unapproved_sources_are_rejected(self) -> None:
+    def test_unknown_sources_are_not_mapped_to_an_allowlisted_outlet(self) -> None:
         for label in ("TBS NEWS DIG", "Yahoo!ニュース", "北海道新聞", ""):
             self.assertIsNone(collect.resolve_outlet(label))
         self.assertIsNone(collect.resolve_outlet("時事通信を引用した別媒体"))
+
+    def test_unknown_nonempty_source_gets_stable_metadata(self) -> None:
+        first = collect.source_metadata("化学工業日報")
+        second = collect.source_metadata(" 化学工業日報 ")
+        self.assertEqual(first, second)
+        self.assertEqual(first[1:], ("化学工業日報", "その他の報道"))
+        self.assertTrue(first[0].startswith("publisher-"))
+
+    def test_empty_source_has_no_metadata(self) -> None:
+        self.assertIsNone(collect.source_metadata(""))
 
     def test_nhk_aliases_are_approved(self) -> None:
         for label in ("NHK", "NHK NEWS WEB", "NHKニュース"):
@@ -51,6 +61,11 @@ class OutletTests(unittest.TestCase):
             self.assertIsNotNone(outlet)
             self.assertEqual(outlet.id, "nhk")
             self.assertEqual(outlet.group, "公共放送")
+
+    def test_english_alias_matching_is_case_insensitive(self) -> None:
+        outlet = collect.resolve_outlet("CHITOSE Group")
+        self.assertIsNotNone(outlet)
+        self.assertEqual(outlet.id, "chitose")
 
 
 class ParsingTests(unittest.TestCase):
@@ -72,6 +87,37 @@ class ParsingTests(unittest.TestCase):
         records = collect.parse_rss(rss_item(source=""))
         self.assertIsNone(
             collect.to_item(records[0], datetime(2026, 7, 28, tzinfo=timezone.utc))
+        )
+
+    def test_relevant_article_from_specialist_media_is_accepted(self) -> None:
+        records = collect.parse_rss(
+            rss_item(
+                source="化学工業日報",
+                title="ちとせ研究所、川崎に新技術開発拠点 - 化学工業日報",
+                description="株式会社ちとせ研究所が研究開発拠点を開設する",
+            )
+        )
+        item = collect.to_item(
+            records[0], datetime(2026, 7, 28, tzinfo=timezone.utc)
+        )
+        self.assertIsNotNone(item)
+        self.assertEqual(item["source"], "化学工業日報")
+        self.assertEqual(item["source_group"], "その他の報道")
+
+    def test_non_article_landing_page_is_rejected(self) -> None:
+        records = collect.parse_rss(
+            rss_item(
+                source="CHITOSE Group",
+                title="News - CHITOSE Group",
+                description="ちとせグループのニュース一覧",
+            )
+        )
+        self.assertIsNone(
+            collect.to_item(
+                records[0],
+                datetime(2026, 7, 28, tzinfo=timezone.utc),
+                "group",
+            )
         )
 
     def test_dates_normalize_to_utc(self) -> None:
@@ -200,7 +246,7 @@ class ParsingTests(unittest.TestCase):
 
 
 class CollectionTests(unittest.TestCase):
-    def test_every_outlet_gets_a_targeted_search_each_cycle(self) -> None:
+    def test_every_discovery_domain_gets_a_targeted_search_each_cycle(self) -> None:
         broad_record = collect.parse_rss(
             rss_item(
                 source="毎日新聞",
@@ -214,16 +260,16 @@ class CollectionTests(unittest.TestCase):
             "collect.fetch_queries",
             side_effect=[
                 ([broad_record], [], len(category.broad_queries)),
-                ([], [], len(collect.OUTLETS)),
+                ([], [], len(collect.DISCOVERY_DOMAINS)),
             ],
         ) as mocked_fetch:
             collect.collect_category(category, now)
 
         targeted_queries = list(mocked_fetch.call_args_list[1].args[0])
-        self.assertEqual(len(targeted_queries), len(collect.OUTLETS))
-        for outlet in collect.OUTLETS:
+        self.assertEqual(len(targeted_queries), len(collect.DISCOVERY_DOMAINS))
+        for domain in collect.DISCOVERY_DOMAINS:
             self.assertIn(
-                f"{category.supplement_query} site:{outlet.domain}",
+                f"{category.supplement_query} site:{domain}",
                 targeted_queries,
             )
 
@@ -344,6 +390,19 @@ class StorageTests(unittest.TestCase):
 
             self.assertFalse(first_run)
             self.assertEqual(snapshot["items"][0]["category_ids"], ["laboratory"])
+
+    def test_non_article_landing_pages_are_removed_from_history(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "news.json"
+            helper = MergeTests()
+            helper.setUp()
+            payload = collect.empty_snapshot()
+            payload["items"] = [helper.item("old", title="News")]
+            path.write_text(collect.serialized(payload), encoding="utf-8")
+
+            snapshot, _ = collect.load_snapshot(path)
+
+            self.assertEqual(snapshot["items"], [])
 
 
 if __name__ == "__main__":

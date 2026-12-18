@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect strictly allow-listed coverage of CHITOSE GROUP.
+"""Collect verified coverage of CHITOSE GROUP.
 
 The collector uses Google News RSS only as a discovery index. It persists
 headlines, publisher attribution, publication time, and the article link; it
@@ -182,8 +182,29 @@ OUTLETS = (
     ),
 )
 
+# Google News ranks and caps broad searches. These domains get an additional
+# targeted query so specialist media and primary-source announcements are not
+# crowded out by higher-authority general news sites.
+DISCOVERY_DOMAINS = tuple(
+    dict.fromkeys(
+        [outlet.domain for outlet in OUTLETS]
+        + [
+            "news.yahoo.co.jp",
+            "toyokeizai.net",
+            "diamond.jp",
+            "chemicaldaily.co.jp",
+            "bio.nikkeibp.co.jp",
+            "chitose-bio.com",
+            "nedo.go.jp",
+            "meti.go.jp",
+            "jst.go.jp",
+            "u-tokyo.ac.jp",
+        ]
+    )
+)
+
 OUTLETS_BY_ALIAS = {
-    unicodedata.normalize("NFKC", alias).strip(): outlet
+    unicodedata.normalize("NFKC", alias).strip().casefold(): outlet
     for outlet in OUTLETS
     for alias in outlet.aliases
 }
@@ -311,7 +332,19 @@ def parse_rss(payload: bytes) -> list[dict[str, str]]:
 
 
 def resolve_outlet(source_label: str) -> Outlet | None:
-    return OUTLETS_BY_ALIAS.get(normalize_text(source_label))
+    return OUTLETS_BY_ALIAS.get(normalize_text(source_label).casefold())
+
+
+def source_metadata(source_label: str) -> tuple[str, str, str] | None:
+    """Return a stable id, display name and group for a Google News publisher."""
+    normalized = normalize_text(source_label)
+    if not normalized:
+        return None
+    outlet = resolve_outlet(normalized)
+    if outlet:
+        return outlet.id, outlet.name, outlet.group
+    digest = hashlib.sha256(normalized.lower().encode("utf-8")).hexdigest()[:12]
+    return f"publisher-{digest}", normalized, "その他の報道"
 
 
 def clean_title(raw_title: str, source_label: str) -> str:
@@ -320,6 +353,17 @@ def clean_title(raw_title: str, source_label: str) -> str:
     if title.endswith(suffix):
         title = title[: -len(suffix)]
     return normalize_text(title)
+
+
+NON_ARTICLE_TITLES = {
+    "news",
+    "概要 | chitose cell line development service",
+    "菌株開発サービス | strain development service",
+}
+
+
+def is_article_title(title: str) -> bool:
+    return normalize_text(title).casefold() not in NON_ARTICLE_TITLES
 
 
 def parse_published_at(value: str) -> datetime | None:
@@ -432,15 +476,16 @@ def to_item(
     category_id: str = "laboratory",
 ) -> dict[str, Any] | None:
     source_label = record["source"]
-    outlet = resolve_outlet(source_label)
+    source = source_metadata(source_label)
     published = parse_published_at(record["pub_date"])
     link = record["link"].strip()
     title = clean_title(record["title"], source_label)
     parsed_link = urlsplit(link)
 
     if (
-        not outlet
+        not source
         or not title
+        or not is_article_title(title)
         or not published
         or published < COVERAGE_START
         or parsed_link.scheme not in {"http", "https"}
@@ -449,14 +494,16 @@ def to_item(
     ):
         return None
 
+    source_id, source_name, source_group = source
+
     identity = record["guid"] or normalize_url(link)
     article_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:20]
     return {
         "id": article_id,
         "title": title,
-        "source": outlet.name,
-        "source_id": outlet.id,
-        "source_group": outlet.group,
+        "source": source_name,
+        "source_id": source_id,
+        "source_group": source_group,
         "published_at": iso_utc(published),
         "url": link,
         "first_seen": iso_utc(seen_at),
@@ -515,8 +562,8 @@ def collect_category(
     # results are ranked and capped, so relying on them alone can make a second
     # article from the same publisher appear several hours late.
     supplements = [
-        f"{category.supplement_query} site:{outlet.domain}"
-        for outlet in OUTLETS
+        f"{category.supplement_query} site:{domain}"
+        for domain in DISCOVERY_DOMAINS
     ]
     supplemental_records, supplemental_warnings, _ = fetch_queries(supplements)
     warnings.extend(supplemental_warnings)
@@ -610,12 +657,17 @@ def load_snapshot(path: Path = ARCHIVE_PATH) -> tuple[dict[str, Any], bool]:
         raise CollectionError("existing history has an unsupported schema")
     if snapshot.get("query") != QUERY_LABEL:
         return empty_snapshot(), True
+    retained_items = []
     for item in snapshot["items"]:
         if not isinstance(item, dict) or not REQUIRED_ITEM_KEYS.issubset(item):
             raise CollectionError("existing history contains an invalid item")
+        if not is_article_title(str(item.get("title", ""))):
+            continue
         category_ids = item.get("category_ids")
         if not isinstance(category_ids, list) or not category_ids:
             item["category_ids"] = ["laboratory"]
+        retained_items.append(item)
+    snapshot["items"] = retained_items
     return snapshot, False
 
 
