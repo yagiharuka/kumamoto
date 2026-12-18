@@ -42,7 +42,7 @@ def fallback_is_needed(
     schedule: str | None = None,
     trigger: str | None = None,
 ) -> bool:
-    if event_name == "schedule" and schedule in ("0 * * * *", "30 * * * *"):
+    if event_name == "schedule" and schedule in ("13 * * * *", "43 * * * *"):
         return True
     if event_name == "workflow_dispatch" and trigger == "cloudflare-cron":
         if updated_at is None:
@@ -124,7 +124,7 @@ def main() -> int:
             print(f"Cloudflare primary slot is already covered ({target.isoformat()}); duplicate is skipped.")
     elif event_name != "schedule":
         print("Primary or manual trigger: collection will run.")
-    elif schedule in ("0 * * * *", "30 * * * *"):
+    elif schedule in ("13 * * * *", "43 * * * *"):
         print("Scheduled primary collection will run.")
     elif should_run:
         target_text = "unknown" if target is None else target.isoformat()

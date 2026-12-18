@@ -5,7 +5,7 @@
 バイオものづくり等の事業、不正受給・補助金返還等に関する報道を集約するサイトです。
 
 - 公開ページ: <https://yagiharuka.github.io/kumamoto/>
-- 更新: GitHub Actionsから毎時00分・30分（Cloudflare Cronは補助経路）
+- 更新: GitHub Actionsから毎時13分・43分（30分間隔、Cloudflare Cronは補助経路）
 - カテゴリ: ちとせ研究所、ちとせグループ、事業・プロジェクト、公的資金・不正受給
 - 対象: Google Newsで確認できる報道・業界紙・プレスリリース・公式発表
 - 掲載内容: 見出し、媒体名、公開時刻、元記事リンクのみ
@@ -15,7 +15,7 @@
 保存します。主要媒体に加えて業界紙、Yahoo!ニュース、ちとせ公式、NEDO等を
 媒体別にも検索し、同名の地名・人名・別組織は除外します。
 
-GitHub Actionsが毎時00分・30分に直接更新します。Cloudflare Workerは
+GitHub Actionsが毎時13分・43分に直接更新します。Cloudflare Workerは
 手動更新と予備の起動経路として残していますが、定期更新はCloudflareの
 GitHubトークンに依存しません。RSSが全面的に応答しない場合は、間隔を空けて
 最大3回再試行します。

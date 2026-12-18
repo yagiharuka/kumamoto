@@ -124,7 +124,7 @@ class FallbackGuardTests(unittest.TestCase):
         )
 
     def test_primary_half_hour_schedules_always_run(self) -> None:
-        for schedule in ("0 * * * *", "30 * * * *"):
+        for schedule in ("13 * * * *", "43 * * * *"):
             with self.subTest(schedule=schedule):
                 self.assertTrue(
                     fallback_guard.fallback_is_needed(
@@ -154,7 +154,7 @@ class TriggerGateTests(unittest.TestCase):
                     load.assert_not_called()
 
     def test_scheduled_triggers_are_enabled(self) -> None:
-        for schedule in ("0 * * * *", "30 * * * *", "10 * * * *", "40 * * * *"):
+        for schedule in ("13 * * * *", "43 * * * *", "10 * * * *", "40 * * * *"):
             with self.subTest(schedule=schedule):
                 env = {
                     "FALLBACK_EVENT_NAME": "schedule",
