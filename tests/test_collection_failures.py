@@ -99,7 +99,7 @@ class CollectionFailureTests(unittest.TestCase):
         with patch(
             "collect.collect_category",
             side_effect=[failure, ([candidate], []), ([], []), ([], [])],
-        ):
+        ), patch("collect.collect_nedo_candidates", return_value=([], [])):
             candidates, warnings = collect.collect_candidates(self.now)
         self.assertEqual(candidates, [candidate])
         self.assertEqual(warnings, ["category unavailable", detail])

@@ -244,6 +244,28 @@ class ParsingTests(unittest.TestCase):
         self.assertIn("ceid=JP%3Aja", url)
         self.assertIn("%E3%81%A1%E3%81%A8%E3%81%9B", url)
 
+    def test_nedo_index_parser_reads_dated_news_links(self) -> None:
+        payload = b'''<ul><li><time datetime="2026-12-18">date</time>
+        <a href="/news/other/example.html">Funding action announced</a></li></ul>'''
+        self.assertEqual(
+            collect.parse_nedo_index(payload),
+            [
+                (
+                    "2026-12-18",
+                    "/news/other/example.html",
+                    "Funding action announced",
+                )
+            ],
+        )
+
+    def test_nedo_funding_action_is_relevant(self) -> None:
+        self.assertTrue(
+            collect.is_funding_report(
+                "補助金交付等の停止及び契約に係る指名停止措置",
+                "株式会社ちとせ研究所による虚偽の報告を確認し、委託費約89億円の返還を請求した",
+            )
+        )
+
 
 class CollectionTests(unittest.TestCase):
     def test_every_discovery_domain_gets_a_targeted_search_each_cycle(self) -> None:
@@ -272,6 +294,23 @@ class CollectionTests(unittest.TestCase):
                 f"{category.supplement_query} site:{domain}",
                 targeted_queries,
             )
+
+    def test_nedo_direct_page_becomes_a_funding_candidate(self) -> None:
+        index = '''<time datetime="2026-12-18">2026</time>
+        <a href="/news/other/example.html">補助金交付等の停止及び契約に係る指名停止措置</a>'''.encode()
+        detail = "株式会社ちとせ研究所が虚偽の報告を行い、委託費約89億円の返還を請求した"
+        with patch("collect.fetch_bytes", side_effect=[index, detail.encode()]):
+            candidates, warnings = collect.collect_nedo_candidates(
+                datetime(2026, 12, 18, tzinfo=timezone.utc)
+            )
+        self.assertEqual(warnings, [])
+        funding = [item for item in candidates if "funding" in item["category_ids"]]
+        self.assertEqual(len(funding), 1)
+        self.assertEqual(funding[0]["source"], "NEDO")
+        self.assertEqual(
+            funding[0]["url"],
+            "https://www.nedo.go.jp/news/other/example.html",
+        )
 
 
 class MergeTests(unittest.TestCase):

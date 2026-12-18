@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T08:19:59Z",
-  "updated_at_jst": "2026/12/18 17:19 JST",
+  "updated_at": "2026-12-18T08:36:04Z",
+  "updated_at_jst": "2026/12/18 17:36 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 30,
-  "source_count": 7,
+  "article_count": 31,
+  "source_count": 8,
   "tracked_sources": [
     {
       "id": "asahi",
@@ -48,6 +48,11 @@
       "group": "通信社"
     },
     {
+      "id": "nedo",
+      "name": "NEDO",
+      "group": "公式発表"
+    },
+    {
       "id": "prtimes",
       "name": "PR TIMES",
       "group": "プレスリリース"
@@ -59,6 +64,7 @@
     }
   ],
   "source_counts": {
+    "nedo": 1,
     "chitose": 20,
     "prtimes": 3,
     "publisher-16207aa9c3aa": 1,
@@ -90,12 +96,32 @@
     }
   ],
   "category_counts": {
-    "laboratory": 7,
-    "group": 29,
-    "projects": 14,
-    "funding": 0
+    "laboratory": 8,
+    "group": 30,
+    "projects": 15,
+    "funding": 1
   },
   "items": [
+    {
+      "id": "e725fce0228b3e08f6a5",
+      "title": "補助金交付等の停止及び契約に係る指名停止措置並びに民事再生手続開始の申立てについて",
+      "source": "NEDO",
+      "source_id": "nedo",
+      "source_group": "公式発表",
+      "published_at": "2026-12-17T15:00:00Z",
+      "url": "https://www.nedo.go.jp/news/other/ZZKH_100135.html",
+      "first_seen": "2026-12-18T08:34:43Z",
+      "focus": [
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory",
+        "projects"
+      ]
+    },
     {
       "id": "7d7629ae59c371445245",
       "title": "Byokane (Malaysia) Sdn. Bhd.、神戸天然物化学株式会社がMATSURIに参画しました",

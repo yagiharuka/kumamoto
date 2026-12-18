@@ -20,11 +20,12 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
+from email.utils import format_datetime, parsedate_to_datetime
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Iterable
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
@@ -41,6 +42,7 @@ REQUEST_TIMEOUT_SECONDS = 18
 RETRY_DELAYS_SECONDS = (1, 3)
 USER_AGENT = "ChitoseNewsWatch/1.0 (+https://github.com/yagiharuka/kumamoto)"
 GOOGLE_NEWS_RSS = "https://news.google.com/rss/search"
+NEDO_NEWS_INDEX = "https://www.nedo.go.jp/news/index.html"
 QUERY_LABEL = "ちとせ研究所・ちとせグループ（CHITOSE GROUP）"
 
 
@@ -165,6 +167,16 @@ OUTLETS = (
         "通信社",
         ("共同通信", "共同通信社"),
         "kyodonews.jp",
+    ),
+    Outlet(
+        "nedo",
+        "NEDO",
+        "公式発表",
+        (
+            "NEDO",
+            "国立研究開発法人新エネルギー・産業技術総合開発機構",
+        ),
+        "nedo.go.jp",
     ),
     Outlet(
         "prtimes",
@@ -331,6 +343,125 @@ def parse_rss(payload: bytes) -> list[dict[str, str]]:
     return records
 
 
+class NedoIndexParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.current_date = ""
+        self.current_link = ""
+        self.link_text: list[str] = []
+        self.entries: list[tuple[str, str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        if tag == "time" and values.get("datetime"):
+            self.current_date = values["datetime"] or ""
+        elif (
+            tag == "a"
+            and self.current_date
+            and (values.get("href") or "").startswith("/news/")
+        ):
+            self.current_link = values["href"] or ""
+            self.link_text = []
+
+    def handle_data(self, data: str) -> None:
+        if self.current_link:
+            self.link_text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self.current_link:
+            title = normalize_text(" ".join(self.link_text))
+            if title:
+                self.entries.append((self.current_date, self.current_link, title))
+            self.current_date = ""
+            self.current_link = ""
+            self.link_text = []
+
+
+class VisibleTextParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.hidden_depth = 0
+        self.parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in {"script", "style", "noscript"}:
+            self.hidden_depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in {"script", "style", "noscript"} and self.hidden_depth:
+            self.hidden_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if not self.hidden_depth:
+            self.parts.append(data)
+
+
+NEDO_TITLE_HINT = re.compile(
+    r"(ちとせ|バイオ|微細藻類|藻類|補助金|委託費|契約|指名停止|"
+    r"不正|虚偽|返還|民事再生)",
+    re.IGNORECASE,
+)
+
+
+def parse_nedo_index(payload: bytes) -> list[tuple[str, str, str]]:
+    parser = NedoIndexParser()
+    parser.feed(payload.decode("utf-8"))
+    return list(dict.fromkeys(parser.entries))
+
+
+def html_visible_text(payload: bytes) -> str:
+    parser = VisibleTextParser()
+    parser.feed(payload.decode("utf-8"))
+    return normalize_text(" ".join(parser.parts))
+
+
+def fetch_nedo_record(entry: tuple[str, str, str]) -> dict[str, str]:
+    date_value, relative_link, title = entry
+    link = urljoin(NEDO_NEWS_INDEX, relative_link)
+    page_text = html_visible_text(fetch_bytes(link))
+    published = datetime.fromisoformat(date_value).replace(
+        tzinfo=__import__("zoneinfo").ZoneInfo("Asia/Tokyo")
+    )
+    return {
+        "title": title,
+        "link": link,
+        "guid": link,
+        "pub_date": format_datetime(published),
+        "source": "NEDO",
+        "description": page_text,
+    }
+
+
+def collect_nedo_candidates(
+    now: datetime,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    entries = [
+        entry
+        for entry in parse_nedo_index(fetch_bytes(NEDO_NEWS_INDEX))
+        if NEDO_TITLE_HINT.search(entry[2])
+    ]
+    records: list[dict[str, str]] = []
+    warnings: list[str] = []
+    with ThreadPoolExecutor(max_workers=min(6, len(entries) or 1)) as executor:
+        futures = {executor.submit(fetch_nedo_record, entry): entry for entry in entries}
+        for future in as_completed(futures):
+            entry = futures[future]
+            try:
+                records.append(future.result())
+            except Exception as error:
+                warnings.append(
+                    f"NEDO {entry[1]}: {type(error).__name__}: {error}"
+                )
+
+    candidates: list[dict[str, Any]] = []
+    for record in records:
+        for category in CATEGORIES:
+            item = to_item(record, now, category.id)
+            if item is not None:
+                candidates.append(item)
+    return candidates, warnings
+
+
 def resolve_outlet(source_label: str) -> Outlet | None:
     return OUTLETS_BY_ALIAS.get(normalize_text(source_label).casefold())
 
@@ -427,7 +558,9 @@ def is_funding_report(title: str, description: str) -> bool:
     has_funding_issue = bool(
         re.search(
             r"(不正受給|不適切受給|補助金(?:返還|不正|取消)|交付(?:取消|決定取消)|"
-            r"助成金(?:返還|不正)|公的資金|返還命令|fraud|subsidy|repayment)",
+            r"助成金(?:返還|不正)|公的資金|返還命令|委託費(?:約[0-9億万]+)?(?:の)?返還|"
+            r"補助金交付等の停止|指名停止|虚偽(?:の)?(?:報告|請求)|民事再生|"
+            r"fraud|subsidy|repayment)",
             combined,
             re.IGNORECASE,
         )
@@ -458,7 +591,8 @@ def focus_from_title(title: str) -> list[str]:
         (r"(工場|プラント|生産|培養)", "生産・事業化"),
         (r"(脱炭素|サステナ|環境)", "サステナビリティ"),
         (r"(不正受給|不適切受給|交付取消)", "不正受給・交付取消"),
-        (r"(補助金|助成金|公的資金|返還)", "公的資金"),
+        (r"(補助金|助成金|公的資金|委託費|返還)", "公的資金"),
+        (r"(虚偽|指名停止|民事再生)", "措置・再生手続"),
     )
     for pattern, label in rules:
         if re.search(pattern, title):
@@ -594,6 +728,13 @@ def collect_candidates(now: datetime) -> tuple[list[dict[str, Any]], list[str]]:
         warnings.extend(category_warnings)
     if successful_categories == 0:
         raise CollectionError("all category RSS queries failed", diagnostics=warnings)
+    try:
+        nedo_candidates, nedo_warnings = collect_nedo_candidates(now)
+    except Exception as error:
+        warnings.append(f"NEDO direct: {type(error).__name__}: {error}")
+    else:
+        candidates.extend(nedo_candidates)
+        warnings.extend(nedo_warnings)
     return candidates, warnings
 
 
