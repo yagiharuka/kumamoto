@@ -7,8 +7,8 @@ on:
       - "docs/**"
       - ".github/workflows/update.yml"
   schedule:
-    - cron: "10 * * * *"
-    - cron: "40 * * * *"
+    - cron: "0 * * * *"
+    - cron: "30 * * * *"
   workflow_dispatch:
     inputs:
       send_email:
@@ -56,7 +56,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   collect:
-    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.trigger == 'manual' || inputs.trigger == 'website')) }}
+    if: ${{ github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-collection]')) || (github.event_name == 'workflow_dispatch' && (inputs.trigger == 'manual' || inputs.trigger == 'website' || inputs.trigger == 'cloudflare-cron')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     outputs:
@@ -109,7 +109,7 @@ jobs:
           ${{ always() &&
               steps.fallback_guard.outputs.should_run == 'true' &&
               ((github.event_name == 'workflow_dispatch' && inputs.send_email) ||
-               (github.event_name == 'schedule' && github.event.schedule == '10 * * * *')) }}
+               (github.event_name == 'schedule' && github.event.schedule == '0 * * * *')) }}
         continue-on-error: true
         env:
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}

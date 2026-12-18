@@ -123,12 +123,19 @@ class FallbackGuardTests(unittest.TestCase):
             )
         )
 
+    def test_primary_half_hour_schedules_always_run(self) -> None:
+        for schedule in ("0 * * * *", "30 * * * *"):
+            with self.subTest(schedule=schedule):
+                self.assertTrue(
+                    fallback_guard.fallback_is_needed(
+                        "schedule", self.now, self.now, schedule
+                    )
+                )
+
 
 class TriggerGateTests(unittest.TestCase):
     def test_unsupported_triggers_skip_without_reading_data(self) -> None:
         cases = [
-            ("push", "", ""),
-            ("workflow_dispatch", "cloudflare-cron", ""),
             ("workflow_dispatch", "unknown", ""),
         ]
         for event, trigger, schedule in cases:
@@ -147,7 +154,7 @@ class TriggerGateTests(unittest.TestCase):
                     load.assert_not_called()
 
     def test_scheduled_triggers_are_enabled(self) -> None:
-        for schedule in ("10 * * * *", "40 * * * *"):
+        for schedule in ("0 * * * *", "30 * * * *", "10 * * * *", "40 * * * *"):
             with self.subTest(schedule=schedule):
                 env = {
                     "FALLBACK_EVENT_NAME": "schedule",
@@ -161,7 +168,7 @@ class TriggerGateTests(unittest.TestCase):
                     output.assert_called_once_with(True)
 
     def test_explicit_manual_and_website_triggers_remain_available(self) -> None:
-        for trigger in (None, "", "manual", "website"):
+        for trigger in (None, "", "manual", "website", "cloudflare-cron"):
             with self.subTest(trigger=trigger):
                 env = {"FALLBACK_EVENT_NAME": "workflow_dispatch"}
                 if trigger is not None:
@@ -172,6 +179,15 @@ class TriggerGateTests(unittest.TestCase):
                      mock.patch("builtins.print"):
                     self.assertEqual(fallback_guard.main(), 0)
                     output.assert_called_once_with(True)
+
+    def test_explicit_push_trigger_is_enabled(self) -> None:
+        env = {"FALLBACK_EVENT_NAME": "push"}
+        with mock.patch.dict(os.environ, env, clear=True), \
+             mock.patch.object(fallback_guard, "write_output") as output, \
+             mock.patch.object(fallback_guard, "load_updated_at", return_value=None), \
+             mock.patch("builtins.print"):
+            self.assertEqual(fallback_guard.main(), 0)
+            output.assert_called_once_with(True)
 
 
 if __name__ == "__main__":

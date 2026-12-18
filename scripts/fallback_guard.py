@@ -42,6 +42,8 @@ def fallback_is_needed(
     schedule: str | None = None,
     trigger: str | None = None,
 ) -> bool:
+    if event_name == "schedule" and schedule in ("0 * * * *", "30 * * * *"):
+        return True
     if event_name == "workflow_dispatch" and trigger == "cloudflare-cron":
         if updated_at is None:
             return True
@@ -97,9 +99,9 @@ def main() -> int:
     event_name = os.environ.get("FALLBACK_EVENT_NAME", "workflow_dispatch")
     schedule = os.environ.get("FALLBACK_SCHEDULE")
     trigger = os.environ.get("FALLBACK_TRIGGER")
-    if event_name not in ("schedule", "workflow_dispatch") or (
+    if event_name not in ("schedule", "workflow_dispatch", "push") or (
         event_name == "workflow_dispatch"
-        and trigger not in (None, "", "manual", "website")
+        and trigger not in (None, "", "manual", "website", "cloudflare-cron")
     ):
         write_output(False)
         print("Unsupported collection trigger; skipping this run.")
@@ -122,6 +124,8 @@ def main() -> int:
             print(f"Cloudflare primary slot is already covered ({target.isoformat()}); duplicate is skipped.")
     elif event_name != "schedule":
         print("Primary or manual trigger: collection will run.")
+    elif schedule in ("0 * * * *", "30 * * * *"):
+        print("Scheduled primary collection will run.")
     elif should_run:
         target_text = "unknown" if target is None else target.isoformat()
         print(f"Target primary slot is missing ({target_text}); fallback will run.")
