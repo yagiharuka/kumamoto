@@ -1,4 +1,4 @@
-# Kumamoto news trigger
+# CHITOSE news trigger
 
 Cloudflare Worker that starts the GitHub Actions collection workflow:
 

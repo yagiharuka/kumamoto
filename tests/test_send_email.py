@@ -13,16 +13,16 @@ import send_email  # noqa: E402
 
 
 class HourlyEmailTests(unittest.TestCase):
-    def test_category_text_supports_power_articles(self) -> None:
+    def test_category_text_supports_group_articles(self) -> None:
         self.assertEqual(
-            send_email.category_text({"category_ids": ["power"]}),
-            "停電・電源車",
+            send_email.category_text({"category_ids": ["group"]}),
+            "ちとせグループ",
         )
 
-    def test_category_text_supports_paper_mill_articles(self) -> None:
+    def test_category_text_supports_project_articles(self) -> None:
         self.assertEqual(
-            send_email.category_text({"category_ids": ["paper"]}),
-            "日本製紙・八代工場",
+            send_email.category_text({"category_ids": ["projects"]}),
+            "事業・プロジェクト",
         )
 
     def test_formats_article_time_in_jst(self) -> None:
@@ -92,11 +92,11 @@ class HourlyEmailTests(unittest.TestCase):
     def test_email_groups_all_categories_and_does_not_truncate(self) -> None:
         items = []
         for index in range(30):
-            category_id = "aeon"
+            category_id = "laboratory"
             if index == 28:
-                category_id = "power"
+                category_id = "group"
             elif index == 29:
-                category_id = "paper"
+                category_id = "projects"
             items.append(
                 {
                     "category_ids": [category_id],
@@ -120,11 +120,11 @@ class HourlyEmailTests(unittest.TestCase):
         )
         body = message.get_content()
 
-        self.assertIn("【熊本イオン報道】", str(message["Subject"]))
-        self.assertIn("■ イオン爆発（28件）", body)
-        self.assertIn("■ 停電・電源車（1件）", body)
-        self.assertIn("■ 日本製紙・八代工場（1件）", body)
-        self.assertIn("30. [日本製紙・八代工場｜NHK] 記事30", body)
+        self.assertIn("【ちとせ報道】", str(message["Subject"]))
+        self.assertIn("■ ちとせ研究所（28件）", body)
+        self.assertIn("■ ちとせグループ（1件）", body)
+        self.assertIn("■ 事業・プロジェクト（1件）", body)
+        self.assertIn("30. [事業・プロジェクト｜NHK] 記事30", body)
         self.assertNotIn("ほか 5件", body)
 
 

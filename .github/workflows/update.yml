@@ -1,4 +1,4 @@
-name: Update Kumamoto AEON Watch
+name: Update CHITOSE News Watch
 
 on:
   workflow_dispatch:
@@ -20,7 +20,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: kumamoto-aeon-update
+  group: chitose-news-update
   cancel-in-progress: false
 
 jobs:

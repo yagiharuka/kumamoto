@@ -87,7 +87,10 @@ class CollectionFailureTests(unittest.TestCase):
             self.assertIn(category.name, diagnostics)
             for query in category.broad_queries:
                 self.assertIn(query, diagnostics)
-        self.assertEqual(diagnostics.count("HTTP Error 429"), 6)
+        self.assertEqual(
+            diagnostics.count("HTTP Error 429"),
+            sum(len(category.broad_queries) for category in collect.CATEGORIES),
+        )
 
     def test_partial_outage_retains_diagnostics_without_losing_successes(self) -> None:
         detail = "query-a: CollectionError: RSS fetch failed (TimeoutError): "
@@ -129,7 +132,11 @@ class CollectionFailureTests(unittest.TestCase):
             failure_result = json.loads(result.read_text(encoding="utf-8"))
             self.assertEqual(failure_result["status"], "failed")
             self.assertEqual(failure_result["error"], "all category RSS queries failed")
-            self.assertEqual(len(failure_result["warnings"]), 9)
+            self.assertEqual(
+                len(failure_result["warnings"]),
+                len(collect.CATEGORIES)
+                + sum(len(category.broad_queries) for category in collect.CATEGORIES),
+            )
             self.assertIn("HTTP Error 503", stderr.getvalue())
             for query in collect.CATEGORIES[0].broad_queries:
                 self.assertIn(query, stderr.getvalue())

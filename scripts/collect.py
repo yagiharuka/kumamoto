@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect strictly allow-listed coverage of the Kumamoto earthquake.
+"""Collect strictly allow-listed coverage of CHITOSE GROUP.
 
 The collector uses Google News RSS only as a discovery index. It persists
 headlines, publisher attribution, publication time, and the article link; it
@@ -34,13 +34,14 @@ ARCHIVE_PATH = ROOT / "data" / "news.json"
 PUBLIC_PATH = ROOT / "docs" / "data" / "news.json"
 RESULT_PATH = ROOT / ".work" / "update_result.json"
 
-INCIDENT_START = datetime(2026, 7, 27, tzinfo=timezone.utc)
+COVERAGE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
 CADENCE_MINUTES = 30
 MAX_RESPONSE_BYTES = 6 * 1024 * 1024
 REQUEST_TIMEOUT_SECONDS = 18
 RETRY_DELAYS_SECONDS = (1, 3)
-USER_AGENT = "KumamotoAeonNewsWatch/1.0 (+https://github.com/yagiharuka/kumamoto)"
+USER_AGENT = "ChitoseNewsWatch/1.0 (+https://github.com/yagiharuka/kumamoto)"
 GOOGLE_NEWS_RSS = "https://news.google.com/rss/search"
+QUERY_LABEL = "ちとせ研究所・ちとせグループ（CHITOSE GROUP）"
 
 
 @dataclass(frozen=True)
@@ -63,34 +64,35 @@ class Category:
 
 CATEGORIES = (
     Category(
-        "aeon",
-        "イオン爆発",
-        "イオンモール熊本の爆発・崩落・救助情報",
+        "laboratory",
+        "ちとせ研究所",
+        "株式会社ちとせ研究所に関する報道",
         (
-            '"イオンモール熊本" after:2026-07-27',
-            "熊本 イオン 爆発 after:2026-07-27",
+            '"ちとせ研究所" after:2026-01-01',
+            '"株式会社ちとせ研究所" after:2026-01-01',
         ),
-        '"イオンモール熊本" after:2026-07-27',
+        '"ちとせ研究所" after:2026-01-01',
     ),
     Category(
-        "power",
-        "停電・電源車",
-        "熊本県内の停電、復旧見通し、電源車・代替電源情報",
+        "group",
+        "ちとせグループ",
+        "CHITOSE GROUPとグループ企業に関する報道",
         (
-            "熊本 地震 停電 after:2026-07-27",
-            "熊本 地震 電源車 after:2026-07-27",
+            '"ちとせグループ" after:2026-01-01',
+            '"CHITOSE GROUP" after:2026-01-01',
+            'ちとせ バイオ 企業 after:2026-01-01',
         ),
-        "熊本 (停電 OR 電源車) after:2026-07-27",
+        '("ちとせグループ" OR "CHITOSE GROUP") after:2026-01-01',
     ),
     Category(
-        "paper",
-        "日本製紙・八代工場",
-        "煙突崩落、救助・安否、工場被害・操業情報",
+        "projects",
+        "事業・プロジェクト",
+        "MATSURI、微細藻類、バイオものづくり等の事業",
         (
-            '"日本製紙八代工場" after:2026-07-27',
-            '"日本製紙" 八代工場 (煙突 OR 崩落 OR 安否 OR 救助) after:2026-07-27',
+            'ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-01-01',
+            'CHITOSE (MATSURI OR algae OR bioeconomy) after:2026-01-01',
         ),
-        '"日本製紙八代工場" after:2026-07-27',
+        'ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-01-01',
     ),
 )
 CATEGORIES_BY_ID = {category.id: category for category in CATEGORIES}
@@ -140,18 +142,32 @@ OUTLETS = (
         "nhk.or.jp",
     ),
     Outlet(
-        "kumanichi",
-        "熊本日日新聞",
-        "地元紙",
-        ("熊本日日新聞", "熊本日日新聞社"),
-        "kumanichi.com",
-    ),
-    Outlet(
         "jiji",
         "時事通信",
         "通信社",
         ("時事通信", "時事ドットコム", "時事通信ニュース", "JIJI.COM"),
         "jiji.com",
+    ),
+    Outlet(
+        "kyodo",
+        "共同通信",
+        "通信社",
+        ("共同通信", "共同通信社"),
+        "kyodonews.jp",
+    ),
+    Outlet(
+        "prtimes",
+        "PR TIMES",
+        "プレスリリース",
+        ("PR TIMES",),
+        "prtimes.jp",
+    ),
+    Outlet(
+        "chitose",
+        "CHITOSE GROUP",
+        "公式発表",
+        ("CHITOSE GROUP", "ちとせグループ"),
+        "chitose-bio.com",
     ),
 )
 
@@ -305,80 +321,72 @@ def parse_published_at(value: str) -> datetime | None:
     return parsed.astimezone(timezone.utc)
 
 
-def has_uki_reference(value: str) -> bool:
-    normalized = normalize_text(value)
-    if "イオンモール宇城" in normalized:
+def has_chitose_organization_reference(value: str) -> bool:
+    combined = normalize_text(value)
+    upper = combined.upper()
+    if re.search(r"(ちとせ研究所|株式会社ちとせ|ちとせグループ)", combined):
         return True
-    romanized = normalized.upper()
-    return bool(
-        re.search(r"(?:AEON.{0,18}UKI|UKI.{0,18}AEON)", romanized, re.IGNORECASE)
-        or re.search(r"(?:イオン.{0,18}宇城|宇城.{0,18}イオン)", normalized)
-    )
-
-
-def is_aeon_report(title: str, description: str) -> bool:
-    combined = normalize_text(f"{title} {description}")
-    explicit_target = "イオンモール熊本" in combined or "イオン熊本" in combined
-    if has_uki_reference(combined) and not explicit_target:
-        return False
-    if explicit_target:
+    if re.search(r"CHITOSE\s+(GROUP|BIO|LABORATORY|AGRICULTURE)", upper):
         return True
     return bool(
-        ("イオン" in combined or "AEON" in combined.upper())
-        and re.search(r"(熊本|嘉島)", combined)
-    )
-
-
-def is_power_report(title: str, description: str) -> bool:
-    combined = normalize_text(f"{title} {description}")
-    has_location = bool(re.search(r"(熊本|嘉島|益城|宇城|阿蘇)", combined))
-    has_power_topic = bool(
-        re.search(
-            r"(停電|電源車|非常用電源|代替電源|電力供給|送電(?:再開|停止)|"
-            r"電気(?:が|の)?復旧|電力(?:が|の)?復旧)",
+        "ちとせ" in combined
+        and re.search(
+            r"(研究所|グループ|企業|会社|バイオ|微細藻類|藻類|MATSURI|"
+            r"培養|生物資源|資金調達|事業|プラント|サステナ)",
             combined,
+            re.IGNORECASE,
         )
     )
-    return has_location and has_power_topic
 
 
-def is_paper_report(title: str, description: str) -> bool:
+def is_laboratory_report(title: str, description: str) -> bool:
     combined = normalize_text(f"{title} {description}")
-    has_facility = "日本製紙八代工場" in combined or (
-        "日本製紙" in combined and "八代" in combined
+    return bool(re.search(r"(株式会社)?ちとせ研究所", combined))
+
+
+def is_group_report(title: str, description: str) -> bool:
+    combined = normalize_text(f"{title} {description}")
+    upper = combined.upper()
+    return bool(
+        re.search(r"(ちとせグループ|株式会社ちとせ)", combined)
+        or re.search(r"CHITOSE\s+(GROUP|BIO|AGRICULTURE)", upper)
+        or has_chitose_organization_reference(combined)
     )
-    has_incident_topic = bool(
+
+
+def is_project_report(title: str, description: str) -> bool:
+    combined = normalize_text(f"{title} {description}")
+    has_project = bool(
         re.search(
-            r"(地震|震度|煙突|崩落|倒壊|折れ|閉じ込|要救助|救助|安否|"
-            r"心肺停止|死者|けが|被害|操業|稼働|生産|停止|復旧)",
+            r"(MATSURI|微細藻類|藻類|バイオものづくり|バイオエコノミー|"
+            r"光合成|培養|生物資源|藻類プラント|C4)",
             combined,
+            re.IGNORECASE,
         )
     )
-    return has_facility and has_incident_topic
+    return has_project and has_chitose_organization_reference(combined)
 
 
 def is_category_report(category_id: str, title: str, description: str) -> bool:
-    if category_id == "aeon":
-        return is_aeon_report(title, description)
-    if category_id == "power":
-        return is_power_report(title, description)
-    if category_id == "paper":
-        return is_paper_report(title, description)
+    if category_id == "laboratory":
+        return is_laboratory_report(title, description)
+    if category_id == "group":
+        return is_group_report(title, description)
+    if category_id == "projects":
+        return is_project_report(title, description)
     return False
 
 
 def focus_from_title(title: str) -> list[str]:
     tags: list[str] = []
     rules = (
-        (r"(原因|ガス|検証)", "原因・検証"),
-        (r"(救助|要救助|安否|閉じ込|下敷き|搬送|心肺停止|けが|死者|不明)", "救助・安否"),
-        (r"(避難|来店客|従業員)", "避難状況"),
-        (r"(証言|地響き|ドーン|爆発音|白煙|煙)", "目撃証言"),
-        (r"(煙突|崩落|崩壊|倒壊|損壊|折れ|爆発)", "現場状況"),
-        (r"(停電|電力供給|送電停止)", "停電状況"),
-        (r"(復旧|送電再開)", "復旧情報"),
-        (r"(電源車|非常用電源|代替電源)", "電源車・代替電源"),
-        (r"(操業|稼働|生産|運転停止)", "操業情報"),
+        (r"(MATSURI|微細藻類|藻類)", "藻類・MATSURI"),
+        (r"(バイオものづくり|バイオエコノミー|生物資源)", "バイオものづくり"),
+        (r"(研究|開発|技術|実証)", "研究開発"),
+        (r"(資金調達|出資|投資|融資)", "資金調達"),
+        (r"(連携|提携|共同|採択)", "連携・採択"),
+        (r"(工場|プラント|生産|培養)", "生産・事業化"),
+        (r"(脱炭素|サステナ|環境)", "サステナビリティ"),
     )
     for pattern, label in rules:
         if re.search(pattern, title):
@@ -393,7 +401,7 @@ def iso_utc(value: datetime) -> str:
 def to_item(
     record: dict[str, str],
     seen_at: datetime,
-    category_id: str = "aeon",
+    category_id: str = "laboratory",
 ) -> dict[str, Any] | None:
     source_label = record["source"]
     outlet = resolve_outlet(source_label)
@@ -406,7 +414,7 @@ def to_item(
         not outlet
         or not title
         or not published
-        or published < INCIDENT_START
+        or published < COVERAGE_START
         or parsed_link.scheme not in {"http", "https"}
         or not parsed_link.netloc
         or not is_category_report(category_id, title, record["description"])
@@ -537,7 +545,7 @@ def empty_snapshot() -> dict[str, Any]:
         "schema_version": 1,
         "updated_at": None,
         "updated_at_jst": None,
-        "query": "熊本地震（イオン爆発／停電・電源車／日本製紙・八代工場）",
+        "query": QUERY_LABEL,
         "cadence_minutes": CADENCE_MINUTES,
         "article_count": 0,
         "source_count": 0,
@@ -572,12 +580,14 @@ def load_snapshot(path: Path = ARCHIVE_PATH) -> tuple[dict[str, Any], bool]:
 
     if snapshot.get("schema_version") != 1 or not isinstance(snapshot.get("items"), list):
         raise CollectionError("existing history has an unsupported schema")
+    if snapshot.get("query") != QUERY_LABEL:
+        return empty_snapshot(), True
     for item in snapshot["items"]:
         if not isinstance(item, dict) or not REQUIRED_ITEM_KEYS.issubset(item):
             raise CollectionError("existing history contains an invalid item")
         category_ids = item.get("category_ids")
         if not isinstance(category_ids, list) or not category_ids:
-            item["category_ids"] = ["aeon"]
+            item["category_ids"] = ["laboratory"]
     return snapshot, False
 
 
@@ -588,7 +598,7 @@ def merge_items(
     merged = [
         {
             **item,
-            "category_ids": list(item.get("category_ids", ["aeon"])),
+            "category_ids": list(item.get("category_ids", ["laboratory"])),
         }
         for item in existing_items
     ]
@@ -612,7 +622,7 @@ def merge_items(
     for candidate in candidates:
         candidate = {
             **candidate,
-            "category_ids": list(candidate.get("category_ids", ["aeon"])),
+            "category_ids": list(candidate.get("category_ids", ["laboratory"])),
         }
         url_key = normalize_url(candidate["url"])
         title_key = title_fingerprint(candidate["source_id"], candidate["title"])
@@ -626,8 +636,8 @@ def merge_items(
             refreshed["id"] = previous["id"]
             refreshed["first_seen"] = previous["first_seen"]
             refreshed["category_ids"] = sorted(
-                set(previous.get("category_ids", ["aeon"]))
-                | set(candidate.get("category_ids", ["aeon"]))
+                set(previous.get("category_ids", ["laboratory"]))
+                | set(candidate.get("category_ids", ["laboratory"]))
             )
             merged[existing_index] = refreshed
             url_index[normalize_url(refreshed["url"])] = existing_index
@@ -660,7 +670,7 @@ def make_snapshot(items: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
     category_counts = {category.id: 0 for category in CATEGORIES}
     for item in items:
         counts[item["source_id"]] = counts.get(item["source_id"], 0) + 1
-        for category_id in item.get("category_ids", ["aeon"]):
+        for category_id in item.get("category_ids", ["laboratory"]):
             if category_id in category_counts:
                 category_counts[category_id] += 1
     from zoneinfo import ZoneInfo
@@ -670,7 +680,7 @@ def make_snapshot(items: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
         "schema_version": 1,
         "updated_at": iso_utc(now),
         "updated_at_jst": jst,
-        "query": "熊本地震（イオン爆発／停電・電源車／日本製紙・八代工場）",
+        "query": QUERY_LABEL,
         "cadence_minutes": CADENCE_MINUTES,
         "article_count": len(items),
         "source_count": len(counts),

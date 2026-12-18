@@ -17,11 +17,11 @@ import collect  # noqa: E402
 
 def rss_item(
     *,
-    title: str = "イオンモール熊本で爆発 - 時事通信",
+    title: str = "ちとせ研究所が微細藻類の実証を開始 - 時事通信",
     source: str = "時事通信",
     link: str = "https://news.google.com/rss/articles/example",
     published: str = "Tue, 28 Jul 2026 12:00:00 GMT",
-    description: str = "熊本県嘉島町のイオンモール熊本",
+    description: str = "株式会社ちとせ研究所が新たな研究開発を始めた",
 ) -> bytes:
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><item>
@@ -41,7 +41,7 @@ class OutletTests(unittest.TestCase):
                 self.assertEqual(collect.resolve_outlet(alias), outlet)
 
     def test_unapproved_sources_are_rejected(self) -> None:
-        for label in ("共同通信", "TBS NEWS DIG", "Yahoo!ニュース", ""):
+        for label in ("TBS NEWS DIG", "Yahoo!ニュース", "北海道新聞", ""):
             self.assertIsNone(collect.resolve_outlet(label))
         self.assertIsNone(collect.resolve_outlet("時事通信を引用した別媒体"))
 
@@ -58,14 +58,14 @@ class ParsingTests(unittest.TestCase):
         records = collect.parse_rss(rss_item())
         item = collect.to_item(records[0], datetime(2026, 7, 28, tzinfo=timezone.utc))
         self.assertIsNotNone(item)
-        self.assertEqual(item["title"], "イオンモール熊本で爆発")
+        self.assertEqual(item["title"], "ちとせ研究所が微細藻類の実証を開始")
         self.assertEqual(item["source"], "時事通信")
 
     def test_inner_hyphen_is_preserved(self) -> None:
-        raw = "熊本 - 嘉島のイオンモールで救助 - 時事通信"
+        raw = "ちとせ研究所 - 微細藻類の実証を開始 - 時事通信"
         self.assertEqual(
             collect.clean_title(raw, "時事通信"),
-            "熊本 - 嘉島のイオンモールで救助",
+            "ちとせ研究所 - 微細藻類の実証を開始",
         )
 
     def test_missing_source_is_rejected(self) -> None:
@@ -84,118 +84,84 @@ class ParsingTests(unittest.TestCase):
             collect.to_item(records[0], datetime(2026, 7, 28, tzinfo=timezone.utc))
         )
 
-    def test_uki_is_excluded_but_kumamoto_is_kept(self) -> None:
-        self.assertFalse(
-            collect.is_aeon_report(
-                "イオンモール宇城でイベント", "熊本県内の買い物情報"
+    def test_laboratory_requires_the_company_name(self) -> None:
+        self.assertTrue(
+            collect.is_laboratory_report(
+                "ちとせ研究所が新技術", "株式会社ちとせ研究所が発表した"
             )
         )
         self.assertFalse(
-            collect.is_aeon_report("AEON MALL UKI update", "local information")
-        )
-        self.assertTrue(
-            collect.is_aeon_report(
-                "イオンモール熊本で救助続く", "熊本県嘉島町"
-            )
-        )
-        self.assertTrue(
-            collect.is_aeon_report(
-                "宇城市でも被害", "嘉島町のイオンモール熊本で救助"
+            collect.is_laboratory_report(
+                "千歳市に新研究所", "北海道の自治体が計画を公表した"
             )
         )
 
-    def test_power_reports_require_kumamoto_and_power_topic(self) -> None:
+    def test_bare_chitose_requires_corporate_or_bio_context(self) -> None:
         self.assertTrue(
-            collect.is_power_report(
-                "熊本県内で停電続く",
-                "地震の影響で電力供給の復旧を急いでいる",
-            )
-        )
-        self.assertTrue(
-            collect.is_power_report(
-                "被災地に電源車を派遣",
-                "熊本県益城町で電力を確保する",
+            collect.has_chitose_organization_reference(
+                "ちとせがバイオものづくり事業への投資を発表"
             )
         )
         self.assertFalse(
-            collect.is_power_report(
-                "全国で電力需要が増加",
-                "首都圏の需給状況を発表した",
-            )
-        )
-        self.assertFalse(
-            collect.is_power_report(
-                "熊本県内の道路状況",
-                "通行止めが続く",
+            collect.has_chitose_organization_reference(
+                "ちとせさんが千歳市の観光地を紹介"
             )
         )
 
-    def test_power_item_gets_power_category(self) -> None:
+    def test_group_item_gets_group_category(self) -> None:
         records = collect.parse_rss(
             rss_item(
-                title="熊本県内で停電 電源車を派遣 - 時事通信",
-                description="地震の影響で熊本県内の停電が続く",
+                title="ちとせグループが事業計画を発表 - 時事通信",
+                description="CHITOSE GROUPがバイオ事業を拡大する",
             )
         )
         item = collect.to_item(
             records[0],
             datetime(2026, 7, 28, tzinfo=timezone.utc),
-            "power",
+            "group",
         )
         self.assertIsNotNone(item)
-        self.assertEqual(item["category_ids"], ["power"])
+        self.assertEqual(item["category_ids"], ["group"])
 
-    def test_paper_reports_require_the_yatsushiro_mill_and_incident_topic(self) -> None:
+    def test_project_reports_require_chitose_and_project_topic(self) -> None:
         self.assertTrue(
-            collect.is_paper_report(
-                "日本製紙八代工場で煙突崩落",
-                "地震で従業員らが閉じ込められ救助活動が続く",
-            )
-        )
-        self.assertTrue(
-            collect.is_paper_report(
-                "工場の操業を停止",
-                "日本製紙の八代工場が地震被害を確認している",
+            collect.is_project_report(
+                "MATSURIで微細藻類を量産",
+                "ちとせグループがバイオものづくりを進める",
             )
         )
         self.assertFalse(
-            collect.is_paper_report(
-                "日本製紙が決算を発表",
-                "製紙需要の見通しを示した",
-            )
-        )
-        self.assertFalse(
-            collect.is_paper_report(
-                "八代市で煙突が崩落",
-                "別の工場で被害が確認された",
+            collect.is_project_report(
+                "微細藻類の研究が進展",
+                "大学の研究チームが成果を発表した",
             )
         )
 
-    def test_paper_item_gets_paper_category(self) -> None:
+    def test_project_item_gets_project_category(self) -> None:
         records = collect.parse_rss(
             rss_item(
-                title="日本製紙八代工場で煙突崩落 - 時事通信",
-                description="熊本地震で救助活動が続く",
+                title="MATSURIで藻類生産を拡大 - 時事通信",
+                description="ちとせグループが微細藻類の培養を進める",
             )
         )
         item = collect.to_item(
             records[0],
             datetime(2026, 7, 29, tzinfo=timezone.utc),
-            "paper",
+            "projects",
         )
         self.assertIsNotNone(item)
-        self.assertEqual(item["category_ids"], ["paper"])
+        self.assertEqual(item["category_ids"], ["projects"])
 
     def test_malformed_xml_raises(self) -> None:
         with self.assertRaises(collect.CollectionError):
             collect.parse_rss(b"<rss><broken>")
 
     def test_feed_url_contains_japanese_locale(self) -> None:
-        url = collect.build_feed_url("熊本 イオン 爆発")
+        url = collect.build_feed_url("ちとせ研究所")
         self.assertIn("hl=ja", url)
         self.assertIn("gl=JP", url)
         self.assertIn("ceid=JP%3Aja", url)
-        self.assertIn("%E7%86%8A%E6%9C%AC", url)
+        self.assertIn("%E3%81%A1%E3%81%A8%E3%81%9B", url)
 
 
 class CollectionTests(unittest.TestCase):
@@ -203,10 +169,10 @@ class CollectionTests(unittest.TestCase):
         broad_record = collect.parse_rss(
             rss_item(
                 source="毎日新聞",
-                title="イオンモール熊本で爆発 - 毎日新聞",
+                title="ちとせ研究所が新技術を発表 - 毎日新聞",
             )
         )[0]
-        category = collect.CATEGORIES_BY_ID["aeon"]
+        category = collect.CATEGORIES_BY_ID["laboratory"]
         now = datetime(2026, 7, 29, tzinfo=timezone.utc)
 
         with patch(
@@ -236,7 +202,7 @@ class MergeTests(unittest.TestCase):
         article_id: str,
         source_id: str = "jiji",
         source: str = "時事通信",
-        title: str = "イオンモール熊本で救助",
+        title: str = "ちとせ研究所が新技術を発表",
         url: str | None = None,
     ) -> dict:
         return {
@@ -290,13 +256,13 @@ class MergeTests(unittest.TestCase):
         self.assertEqual([item["id"] for item in new_items], ["new"])
 
     def test_duplicate_article_merges_categories(self) -> None:
-        aeon = {**self.item("one"), "category_ids": ["aeon"]}
-        power = {**self.item("one"), "category_ids": ["power"]}
+        laboratory = {**self.item("one"), "category_ids": ["laboratory"]}
+        projects = {**self.item("one"), "category_ids": ["projects"]}
 
-        merged, new_items = collect.merge_items([], [aeon, power])
+        merged, new_items = collect.merge_items([], [laboratory, projects])
 
         self.assertEqual(len(merged), 1)
-        self.assertEqual(merged[0]["category_ids"], ["aeon", "power"])
+        self.assertEqual(merged[0]["category_ids"], ["laboratory", "projects"])
         self.assertEqual(len(new_items), 1)
 
 
@@ -325,9 +291,9 @@ class StorageTests(unittest.TestCase):
             category["id"]
             for category in collect.empty_snapshot()["tracked_categories"]
         ]
-        self.assertEqual(category_ids, ["aeon", "power", "paper"])
+        self.assertEqual(category_ids, ["laboratory", "group", "projects"])
 
-    def test_existing_items_are_migrated_to_aeon_category(self) -> None:
+    def test_existing_items_are_migrated_to_laboratory_category(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "news.json"
             helper = MergeTests()
@@ -340,7 +306,7 @@ class StorageTests(unittest.TestCase):
             snapshot, first_run = collect.load_snapshot(path)
 
             self.assertFalse(first_run)
-            self.assertEqual(snapshot["items"][0]["category_ids"], ["aeon"])
+            self.assertEqual(snapshot["items"][0]["category_ids"], ["laboratory"])
 
 
 if __name__ == "__main__":

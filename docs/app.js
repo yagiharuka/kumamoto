@@ -16,22 +16,24 @@
     地元紙: "地元紙",
     通信社: "通信社",
     公共放送: "公共放送",
+    プレスリリース: "プレスリリース",
+    公式発表: "公式発表",
   };
   const DEFAULT_CATEGORIES = [
     {
-      id: "aeon",
-      name: "イオン爆発",
-      description: "爆発・崩落・救助情報",
+      id: "laboratory",
+      name: "ちとせ研究所",
+      description: "株式会社ちとせ研究所に関する報道",
     },
     {
-      id: "power",
-      name: "停電・電源車",
-      description: "停電・復旧・代替電源情報",
+      id: "group",
+      name: "ちとせグループ",
+      description: "CHITOSE GROUPとグループ企業",
     },
     {
-      id: "paper",
-      name: "日本製紙・八代工場",
-      description: "煙突崩落・救助・操業情報",
+      id: "projects",
+      name: "事業・プロジェクト",
+      description: "MATSURI、微細藻類、バイオものづくり",
     },
   ];
 
@@ -134,7 +136,7 @@
     const declared = Array.isArray(item?.category_ids)
       ? item.category_ids.filter((value) => typeof value === "string" && value)
       : [];
-    return declared.length ? [...new Set(declared)] : ["aeon"];
+    return declared.length ? [...new Set(declared)] : ["laboratory"];
   };
 
   const normalizeTrackedCategories = (data) => {

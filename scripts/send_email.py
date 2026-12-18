@@ -22,9 +22,9 @@ NEWS_PATH = ROOT / "data" / "news.json"
 STATE_PATH = ROOT / "data" / "email_state.json"
 SITE_URL = "https://yagiharuka.github.io/kumamoto/"
 CATEGORY_LABELS = {
-    "aeon": "イオン爆発",
-    "power": "停電・電源車",
-    "paper": "日本製紙・八代工場",
+    "laboratory": "ちとせ研究所",
+    "group": "ちとせグループ",
+    "projects": "事業・プロジェクト",
 }
 
 
@@ -77,7 +77,7 @@ def format_jst(value: Any) -> str:
 def category_text(item: dict[str, Any]) -> str:
     category_ids = item.get("category_ids")
     if not isinstance(category_ids, list) or not category_ids:
-        category_ids = ["aeon"]
+        category_ids = ["laboratory"]
     return "・".join(
         CATEGORY_LABELS.get(category_id, str(category_id))
         for category_id in category_ids
@@ -87,7 +87,7 @@ def category_text(item: dict[str, Any]) -> str:
 def primary_category(item: dict[str, Any]) -> str:
     category_ids = item.get("category_ids")
     if not isinstance(category_ids, list) or not category_ids:
-        return "aeon"
+        return "laboratory"
     for category_id in CATEGORY_LABELS:
         if category_id in category_ids:
             return category_id
@@ -163,9 +163,9 @@ def build_message(result: dict[str, Any], sender: str, recipient: str) -> EmailM
     message["To"] = recipient
 
     if status != "ok":
-        message["Subject"] = f"【熊本イオン報道】更新失敗（{run_at}）"
+        message["Subject"] = f"【ちとせ報道】更新失敗（{run_at}）"
         body = [
-            "熊本地震報道ウォッチの定期更新に失敗しました。",
+            "ちとせ研究所・ちとせグループ報道ウォッチの定期更新に失敗しました。",
             "",
             f"実行時刻: {run_at}",
             f"エラー: {result.get('error', '詳細不明')}",
@@ -176,9 +176,9 @@ def build_message(result: dict[str, Any], sender: str, recipient: str) -> EmailM
         new_items = result.get("new_items", [])
         new_count = int(result.get("new_count", 0))
         total_count = int(result.get("total_count", 0))
-        message["Subject"] = f"【熊本イオン報道】新着{new_count}件（{run_at}）"
+        message["Subject"] = f"【ちとせ報道】新着{new_count}件（{run_at}）"
         body = [
-            "熊本地震報道ウォッチを更新しました。",
+            "ちとせ研究所・ちとせグループ報道ウォッチを更新しました。",
             "",
             f"実行時刻: {run_at}",
             f"今回の新着: {new_count}件",
@@ -209,7 +209,7 @@ def build_message(result: dict[str, Any], sender: str, recipient: str) -> EmailM
         [
             "",
             "※見出し・媒体名・公開時刻・リンクのみを掲載しています。",
-            "※災害対応の公式情報ではありません。",
+            "※企業・事業の正式情報は各発表主体の公式情報をご確認ください。",
         ]
     )
     message.set_content("\n".join(body))
