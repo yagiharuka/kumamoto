@@ -268,32 +268,32 @@ class ParsingTests(unittest.TestCase):
 
 
 class CollectionTests(unittest.TestCase):
-    def test_every_discovery_domain_gets_a_targeted_search_each_cycle(self) -> None:
-        broad_record = collect.parse_rss(
+    def test_each_discovery_domain_is_searched_once_and_classified(self) -> None:
+        targeted_record = collect.parse_rss(
             rss_item(
                 source="毎日新聞",
                 title="ちとせ研究所が新技術を発表 - 毎日新聞",
             )
         )[0]
-        category = collect.CATEGORIES_BY_ID["laboratory"]
         now = datetime(2026, 7, 29, tzinfo=timezone.utc)
 
-        with patch(
-            "collect.fetch_queries",
-            side_effect=[
-                ([broad_record], [], len(category.broad_queries)),
-                ([], [], len(collect.DISCOVERY_DOMAINS)),
-            ],
-        ) as mocked_fetch:
-            collect.collect_category(category, now)
+        with (
+            patch("collect.collect_category", return_value=([], [])),
+            patch(
+                "collect.fetch_queries",
+                return_value=([targeted_record], [], len(collect.DISCOVERY_DOMAINS)),
+            ) as mocked_fetch,
+            patch("collect.collect_nedo_candidates", return_value=([], [])),
+        ):
+            candidates, warnings = collect.collect_candidates(now)
 
-        targeted_queries = list(mocked_fetch.call_args_list[1].args[0])
+        targeted_queries = list(mocked_fetch.call_args.args[0])
+        self.assertEqual(mocked_fetch.call_count, 1)
         self.assertEqual(len(targeted_queries), len(collect.DISCOVERY_DOMAINS))
         for domain in collect.DISCOVERY_DOMAINS:
-            self.assertIn(
-                f"{category.supplement_query} site:{domain}",
-                targeted_queries,
-            )
+            self.assertIn(f"{collect.TARGETED_QUERY} site:{domain}", targeted_queries)
+        self.assertEqual(warnings, [])
+        self.assertEqual({item["category_ids"][0] for item in candidates}, {"laboratory", "group"})
 
     def test_nedo_direct_page_becomes_a_funding_candidate(self) -> None:
         index = '''<time datetime="2026-12-18">2026</time>

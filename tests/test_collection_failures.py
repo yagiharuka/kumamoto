@@ -43,6 +43,15 @@ class FetchFailureTests(unittest.TestCase):
         self.assertEqual(mocked_open.call_count, 1)
         sleep.assert_not_called()
 
+    def test_google_rate_limit_is_not_retried_immediately(self) -> None:
+        for code in (429, 503):
+            error = HTTPError("https://news.google.com/rss/search", code, "unavailable", {}, None)
+            with patch("collect.urlopen", side_effect=error) as mocked_open, patch("collect.time.sleep") as sleep:
+                with self.assertRaises(collect.CollectionError):
+                    collect.fetch_bytes("https://news.google.com/rss/search")
+            self.assertEqual(mocked_open.call_count, 1)
+            sleep.assert_not_called()
+
     def test_existing_retry_limit_is_unchanged(self) -> None:
         with patch("collect.urlopen", side_effect=TimeoutError()) as mocked_open, patch("collect.time.sleep") as sleep:
             with self.assertRaises(collect.CollectionError):
@@ -78,7 +87,9 @@ class CollectionFailureTests(unittest.TestCase):
 
     def test_total_failure_keeps_every_category_and_query_cause(self) -> None:
         error = collect.CollectionError("RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests")
-        with patch("collect.fetch_query", side_effect=error):
+        with patch("collect.fetch_query", side_effect=error), patch(
+            "collect.collect_nedo_candidates", side_effect=TimeoutError("NEDO unavailable")
+        ):
             with self.assertRaises(collect.CollectionError) as caught:
                 collect.collect_candidates(self.now)
         self.assertEqual(str(caught.exception), "all category RSS queries failed")
@@ -91,6 +102,35 @@ class CollectionFailureTests(unittest.TestCase):
             diagnostics.count("HTTP Error 429"),
             sum(len(category.broad_queries) for category in collect.CATEGORIES),
         )
+        self.assertIn("NEDO direct: TimeoutError: NEDO unavailable", diagnostics)
+
+    def test_nedo_direct_continues_when_google_rss_fails(self) -> None:
+        error = collect.CollectionError("RSS fetch failed (HTTPError): HTTP Error 429")
+        with (
+            patch("collect.fetch_query", side_effect=error),
+            patch("collect.collect_nedo_candidates", return_value=([{"id": "nedo"}], [])),
+        ):
+            candidates, warnings = collect.collect_candidates(self.now)
+        self.assertEqual(candidates, [{"id": "nedo"}])
+        self.assertIn(collect.RSS_DEGRADED_WARNING, warnings)
+
+    def test_degraded_collection_is_visible_in_public_data(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "data" / "news.json"
+            public = root / "docs" / "data" / "news.json"
+            result = root / ".work" / "update_result.json"
+            with (
+                patch("collect.ARCHIVE_PATH", archive),
+                patch("collect.PUBLIC_PATH", public),
+                patch("collect.RESULT_PATH", result),
+                patch("collect.load_snapshot", return_value=(collect.empty_snapshot(), True)),
+                patch("collect.collect_candidates", return_value=([], [collect.RSS_DEGRADED_WARNING])),
+                redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(collect.main(), 0)
+            self.assertEqual(json.loads(public.read_text())["collection_status"], "degraded")
+            self.assertEqual(json.loads(result.read_text())["collection_status"], "degraded")
 
     def test_partial_outage_retains_diagnostics_without_losing_successes(self) -> None:
         detail = "query-a: CollectionError: RSS fetch failed (TimeoutError): "
@@ -99,7 +139,9 @@ class CollectionFailureTests(unittest.TestCase):
         with patch(
             "collect.collect_category",
             side_effect=[failure, ([candidate], []), ([], []), ([], [])],
-        ), patch("collect.collect_nedo_candidates", return_value=([], [])):
+        ), patch("collect.fetch_queries", return_value=([], [], 0)), patch(
+            "collect.collect_nedo_candidates", return_value=([], [])
+        ):
             candidates, warnings = collect.collect_candidates(self.now)
         self.assertEqual(candidates, [candidate])
         self.assertEqual(warnings, ["category unavailable", detail])
@@ -125,6 +167,7 @@ class CollectionFailureTests(unittest.TestCase):
                 patch("collect.RESULT_PATH", result),
                 patch("collect.load_snapshot", side_effect=lambda: load_snapshot(archive)),
                 patch("collect.fetch_query", side_effect=error),
+                patch("collect.collect_nedo_candidates", side_effect=TimeoutError("NEDO unavailable")),
                 redirect_stderr(stderr),
                 redirect_stdout(io.StringIO()),
             ):
@@ -138,7 +181,8 @@ class CollectionFailureTests(unittest.TestCase):
             self.assertEqual(
                 len(failure_result["warnings"]),
                 len(collect.CATEGORIES)
-                + sum(len(category.broad_queries) for category in collect.CATEGORIES),
+                + sum(len(category.broad_queries) for category in collect.CATEGORIES)
+                + 1,
             )
             self.assertIn("HTTP Error 503", stderr.getvalue())
             for query in collect.CATEGORIES[0].broad_queries:

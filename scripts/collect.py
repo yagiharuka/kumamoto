@@ -44,6 +44,8 @@ USER_AGENT = "ChitoseNewsWatch/1.0 (+https://github.com/yagiharuka/kumamoto)"
 GOOGLE_NEWS_RSS = "https://news.google.com/rss/search"
 NEDO_NEWS_INDEX = "https://www.nedo.go.jp/news/index.html"
 QUERY_LABEL = "ちとせ研究所・ちとせグループ（CHITOSE GROUP）"
+TARGETED_QUERY = '("ちとせ研究所" OR "ちとせグループ" OR "CHITOSE GROUP") after:2026-01-01'
+RSS_DEGRADED_WARNING = "Google News RSS unavailable; NEDO direct only"
 
 
 @dataclass(frozen=True)
@@ -61,7 +63,6 @@ class Category:
     name: str
     description: str
     broad_queries: tuple[str, ...]
-    supplement_query: str
 
 
 CATEGORIES = (
@@ -73,7 +74,6 @@ CATEGORIES = (
             '"ちとせ研究所" after:2026-01-01',
             '"株式会社ちとせ研究所" after:2026-01-01',
         ),
-        '"ちとせ研究所" after:2026-01-01',
     ),
     Category(
         "group",
@@ -84,7 +84,6 @@ CATEGORIES = (
             '"CHITOSE GROUP" after:2026-01-01',
             'ちとせ バイオ 企業 after:2026-01-01',
         ),
-        '("ちとせグループ" OR "CHITOSE GROUP") after:2026-01-01',
     ),
     Category(
         "projects",
@@ -94,7 +93,6 @@ CATEGORIES = (
             'ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-01-01',
             'CHITOSE (MATSURI OR algae OR bioeconomy) after:2026-01-01',
         ),
-        'ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-01-01',
     ),
     Category(
         "funding",
@@ -105,7 +103,6 @@ CATEGORIES = (
             'ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-01-01',
             '"CHITOSE GROUP" (fraud OR subsidy OR repayment) after:2026-01-01',
         ),
-        'ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-01-01',
     ),
 )
 CATEGORIES_BY_ID = {category.id: category for category in CATEGORIES}
@@ -291,6 +288,9 @@ def fetch_bytes(url: str) -> bytes:
                 return _read_response(response)
         except HTTPError as error:
             last_error = error
+            # The outer workflow retries later; immediate retries prolong rate limits.
+            if urlsplit(url).netloc == "news.google.com" and error.code in {429, 503}:
+                break
             retryable = error.code == 429 or 500 <= error.code < 600
             if not retryable or attempt == attempts - 1:
                 break
@@ -658,7 +658,7 @@ def fetch_queries(
     warnings: list[str] = []
     success_count = 0
 
-    with ThreadPoolExecutor(max_workers=min(8, len(query_list) or 1)) as executor:
+    with ThreadPoolExecutor(max_workers=min(3, len(query_list) or 1)) as executor:
         futures = {executor.submit(fetch_query, query): query for query in query_list}
         for future in as_completed(futures):
             query = futures[future]
@@ -691,24 +691,6 @@ def collect_category(
         )
         if item is not None
     ]
-    # Run outlet-specific searches on every cycle, even when the broad search
-    # already returned another article from that outlet. Broad Google News
-    # results are ranked and capped, so relying on them alone can make a second
-    # article from the same publisher appear several hours late.
-    supplements = [
-        f"{category.supplement_query} site:{domain}"
-        for domain in DISCOVERY_DOMAINS
-    ]
-    supplemental_records, supplemental_warnings, _ = fetch_queries(supplements)
-    warnings.extend(supplemental_warnings)
-    candidates.extend(
-        item
-        for item in (
-            to_item(record, now, category.id)
-            for record in supplemental_records
-        )
-        if item is not None
-    )
     return candidates, warnings
 
 
@@ -726,15 +708,28 @@ def collect_candidates(now: datetime) -> tuple[list[dict[str, Any]], list[str]]:
         successful_categories += 1
         candidates.extend(category_candidates)
         warnings.extend(category_warnings)
-    if successful_categories == 0:
-        raise CollectionError("all category RSS queries failed", diagnostics=warnings)
+    if successful_categories:
+        # Search each publisher once, then classify the result into every category.
+        targeted_records, targeted_warnings, _ = fetch_queries(
+            f"{TARGETED_QUERY} site:{domain}" for domain in DISCOVERY_DOMAINS
+        )
+        warnings.extend(targeted_warnings)
+        for record in targeted_records:
+            for category in CATEGORIES:
+                item = to_item(record, now, category.id)
+                if item is not None:
+                    candidates.append(item)
     try:
         nedo_candidates, nedo_warnings = collect_nedo_candidates(now)
     except Exception as error:
         warnings.append(f"NEDO direct: {type(error).__name__}: {error}")
+        if successful_categories == 0:
+            raise CollectionError("all category RSS queries failed", diagnostics=warnings) from error
     else:
         candidates.extend(nedo_candidates)
         warnings.extend(nedo_warnings)
+    if successful_categories == 0:
+        warnings.append(RSS_DEGRADED_WARNING)
     return candidates, warnings
 
 
@@ -950,12 +945,16 @@ def main() -> int:
         candidates, warnings = collect_candidates(now)
         merged, new_items = merge_items(previous["items"], candidates)
         snapshot = make_snapshot(merged, now)
+        snapshot["collection_status"] = (
+            "degraded" if RSS_DEGRADED_WARNING in warnings else "ok"
+        )
         content = serialized(snapshot)
         atomic_write(ARCHIVE_PATH, content)
         atomic_write(PUBLIC_PATH, content)
         write_result(
             {
                 "status": "ok",
+                "collection_status": snapshot["collection_status"],
                 "run_at": iso_utc(now),
                 "run_at_jst": snapshot["updated_at_jst"],
                 "first_run": first_run,
