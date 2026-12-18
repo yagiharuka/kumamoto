@@ -6,6 +6,9 @@ on:
     paths:
       - "docs/**"
       - ".github/workflows/update.yml"
+  schedule:
+    - cron: "10 * * * *"
+    - cron: "40 * * * *"
   workflow_dispatch:
     inputs:
       send_email:
@@ -53,9 +56,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   collect:
-    # Automatic collection and email are paused. Cloudflare cron dispatches
-    # must remain blocked even while the external Cron Trigger is active.
-    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.trigger == 'manual' || inputs.trigger == 'website') }}
+    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.trigger == 'manual' || inputs.trigger == 'website')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     outputs:

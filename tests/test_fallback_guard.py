@@ -124,11 +124,9 @@ class FallbackGuardTests(unittest.TestCase):
         )
 
 
-class PausedAutomationTests(unittest.TestCase):
-    def test_automatic_and_unknown_triggers_skip_without_reading_data(self) -> None:
+class TriggerGateTests(unittest.TestCase):
+    def test_unsupported_triggers_skip_without_reading_data(self) -> None:
         cases = [
-            ("schedule", "", "10 * * * *"),
-            ("schedule", "", "40 * * * *"),
             ("push", "", ""),
             ("workflow_dispatch", "cloudflare-cron", ""),
             ("workflow_dispatch", "unknown", ""),
@@ -147,6 +145,20 @@ class PausedAutomationTests(unittest.TestCase):
                     self.assertEqual(fallback_guard.main(), 0)
                     output.assert_called_once_with(False)
                     load.assert_not_called()
+
+    def test_scheduled_triggers_are_enabled(self) -> None:
+        for schedule in ("10 * * * *", "40 * * * *"):
+            with self.subTest(schedule=schedule):
+                env = {
+                    "FALLBACK_EVENT_NAME": "schedule",
+                    "FALLBACK_SCHEDULE": schedule,
+                }
+                with mock.patch.dict(os.environ, env, clear=True), \
+                     mock.patch.object(fallback_guard, "write_output") as output, \
+                     mock.patch.object(fallback_guard, "load_updated_at", return_value=None), \
+                     mock.patch("builtins.print"):
+                    self.assertEqual(fallback_guard.main(), 0)
+                    output.assert_called_once_with(True)
 
     def test_explicit_manual_and_website_triggers_remain_available(self) -> None:
         for trigger in (None, "", "manual", "website"):
