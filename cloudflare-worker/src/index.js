@@ -51,9 +51,7 @@ async function dispatchWorkflow(env, { sendEmail, trigger }) {
 
   if (!response.ok) {
     const detail = await response.text();
-    const error = new Error(`GitHub dispatch failed (${response.status}): ${detail}`);
-    error.diagnostic = `github_${response.status}`;
-    throw error;
+    throw new Error(`GitHub dispatch failed (${response.status}): ${detail}`);
   }
 }
 
@@ -121,12 +119,7 @@ export default {
       } catch (error) {
         console.error(error);
         return jsonResponse(
-          {
-            accepted: false,
-            error: "Unable to start refresh",
-            diagnostic: error.diagnostic ||
-              (error.message === "GITHUB_TOKEN is not configured" ? "missing_token" : "dispatch_error"),
-          },
+          { accepted: false, error: "Unable to start refresh" },
           502,
           origin === ALLOWED_ORIGIN ? corsHeaders(origin) : {},
         );
