@@ -132,7 +132,7 @@ export default {
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(
       dispatchWorkflow(env, {
-        sendEmail: true,
+        sendEmail: false,
         trigger: "cloudflare-cron",
       }),
     );

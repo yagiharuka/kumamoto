@@ -11,11 +11,6 @@ on:
     - cron: "43 * * * *"
   workflow_dispatch:
     inputs:
-      send_email:
-        description: "Check whether an hourly email should be sent"
-        required: false
-        default: true
-        type: boolean
       trigger:
         description: "Dispatch source"
         required: false
@@ -103,21 +98,6 @@ jobs:
             fi
           done
           exit 1
-
-      # Maintenance pushes may opt in with [send-email].
-      - name: Email update report
-        if: >-
-          ${{ always() &&
-              steps.fallback_guard.outputs.should_run == 'true' &&
-              ((github.event_name == 'workflow_dispatch' && inputs.send_email) ||
-               github.event_name == 'schedule' ||
-               (github.event_name == 'push' && contains(github.event.head_commit.message, '[send-email]'))) }}
-        continue-on-error: true
-        env:
-          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
-          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
-          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
-        run: python scripts/send_email.py
 
       - name: Stop after a collection failure
         if: ${{ steps.fallback_guard.outputs.should_run == 'true' && steps.collect.outcome != 'success' }}
