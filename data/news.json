@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T11:00:43Z",
-  "updated_at_jst": "2026/12/19 20:00 JST",
+  "updated_at": "2026-12-19T11:30:48Z",
+  "updated_at_jst": "2026/12/19 20:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 39,
+  "article_count": 40,
   "source_count": 9,
   "tracked_sources": [
     {
@@ -71,7 +71,7 @@
   "source_counts": {
     "x": 5,
     "nedo": 1,
-    "chitose": 23,
+    "chitose": 24,
     "prtimes": 3,
     "publisher-16207aa9c3aa": 1,
     "publisher-9d4de74f5ffa": 3,
@@ -103,7 +103,7 @@
   ],
   "category_counts": {
     "laboratory": 11,
-    "group": 38,
+    "group": 39,
     "projects": 18,
     "funding": 1
   },
@@ -539,6 +539,20 @@
       "category_ids": [
         "group",
         "projects"
+      ]
+    },
+    {
+      "id": "eaed087cce3cce52b03b",
+      "title": "花巻東高等学校 女子バスケットボール部に向けた「腸内細菌セミナー」にて、Principal BioEngineer 原田が、日々の食事からパフォーマンスを最大化する実践的な視点を共有しました",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-04-02T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0yZWRLVjZ6aWVmRTRVNFlyaXdrcV83MDg4ODgzNV9QVkJpVGdyazh1amhQSlJJUEdqVVUyVU9YWV9iU1dPT3ktNUpLamJRb0U?oc=5",
+      "first_seen": "2026-12-19T11:30:48Z",
+      "focus": [],
+      "category_ids": [
+        "group"
       ]
     },
     {
