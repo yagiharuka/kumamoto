@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T05:30:46Z",
-  "updated_at_jst": "2026/12/19 14:30 JST",
+  "updated_at": "2026-12-19T06:00:53Z",
+  "updated_at_jst": "2026/12/19 15:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 32,
+  "article_count": 33,
   "source_count": 8,
   "tracked_sources": [
     {
@@ -65,7 +65,7 @@
   ],
   "source_counts": {
     "nedo": 1,
-    "chitose": 21,
+    "chitose": 22,
     "prtimes": 3,
     "publisher-16207aa9c3aa": 1,
     "publisher-9d4de74f5ffa": 3,
@@ -97,7 +97,7 @@
   ],
   "category_counts": {
     "laboratory": 8,
-    "group": 31,
+    "group": 32,
     "projects": 17,
     "funding": 1
   },
@@ -493,6 +493,20 @@
       "published_at": "2026-03-04T08:00:00Z",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE8wRXltYnZWYldIbldPbDFWckR6RmZPUkJyQkUwUFlMQkhiVUxGZW1NX2dvb00xUDN5bEdMSEJyUGVqTlNmRHBEUjZfOEJjOUU?oc=5",
       "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "0f5a73cd1cc475ea0366",
+      "title": "- CHITOSE Group",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-02-27T13:39:57Z",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9YTTJndGdzQ1FZUUF4VHFJTmtwY0JYNkFTRW9kTklEc2d4XzdEQ0drX3UzY1dOdFJhbS1LZzBjRG1Gd0piRklpRTB3VkUydXVXSWFaeFEwT0J4WE0tQ1pxZjVTZ24?oc=5",
+      "first_seen": "2026-12-19T06:00:53Z",
       "focus": [],
       "category_ids": [
         "group"
