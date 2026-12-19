@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T13:00:45Z",
-  "updated_at_jst": "2026/12/19 22:00 JST",
+  "updated_at": "2026-12-19T13:30:57Z",
+  "updated_at_jst": "2026/12/19 22:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 40,
+  "article_count": 41,
   "source_count": 9,
   "tracked_sources": [
     {
@@ -69,7 +69,7 @@
     }
   ],
   "source_counts": {
-    "x": 5,
+    "x": 6,
     "nedo": 1,
     "chitose": 24,
     "prtimes": 3,
@@ -102,12 +102,32 @@
     }
   ],
   "category_counts": {
-    "laboratory": 11,
-    "group": 39,
-    "projects": 18,
+    "laboratory": 12,
+    "group": 40,
+    "projects": 19,
     "funding": 1
   },
   "items": [
+    {
+      "id": "6e1bfcaf37f3e952f44c",
+      "title": "ちとせ研究所、培養肉の方にも参入すると思って結構ワクワクしてたのですが... 補助金によく採択されてる企業なので、今回のような不正があると、今後のバイオものづくり文脈でも影響が大きそうですね。",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T03:13:37Z",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9NZm1nSkZ3S2xhdzlEbU5NeFNXeFZtY3NxWmE5TFlaSXEyeGthRmZLLUM4ek1Kd0JBaFRvRWxxVWlnZVc1VHJjOFJSSEk0UDZrS2gzWE5zTzJaQnJBdVlVVDNQTFc?oc=5",
+      "first_seen": "2026-12-19T13:30:57Z",
+      "focus": [
+        "バイオものづくり",
+        "研究開発",
+        "連携・採択"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory",
+        "projects"
+      ]
+    },
     {
       "id": "30b48024870eb4bde869",
       "title": "ちとせ研究所は割と地に足着いた事業多いイメージだったんですが、最近展示会で見るとバイオ燃料関係のデカプロジェクトをぶち上げてるっぽくて大丈夫かなこれ・・・と思ってました",
@@ -769,5 +789,5 @@
       ]
     }
   ],
-  "collection_status": "degraded"
+  "collection_status": "ok"
 }
