@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T15:30:45Z",
-  "updated_at_jst": "2026/12/20 00:30 JST",
+  "updated_at": "2026-12-19T16:00:46Z",
+  "updated_at_jst": "2026/12/20 01:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 42,
-  "source_count": 9,
+  "article_count": 44,
+  "source_count": 10,
   "tracked_sources": [
     {
       "id": "asahi",
@@ -69,7 +69,8 @@
     }
   ],
   "source_counts": {
-    "x": 7,
+    "publisher-c6acf366f3a4": 1,
+    "x": 8,
     "nedo": 1,
     "chitose": 24,
     "prtimes": 3,
@@ -102,12 +103,49 @@
     }
   ],
   "category_counts": {
-    "laboratory": 13,
-    "group": 41,
+    "laboratory": 15,
+    "group": 43,
     "projects": 19,
-    "funding": 2
+    "funding": 3
   },
   "items": [
+    {
+      "id": "78a4dd15a6814dd62ce7",
+      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク)",
+      "source": "Yahoo!ニュース",
+      "source_id": "publisher-c6acf366f3a4",
+      "source_group": "その他の報道",
+      "published_at": "2026-12-19T15:35:21Z",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsYlQ1eV96NnR0elRvRXltT2FkZWhFX1hyZFpCT3EwT1hLb2wwWEcyLXBoRXhnWkFWdDktVlBuYVpwaElmX1g3QmdkQ0Z2WEZsWXJmbzJMSE4tMFB6Q29mT2xMNVU5QzZUSzdkNHJSRTdaZkppNzBSUkEtc2JaYUU?oc=5",
+      "first_seen": "2026-12-19T16:00:46Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "2a4ba400ed3e5f0ecf06",
+      "title": "ちとせ研究所の生産設備が欲しいスタートアップは結構あるんじゃないか。ぼくも欲しい",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T14:48:58Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PeGhuRXlSRl95Qnl6TUdoQlZaRjBhaFp3LURfR2tJSlVnWU0wUmFqSXF5MTdwTDl1SWlSMnlkeFVYOFJleUJfalM2c1pEWjR6VGNyaTM2bm1xZkRMbUln?oc=5",
+      "first_seen": "2026-12-19T16:00:46Z",
+      "focus": [
+        "研究開発",
+        "生産・事業化"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "6e1bfcaf37f3e952f44c",
       "title": "ちとせ研究所、培養肉の方にも参入すると思って結構ワクワクしてたのですが... 補助金によく採択されてる企業なので、今回のような不正があると、今後のバイオものづくり文脈でも影響が大きそうですね。",
