@@ -3,7 +3,9 @@ from __future__ import annotations
 import sys
 import unittest
 from datetime import datetime, timezone
+from email.message import EmailMessage
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +15,38 @@ import send_email  # noqa: E402
 
 
 class HourlyEmailTests(unittest.TestCase):
+    @patch("send_email.ssl.create_default_context")
+    @patch("send_email.smtplib.SMTP")
+    @patch("send_email.smtplib.SMTP_SSL")
+    def test_gmail_falls_back_to_starttls_when_ssl_disconnects(
+        self,
+        smtp_ssl: MagicMock,
+        smtp_starttls: MagicMock,
+        create_context: MagicMock,
+    ) -> None:
+        smtp_ssl.return_value.__enter__.return_value.login.side_effect = (
+            send_email.smtplib.SMTPServerDisconnected("closed")
+        )
+        starttls_client = smtp_starttls.return_value.__enter__.return_value
+        message = EmailMessage()
+
+        send_email.send_message_via_smtp(
+            message,
+            "sender@example.com",
+            "password",
+            "smtp.gmail.com",
+            465,
+        )
+
+        smtp_starttls.assert_called_once_with("smtp.gmail.com", 587, timeout=30)
+        starttls_client.starttls.assert_called_once_with(
+            context=create_context.return_value
+        )
+        starttls_client.login.assert_called_once_with(
+            "sender@example.com", "password"
+        )
+        starttls_client.send_message.assert_called_once_with(message)
+
     def test_category_text_supports_group_articles(self) -> None:
         self.assertEqual(
             send_email.category_text({"category_ids": ["group"]}),

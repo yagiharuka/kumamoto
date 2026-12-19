@@ -158,6 +158,41 @@ def atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
             os.unlink(temp_name)
 
 
+def send_message_via_smtp(
+    message: EmailMessage,
+    username: str,
+    password: str,
+    host: str,
+    port: int,
+) -> None:
+    context = ssl.create_default_context()
+    attempts = [("SSL", port)]
+    if host == "smtp.gmail.com" and port != 587:
+        attempts.append(("STARTTLS", 587))
+
+    errors = []
+    for mode, attempt_port in attempts:
+        try:
+            if mode == "SSL":
+                with smtplib.SMTP_SSL(
+                    host, attempt_port, context=context, timeout=30
+                ) as smtp:
+                    smtp.login(username, password)
+                    smtp.send_message(message)
+            else:
+                with smtplib.SMTP(host, attempt_port, timeout=30) as smtp:
+                    smtp.ehlo()
+                    smtp.starttls(context=context)
+                    smtp.ehlo()
+                    smtp.login(username, password)
+                    smtp.send_message(message)
+            return
+        except (OSError, smtplib.SMTPException) as error:
+            errors.append(f"{mode}/{attempt_port}: {error}")
+
+    raise RuntimeError("; ".join(errors))
+
+
 def build_message(result: dict[str, Any], sender: str, recipient: str) -> EmailMessage:
     status = result.get("status")
     run_at = result.get("run_at_jst", "時刻不明")
@@ -269,10 +304,7 @@ def main() -> int:
     }
     message = build_message(result, sender, recipient)
 
-    context = ssl.create_default_context()
-    with smtplib.SMTP_SSL(host, port, context=context, timeout=30) as smtp:
-        smtp.login(username, password)
-        smtp.send_message(message)
+    send_message_via_smtp(message, username, password, host, port)
     state_update["last_sent_at"] = iso_utc(run_at)
     atomic_write_json(STATE_PATH, state_update)
     print(f"Update email sent to {recipient}.")
