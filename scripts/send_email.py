@@ -285,7 +285,7 @@ def main() -> int:
         return 0
 
     username = os.environ.get("SMTP_USERNAME", "").strip()
-    password = os.environ.get("SMTP_APP_PASSWORD", "").strip()
+    password = "".join(os.environ.get("SMTP_APP_PASSWORD", "").split())
     recipient = os.environ.get("ALERT_EMAIL_TO", "").strip()
     sender = os.environ.get("SMTP_FROM", "").strip() or username
     if not username or not password or not recipient:
