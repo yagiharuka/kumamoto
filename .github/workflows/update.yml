@@ -109,7 +109,7 @@ jobs:
           ${{ always() &&
               steps.fallback_guard.outputs.should_run == 'true' &&
               ((github.event_name == 'workflow_dispatch' && inputs.send_email) ||
-               (github.event_name == 'schedule' && github.event.schedule == '13 * * * *')) }}
+               github.event_name == 'schedule') }}
         continue-on-error: true
         env:
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
