@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T08:00:44Z",
-  "updated_at_jst": "2026/12/19 17:00 JST",
+  "updated_at": "2026-12-19T08:22:39Z",
+  "updated_at_jst": "2026/12/19 17:22 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 33,
-  "source_count": 8,
+  "article_count": 39,
+  "source_count": 9,
   "tracked_sources": [
     {
       "id": "asahi",
@@ -61,11 +61,17 @@
       "id": "chitose",
       "name": "CHITOSE GROUP",
       "group": "公式発表"
+    },
+    {
+      "id": "x",
+      "name": "X",
+      "group": "SNS"
     }
   ],
   "source_counts": {
+    "x": 5,
     "nedo": 1,
-    "chitose": 22,
+    "chitose": 23,
     "prtimes": 3,
     "publisher-16207aa9c3aa": 1,
     "publisher-9d4de74f5ffa": 3,
@@ -96,12 +102,29 @@
     }
   ],
   "category_counts": {
-    "laboratory": 8,
-    "group": 32,
-    "projects": 17,
+    "laboratory": 11,
+    "group": 38,
+    "projects": 18,
     "funding": 1
   },
   "items": [
+    {
+      "id": "30b48024870eb4bde869",
+      "title": "ちとせ研究所は割と地に足着いた事業多いイメージだったんですが、最近展示会で見るとバイオ燃料関係のデカプロジェクトをぶち上げてるっぽくて大丈夫かなこれ・・・と思ってました",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-18T14:52:49Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9LRW1SQUtwNURTWFZGa2M5elEzSWx1MkpPRmU5bUhpUW1xajUyREZqT1BZamlRQzlRNzNjMFVrV1JYaU9RVW1nRXlYOFdDOHF4VHJRb3V2WEhNRlVaVmpZ?oc=5",
+      "first_seen": "2026-12-19T08:22:39Z",
+      "focus": [
+        "研究開発"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "e725fce0228b3e08f6a5",
       "title": "補助金交付等の停止及び契約に係る指名停止措置並びに民事再生手続開始の申立てについて",
@@ -120,6 +143,20 @@
         "group",
         "laboratory",
         "projects"
+      ]
+    },
+    {
+      "id": "683cc1170df2ada7d4cf",
+      "title": "「ちとせメソッド」でサポートするトップスイマーら(NECグリーンスイミングクラブ所属)が、愛知・名古屋2026アジアパラ競技大会にて金・銀・銅メダル計6個を獲得",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-12-07T09:05:09Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5jXzhhZTk5WWNseWNaZ0dfM1A2SUJyc0xVQldfdlpaRG9rTjlvMEx4eDFQZEpObk9wNHFONFJHa3ZjclVHUm1vTzJaUGo0UGc?oc=5",
+      "first_seen": "2026-12-19T08:22:39Z",
+      "focus": [],
+      "category_ids": [
+        "group"
       ]
     },
     {
@@ -154,6 +191,24 @@
       ]
     },
     {
+      "id": "b3bcd8236451f392ff28",
+      "title": "カルッツかわさきで開催された #第19回川崎国際環境技術展 で、 #greenexpo2027 に向けたトークセッションが11日に開かれました🌱 市内企業のレゾナック、ちとせ研究所、J&T環境と、東京科学大学、川崎市建設緑政局グリーンコミュニティ推進室の担当者が登壇✨ケミカルリ",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-11-18T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1IbVNlVm9oZWNJMWFqbDhES0NEelQtVEIwd3BOaHNXMDdoaTZJcTZyRHhwVUVXT0l0WVU3WWZxY1Ezd0s2LV8yRmFjNkhjMnk2SEJXU09rNDF5TzlHY19yNXRB?oc=5",
+      "first_seen": "2026-12-19T08:22:39Z",
+      "focus": [
+        "研究開発",
+        "サステナビリティ"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "130653b86ed23e90a4d2",
       "title": "「ちとせアカデミー」の情報発信先について",
       "source": "CHITOSE GROUP",
@@ -162,6 +217,20 @@
       "published_at": "2026-11-13T08:00:00Z",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBoalFHT3FwdDFjNTJ5TXFzUWM0emdIUWs0R2FfazZ3MEc5WDNtRXV4Tjl5Rm5ZeXRvY3luTW5JUlNWdEd3QzVzcGNUNWJnaTA?oc=5",
       "first_seen": "2026-12-18T08:18:14Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "b9e43abd5b4669551187",
+      "title": "【11月9日】日刊クラフトビール通信:伊勢角屋麦酒×ちとせグループの藻入り「みどり」のセゾン!&エチゴビールのダブルベリー、ブルックリンディフェンダーIPAも発売予告! https://t.co/UHgMZVXTeC #ビアなび #クラフトビール @BEER__naviより",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-11-08T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE96VGNhN3BtNUdDenZVc0tacUVPaDNpRkZQajR3WWVaWmVkY1FjdmRMOUZtQ3p3d1NpQV9DMXJTTEw4cjU3NDd0WlI1azJYLV85QzhZSXFvUHJDM2tSVklLYg?oc=5",
+      "first_seen": "2026-12-19T08:22:39Z",
       "focus": [],
       "category_ids": [
         "group"
@@ -352,6 +421,23 @@
       ]
     },
     {
+      "id": "c671b214c2b07963e00e",
+      "title": "「加速するサーキュラービジネス。共創のギアが、未来を動かす。」130を超える企業・団体が集う「第19回川崎国際環境技術展」に、CHITOSE Groupの林愛子が登壇予定🌱 12日(10:30〜12:00)です。ぜひ会場でお会いしましょう!",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-09-16T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBLRmhSMUFza2E3UnFLZHpHYWVEM1FhQkFSUDczSEk0V2JWaXdCaWNoSTdLWkVjeldneXVRb1NzTTVMNnNXM2NYWmJBVlhJdndpNjY0WkdEcjZtVy1KSlB3NE96VQ?oc=5",
+      "first_seen": "2026-12-19T08:22:39Z",
+      "focus": [
+        "研究開発",
+        "サステナビリティ"
+      ],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
       "id": "c323795ee0d92688cb17",
       "title": "横浜DeNAベイスターズ選手の活躍を支える「ちとせアカデミー」、ファン参加型キャンペーンを開催!無料の「腸と心のタイプ診断」と「会員登録」で、選手サイン入りグッズが抽選で10名様に当たる!",
       "source": "CHITOSE GROUP",
@@ -363,6 +449,25 @@
       "focus": [],
       "category_ids": [
         "group"
+      ]
+    },
+    {
+      "id": "7b8a3a938c66be9a1a11",
+      "title": "/ バイオで世界を変える、 ちとせ研究所で〜す!!️!!️ \\ 🎤北島三郎のMATSURI!!️ 🎤White Berryの夏MATSURI!!️ ちとせ、KSPふれあい夏まつりにて 大熱演させていただきやしたっ🏮🔥",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-07-24T07:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE8zeVdHQnZMeGUzSjB6NmEtVGxFNmN0UnVJZnVJY1dsUW9aSHRRelREcUpSVVRiMEgzNnZuMHY5SEswY0hjS0pCT1hUN21JRXhjZnB5VWwzc3hvZDJyZmVqM2dGbw?oc=5",
+      "first_seen": "2026-12-19T08:22:39Z",
+      "focus": [
+        "藻類・MATSURI",
+        "研究開発"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory",
+        "projects"
       ]
     },
     {
