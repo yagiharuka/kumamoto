@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T15:00:55Z",
-  "updated_at_jst": "2026/12/20 00:00 JST",
+  "updated_at": "2026-12-19T15:30:45Z",
+  "updated_at_jst": "2026/12/20 00:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 41,
+  "article_count": 42,
   "source_count": 9,
   "tracked_sources": [
     {
@@ -69,7 +69,7 @@
     }
   ],
   "source_counts": {
-    "x": 6,
+    "x": 7,
     "nedo": 1,
     "chitose": 24,
     "prtimes": 3,
@@ -102,10 +102,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 12,
-    "group": 40,
+    "laboratory": 13,
+    "group": 41,
     "projects": 19,
-    "funding": 1
+    "funding": 2
   },
   "items": [
     {
@@ -141,6 +141,25 @@
         "研究開発"
       ],
       "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "238075bed592087f1b8e",
+      "title": "は?NEDOのGI基金事業で89億円の不正があり、委託金の回収と事業再生のためにNEDOがちとせ研究所の民事再生手続きを申し立てただあ??こりゃあヤバイやつだぞ... 「当機構は、株式会社ちとせ研究所が実施した委託事業において、工事が未完了であるにもかかわらず",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-18T14:15:42Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9PWF9yRWxjUzRpY2NkaUY3U3NOVjZoajAxdTVsQkV5bjFsbVh5dEw0aDNnNVBqTHc0dVI0U1o4RWdjazBhbVo4X1VNcm10SlBlU01EZnNqak5kSHJNM2tR?oc=5",
+      "first_seen": "2026-12-19T15:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
         "group",
         "laboratory"
       ]
@@ -789,5 +808,5 @@
       ]
     }
   ],
-  "collection_status": "degraded"
+  "collection_status": "ok"
 }
