@@ -189,6 +189,13 @@ OUTLETS = (
         ("CHITOSE GROUP", "ちとせグループ"),
         "chitose-bio.com",
     ),
+    Outlet(
+        "x",
+        "X",
+        "SNS",
+        ("X", "X（旧Twitter）", "Twitter"),
+        "x.com",
+    ),
 )
 
 # Google News ranks and caps broad searches. These domains get an additional

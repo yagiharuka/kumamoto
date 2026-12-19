@@ -95,6 +95,26 @@ class HourlyEmailTests(unittest.TestCase):
 
         self.assertEqual(selected, [])
 
+    def test_x_posts_are_never_emailed(self) -> None:
+        after = datetime(2026, 7, 29, 13, 0, tzinfo=timezone.utc)
+        through = datetime(2026, 7, 29, 14, 0, tzinfo=timezone.utc)
+
+        selected = send_email.select_unnotified_items(
+            [
+                {
+                    "id": "x-post",
+                    "source_id": "x",
+                    "source_group": "SNS",
+                    "first_seen": "2026-07-29T13:30:00Z",
+                    "published_at": "2026-07-29T13:29:00Z",
+                }
+            ],
+            after,
+            through,
+        )
+
+        self.assertEqual(selected, [])
+
     def test_email_groups_all_categories_and_does_not_truncate(self) -> None:
         items = []
         for index in range(30):

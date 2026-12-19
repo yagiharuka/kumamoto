@@ -67,6 +67,13 @@ class OutletTests(unittest.TestCase):
         self.assertIsNotNone(outlet)
         self.assertEqual(outlet.id, "chitose")
 
+    def test_x_is_classified_as_social_media(self) -> None:
+        for label in ("X", "X（旧Twitter）", "Twitter"):
+            outlet = collect.resolve_outlet(label)
+            self.assertIsNotNone(outlet)
+            self.assertEqual(outlet.id, "x")
+            self.assertEqual(outlet.group, "SNS")
+
 
 class ParsingTests(unittest.TestCase):
     def test_parse_and_strip_exact_source_suffix(self) -> None:
@@ -268,6 +275,9 @@ class ParsingTests(unittest.TestCase):
 
 
 class CollectionTests(unittest.TestCase):
+    def test_x_is_in_targeted_discovery_domains(self) -> None:
+        self.assertIn("x.com", collect.DISCOVERY_DOMAINS)
+
     def test_each_discovery_domain_is_searched_once_and_classified(self) -> None:
         targeted_record = collect.parse_rss(
             rss_item(

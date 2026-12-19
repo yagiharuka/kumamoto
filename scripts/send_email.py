@@ -116,6 +116,8 @@ def select_unnotified_items(
 ) -> list[dict[str, Any]]:
     selected = []
     for item in items:
+        if item.get("source_group") == "SNS" or item.get("source_id") == "x":
+            continue
         first_seen = parse_utc(item.get("first_seen"))
         published_at = parse_utc(item.get("published_at"))
         if (
