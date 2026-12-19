@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T17:30:45Z",
-  "updated_at_jst": "2026/12/20 02:30 JST",
+  "updated_at": "2026-12-19T17:38:16Z",
+  "updated_at_jst": "2026/12/20 02:38 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 45,
+  "article_count": 46,
   "source_count": 10,
   "tracked_sources": [
     {
@@ -69,7 +69,7 @@
     }
   ],
   "source_counts": {
-    "x": 9,
+    "x": 10,
     "publisher-c6acf366f3a4": 1,
     "nedo": 1,
     "chitose": 24,
@@ -103,10 +103,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 16,
-    "group": 44,
+    "laboratory": 17,
+    "group": 45,
     "projects": 19,
-    "funding": 4
+    "funding": 5
   },
   "items": [
     {
@@ -162,6 +162,25 @@
         "生産・事業化"
       ],
       "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "c3c37e1bfbee55d1287f",
+      "title": "よく読んでなかったけどちとせ研究所の民事再生をNEDOが申し立てたのか そんなことあるんだ",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T09:03:22Z",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE40YTRPSktIY1pnU1J3Q0VVWmwxRDZYU3oxZHF5c0k1Zk50d184NnZQRXlwMDJ6UzZLVGhaT1BkU05MSGsyTnVZeVVwRTdvaTRFLUxSTkNBbC02dS10?oc=5",
+      "first_seen": "2026-12-19T17:38:16Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
         "group",
         "laboratory"
       ]
