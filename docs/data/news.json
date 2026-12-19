@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T20:00:47Z",
-  "updated_at_jst": "2026/12/20 05:00 JST",
+  "updated_at": "2026-12-19T20:30:45Z",
+  "updated_at_jst": "2026/12/20 05:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 46,
+  "article_count": 48,
   "source_count": 10,
   "tracked_sources": [
     {
@@ -69,7 +69,7 @@
     }
   ],
   "source_counts": {
-    "x": 10,
+    "x": 12,
     "publisher-c6acf366f3a4": 1,
     "nedo": 1,
     "chitose": 24,
@@ -103,10 +103,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 17,
-    "group": 45,
+    "laboratory": 19,
+    "group": 47,
     "projects": 19,
-    "funding": 5
+    "funding": 6
   },
   "items": [
     {
@@ -149,6 +149,25 @@
       ]
     },
     {
+      "id": "822fb304e2f14768633f",
+      "title": "NEDOが、ちとせ研究所に対し #民事再生法 の適用を申し立てたことを公表 https://t.co/JiBXzTsj2m",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T15:33:22Z",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5EMUZhRjdwZUdpdjFadUJpa1BLelpMZ08xOU1CV242cTFhVzhkTEMzVmhUUHF4OGNTYmxHeFJ5d1p0SUtsUng0SjFGOE5QUEprd1E3YWFGV1h5eWs?oc=5",
+      "first_seen": "2026-12-19T20:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "2a4ba400ed3e5f0ecf06",
       "title": "ちとせ研究所の生産設備が欲しいスタートアップは結構あるんじゃないか。ぼくも欲しい",
       "source": "X",
@@ -160,6 +179,23 @@
       "focus": [
         "研究開発",
         "生産・事業化"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "21598c21c318a5042a22",
+      "title": "超有名声優釘宮理恵さんと同姓同名別人が代表取締役なちとせ研究所",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T11:58:31Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1XU2MwOEJUU0ZKSVN3ZDUxaFg3aXB3SmVicXJaWnNDendUUzQ0enBhdHZIZXA4cUZQV05GazdlQzJvRUl2U1JvSnZXVGplWDBjZ1JKTVphNndKUXl1OV9jNw?oc=5",
+      "first_seen": "2026-12-19T20:30:45Z",
+      "focus": [
+        "研究開発"
       ],
       "category_ids": [
         "group",
