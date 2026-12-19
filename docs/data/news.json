@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T16:30:45Z",
-  "updated_at_jst": "2026/12/20 01:30 JST",
+  "updated_at": "2026-12-19T17:00:48Z",
+  "updated_at_jst": "2026/12/20 02:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 44,
+  "article_count": 45,
   "source_count": 10,
   "tracked_sources": [
     {
@@ -69,8 +69,8 @@
     }
   ],
   "source_counts": {
+    "x": 9,
     "publisher-c6acf366f3a4": 1,
-    "x": 8,
     "nedo": 1,
     "chitose": 24,
     "prtimes": 3,
@@ -103,12 +103,32 @@
     }
   ],
   "category_counts": {
-    "laboratory": 15,
-    "group": 43,
+    "laboratory": 16,
+    "group": 44,
     "projects": 19,
-    "funding": 3
+    "funding": 4
   },
   "items": [
+    {
+      "id": "ddcd7da92782fad63c06",
+      "title": "またNEDOか。 入口も出口も、チェックは無かった 2026年12月18日、NEDOが発表した。株式会社ちとせ研究所が、グリーンイノベーション基金事業で、工事が未完了なのに「完了した」とする虚偽の報告・費用請求を行っていた、と。 NEDOは委託費約89億円の返還を請求し、交",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T15:58:23Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9VWEdrVFdYNjFOODg4OVp2N2Z4eGs3c1JpM3hXWFJNMERXWTl3dzdTd3ZkTUNvektkX000dnhyR0ZWZS02YWVpWmpCMjZ3OUdRaEJTM1g3YU1kejVBWVdJ?oc=5",
+      "first_seen": "2026-12-19T17:00:48Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "78a4dd15a6814dd62ce7",
       "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク)",
