@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T03:00:43Z",
-  "updated_at_jst": "2026/12/20 12:00 JST",
+  "updated_at": "2026-12-20T03:31:04Z",
+  "updated_at_jst": "2026/12/20 12:31 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 16,
+  "article_count": 19,
   "source_count": 3,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 14,
+    "x": 17,
     "yahoo": 1,
     "nedo": 1
   },
@@ -321,12 +321,33 @@
     }
   ],
   "category_counts": {
-    "laboratory": 16,
-    "group": 16,
-    "projects": 2,
-    "funding": 12
+    "laboratory": 19,
+    "group": 19,
+    "projects": 3,
+    "funding": 15
   },
   "items": [
+    {
+      "id": "ac1a8e34508081b9bdce",
+      "title": "補助金不正で民事再生 NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/C4yQDCZB9V",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T02:29:46Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1mX0pRS0pHM3I0ZFNRektYb2RtVkwwMzBGWVZVaHAxRFZRUmNVUHlMWXQ5OUVCUkZIZXdiN3d1RkNhTzM2aTBsYWRsSkdyX051S0JRRVF2S09CU3RlbGFZ?oc=5",
+      "first_seen": "2026-12-20T03:31:04Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory",
+        "projects"
+      ]
+    },
     {
       "id": "9bc384e40cc6d0a60452",
       "title": "ちとせ研究所の民事再生やスパイバーの整理など、国を挙げてバックアップしてたバイオベンチャーに逆風が吹いてる&吹きそう。 「スケールの壁」が死の谷で、実験室の成功を巨大タンクで再現できるか、クリアできても工場建設費の高騰、安価な化学製品との価格競争が待って",
@@ -367,6 +388,26 @@
       ]
     },
     {
+      "id": "564278e10f3d6a421694",
+      "title": "【不祥事】評価額1000億円超えのバイオユニコーン「ちとせ研究所」、NEDOが「工事未了なのに完了と虚偽報告」と認定。補助金停止・約89億円の返還請求、さらにNEDO自ら民事再生を申立て。 評価額は1000億円超え(2枚目)。出資者には資生堂、みずほ銀行、三井住友銀行",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T00:17:41Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBTUjIzMnUxazd6a3c5d2h0ZE82WnRFbTBYTHZPMkFHTlh4bHdiZzI3S2NYLWpPWDRSUDF5TUJ4S29rZEVmd1F5Z0toWTNjcFJ4dUlwc3dQZUl4X0JWWmdj?oc=5",
+      "first_seen": "2026-12-20T03:31:04Z",
+      "focus": [
+        "研究開発",
+        "資金調達",
+        "公的資金"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "6aa70f980fc90453d5a7",
       "title": "【神奈川】NEDOがちとせ研究所の民事再生を申し立て、委託費約89億円を返還請求 580億円規模のバイオ事業に採択、グループで73億円調達 https://t.co/Fp0uG8NXai",
       "source": "X",
@@ -395,6 +436,25 @@
       "published_at": "2026-12-19T21:47:15Z",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBvS09yc29uRS1zMkhsRjMwZ1BNY0RQd3pYTFhiZmdrVFVqY01VdkJHR1RRTlI3VWkyRHp1TzNSRFR2YnZFVmhTWktmVlh2ZDJuQjVYMnhmUWRGMmpBVzZ3dg?oc=5",
       "first_seen": "2026-12-20T01:24:29Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "efb034683e983535340a",
+      "title": "代表取締役COO 釘宮 理恵の部分を見てあの界隈が大騒ぎになるでしょう https://t.co/pLQprtsaVd 【帝国データバンク】NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T21:02:40Z",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB4UXB4U0lxcVpoaFFqTjhGcDAzQklEMkNLSmcxWElaQ3FkSTdpb3h6VUd5V0hqdXotZmlrUmhkRDZtOUhBcHZwR3Y1RVZTQXAtX1FqbTVwZWRFYkRTS2UyajM2TFY?oc=5",
+      "first_seen": "2026-12-20T03:31:04Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
