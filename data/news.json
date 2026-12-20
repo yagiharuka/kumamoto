@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T12:30:45Z",
-  "updated_at_jst": "2026/12/20 21:30 JST",
+  "updated_at": "2026-12-20T13:00:45Z",
+  "updated_at_jst": "2026/12/20 22:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 24,
+  "article_count": 25,
   "source_count": 3,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 22,
+    "x": 23,
     "yahoo": 1,
     "nedo": 1
   },
@@ -321,12 +321,33 @@
     }
   ],
   "category_counts": {
-    "laboratory": 24,
-    "group": 24,
-    "projects": 4,
-    "funding": 19
+    "laboratory": 25,
+    "group": 25,
+    "projects": 5,
+    "funding": 20
   },
   "items": [
+    {
+      "id": "749504f7d5b86086335e",
+      "title": "微細藻類の研究が問題なのではなくて、ちとせ研究所が不正してたってことですよね。 NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/0SubG8Ovpe",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T12:22:35Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1YTFZtV0t2S1MtQ2xUSVgwbkJaSHV1U0dkNjNHdlRkNkstX0kzNDNfREZCcGFHTnlTSldOSjlUNGMwNmlIMm9PVGxneUpqcU9HQnEzeDQ0c2FranZRVzZSVTdJUUFVSHc?oc=5",
+      "first_seen": "2026-12-20T13:00:45Z",
+      "focus": [
+        "藻類・MATSURI",
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory",
+        "projects"
+      ]
+    },
     {
       "id": "0348ecd348652204f9a4",
       "title": "あらら。この間話を聞いたばかりだよ。スパイバーもそうだけど、技術うんうんの前に急拡大しすぎるのが問題な気もする。事業拡大をやる人材育てないといけない→NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https",
