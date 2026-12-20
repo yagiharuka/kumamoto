@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T02:30:57Z",
-  "updated_at_jst": "2026/12/20 11:30 JST",
+  "updated_at": "2026-12-20T03:00:43Z",
+  "updated_at_jst": "2026/12/20 12:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 15,
+  "article_count": 16,
   "source_count": 3,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 13,
+    "x": 14,
     "yahoo": 1,
     "nedo": 1
   },
@@ -321,12 +321,32 @@
     }
   ],
   "category_counts": {
-    "laboratory": 15,
-    "group": 15,
+    "laboratory": 16,
+    "group": 16,
     "projects": 2,
-    "funding": 11
+    "funding": 12
   },
   "items": [
+    {
+      "id": "9bc384e40cc6d0a60452",
+      "title": "ちとせ研究所の民事再生やスパイバーの整理など、国を挙げてバックアップしてたバイオベンチャーに逆風が吹いてる&吹きそう。 「スケールの壁」が死の谷で、実験室の成功を巨大タンクで再現できるか、クリアできても工場建設費の高騰、安価な化学製品との価格競争が待って",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T02:29:07Z",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5pNHNsTU9nUWxKZGZGMlE5MnlYTWRVbldFWlQ3TnZ3M05rZVNIMHlRNTlxODNyTTJqU3dFYUtJcXNYNGZEeGdMdGxxME9tUlRIcU9fZWhwV0VjdDZ1WEZVNFdB?oc=5",
+      "first_seen": "2026-12-20T03:00:43Z",
+      "focus": [
+        "研究開発",
+        "生産・事業化",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "25fceea8eb87625c508c",
       "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/J5nRB4yqGZ",
