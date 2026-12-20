@@ -23,7 +23,7 @@ function jsonResponse(body, status = 200, headers = {}) {
   });
 }
 
-async function dispatchWorkflow(env, { sendEmail, trigger }) {
+async function dispatchWorkflow(env, { trigger }) {
   if (!env.GITHUB_TOKEN) {
     throw new Error("GITHUB_TOKEN is not configured");
   }
@@ -42,7 +42,6 @@ async function dispatchWorkflow(env, { sendEmail, trigger }) {
       body: JSON.stringify({
         ref: "main",
         inputs: {
-          send_email: sendEmail,
           trigger,
         },
       }),
@@ -83,7 +82,7 @@ async function handleButtonRequest(request, env) {
     );
   }
 
-  await dispatchWorkflow(env, { sendEmail: false, trigger: "website" });
+  await dispatchWorkflow(env, { trigger: "website" });
 
   await cooldown.cache.put(
     cooldown.key,
@@ -132,7 +131,6 @@ export default {
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(
       dispatchWorkflow(env, {
-        sendEmail: false,
         trigger: "cloudflare-cron",
       }),
     );
