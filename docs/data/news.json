@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T06:19:58Z",
-  "updated_at_jst": "2026/12/20 15:19 JST",
+  "updated_at": "2026-12-20T06:30:48Z",
+  "updated_at_jst": "2026/12/20 15:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 19,
+  "article_count": 20,
   "source_count": 3,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 17,
+    "x": 18,
     "yahoo": 1,
     "nedo": 1
   },
@@ -321,12 +321,32 @@
     }
   ],
   "category_counts": {
-    "laboratory": 19,
-    "group": 19,
+    "laboratory": 20,
+    "group": 20,
     "projects": 3,
-    "funding": 15
+    "funding": 16
   },
   "items": [
+    {
+      "id": "d950faf7120e4ca66e8f",
+      "title": "補助金不正受給のちとせ研究所、 代表が「釘宮理恵」さんなのがすごい... ※当然ですが声優さんとは別人 https://t.co/08rfbTjPYy",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T05:47:23Z",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAtY0IwQVJGMm8yOUpEVU95d1hPU1lOQTdIX0ZuQmhSei1jLWEtNVk1Z3RhTzIwSHlMWHBFS2RCUVZ4YlBSZTROMkxRVTB1Mk53YV94b3lNUmxSNV9fM2VZVGlB?oc=5",
+      "first_seen": "2026-12-20T06:30:48Z",
+      "focus": [
+        "研究開発",
+        "不正受給・交付取消",
+        "公的資金"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "ac1a8e34508081b9bdce",
       "title": "補助金不正で民事再生 NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/C4yQDCZB9V",
