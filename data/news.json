@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T15:00:48Z",
-  "updated_at_jst": "2026/12/21 00:00 JST",
+  "updated_at": "2026-12-20T15:30:45Z",
+  "updated_at_jst": "2026/12/21 00:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 25,
+  "article_count": 27,
   "source_count": 3,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 23,
+    "x": 25,
     "yahoo": 1,
     "nedo": 1
   },
@@ -321,10 +321,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 25,
-    "group": 25,
+    "laboratory": 26,
+    "group": 27,
     "projects": 5,
-    "funding": 20
+    "funding": 21
   },
   "items": [
     {
@@ -346,6 +346,22 @@
         "group",
         "laboratory",
         "projects"
+      ]
+    },
+    {
+      "id": "7407f27ef7a6979a132e",
+      "title": "ちとせグループなんて初めて聞いたけど、コーポレートサイト見ても何の事業やってる会社かよくわからなかった。説明もふわっとしてるし。各社は何を見て投資実行したんやろうか。夢追ってる感を出しておけば投資してくれるのかな。",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T11:10:19Z",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1NRlpvTzBDSEh4c1g3LUFZUUVVYjYwNUNvVkZEc0FNdFFOdG1vbFg3aDhneVprWVpnTElrMVBVcjd6WnlKbUY5Tmh1RE12MmtlYVpzYWFwUnV0QmZsS3pTa3lkVQ?oc=5",
+      "first_seen": "2026-12-20T15:30:45Z",
+      "focus": [
+        "資金調達"
+      ],
+      "category_ids": [
+        "group"
       ]
     },
     {
@@ -454,7 +470,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-20T00:53:30Z",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JQlFhbnA3MG1vdXg2LWZjSS1wS0UzU0ZtZzJkbm1IWkxnUDBwbEFsRlVneGtkNF91aUhUbExRSms3OTkyLVl3TS1Pb1BNRjBudWtCTU5DUGM5anJWd0E?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TWGJXQ1dXMEdDRUN4VUlJQkdjaTdpNUNkNjhYZkROaGd5WmtQWFNiaUExOTFqUU55SkdKOU5fckE3NDY1YktyazJHN2FvdTRHdktOUWhIaEs1MUsySW1USG1OLVFHOWRw?oc=5",
       "first_seen": "2026-12-20T11:07:34Z",
       "focus": [
         "藻類・MATSURI",
@@ -498,6 +514,25 @@
         "研究開発",
         "資金調達",
         "公的資金"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "cdf29e73164a243d691b",
+      "title": "NEDOが民事再生法の申し立てをした、ちとせ研究所って知らなくてNEDOの傘下なの?とわからなかったが、藤田朋宏 氏の率いる有望なベンチャー企業だったそう。 魚拓取ろうと思った経営陣のページはすでに魚拓が取られてた 代表の座右の銘は「迷った時はめんどくさい方を",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T23:35:45Z",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1tSXZIQ1BxeGJ0SzFhWnlCZHdTN3VSQUpqc0FoSkd0bEFUSVAydFdMMWRHOVZBYnBub09VN0oxVjNKZ25sNGdKbUd5eXBvZHhxQlUyQzBHYjN2US1TbXc?oc=5",
+      "first_seen": "2026-12-20T15:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
       ],
       "category_ids": [
         "funding",
