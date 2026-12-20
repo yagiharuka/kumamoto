@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T11:00:49Z",
-  "updated_at_jst": "2026/12/20 20:00 JST",
+  "updated_at": "2026-12-20T11:07:34Z",
+  "updated_at_jst": "2026/12/20 20:07 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 20,
+  "article_count": 22,
   "source_count": 3,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 18,
+    "x": 20,
     "yahoo": 1,
     "nedo": 1
   },
@@ -321,12 +321,31 @@
     }
   ],
   "category_counts": {
-    "laboratory": 20,
-    "group": 20,
-    "projects": 3,
-    "funding": 16
+    "laboratory": 22,
+    "group": 22,
+    "projects": 4,
+    "funding": 17
   },
   "items": [
+    {
+      "id": "0348ecd348652204f9a4",
+      "title": "あらら。この間話を聞いたばかりだよ。スパイバーもそうだけど、技術うんうんの前に急拡大しすぎるのが問題な気もする。事業拡大をやる人材育てないといけない→NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T07:33:36Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE44dWJFZEkxXzdVNk9iOGhZcDJQY1JKRENfRkg3R2o1MlFfd3BfZFVuRnhlc3lCZlRaaXR5Y3BIa2lvVXJNYkVxcTBDRlVtZDEtRHM2d3JmT2ZIdjNaeVZMUw?oc=5",
+      "first_seen": "2026-12-20T11:07:34Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "d950faf7120e4ca66e8f",
       "title": "補助金不正受給のちとせ研究所、 代表が「釘宮理恵」さんなのがすごい... ※当然ですが声優さんとは別人 https://t.co/08rfbTjPYy",
@@ -334,7 +353,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-20T05:47:23Z",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAtY0IwQVJGMm8yOUpEVU95d1hPU1lOQTdIX0ZuQmhSei1jLWEtNVk1Z3RhTzIwSHlMWHBFS2RCUVZ4YlBSZTROMkxRVTB1Mk53YV94b3lNUmxSNV9fM2VZVGlB?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5JVTB1NnlqUkFsREVNSm1yMnZLX05kMTl4cUk2Ni1XVllkQ0paUzRjS1lGVlNUUW5waDhLMjJIY3FLS0dkYl9reVlFT1MtdWJkaEpfWmRCOXpvRlY2N0N5WUJJaE9UclR4X2VEWA?oc=5",
       "first_seen": "2026-12-20T06:30:48Z",
       "focus": [
         "研究開発",
@@ -389,13 +408,32 @@
       ]
     },
     {
+      "id": "29759cf986132e4fb867",
+      "title": "万博の日本館では藻類の展示が中心やったけど、確かアレもちとせ研究所の企画だったかと思います。うーん、哀しい気持ちになりますね。。。",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T00:53:30Z",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JQlFhbnA3MG1vdXg2LWZjSS1wS0UzU0ZtZzJkbm1IWkxnUDBwbEFsRlVneGtkNF91aUhUbExRSms3OTkyLVl3TS1Pb1BNRjBudWtCTU5DUGM5anJWd0E?oc=5",
+      "first_seen": "2026-12-20T11:07:34Z",
+      "focus": [
+        "藻類・MATSURI",
+        "研究開発"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory",
+        "projects"
+      ]
+    },
+    {
       "id": "25fceea8eb87625c508c",
       "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/J5nRB4yqGZ",
       "source": "X",
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-20T00:36:40Z",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE92Q1ZDRnJyRFBsWjExYVdXeGw3dTBEUF93dWlTeFFtX1ZTSEpIOEVBTWRDb1hSZkZ4cnBsY0pjRmtLUnNsVzRkVk5xcFp5VmhpTHl3ZU1aREJtQjVaSFE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5YOERNZTlGQTEyWkFPTGIySjVIUlU4VWtBb3lPbUhNcFZvdGczVl9jZ0hDbmlBMG5WaU1GTkVXbGE0WWgzSGVvd2xVb1BORE1ZcERHN1UteERYckhUSHc?oc=5",
       "first_seen": "2026-12-20T01:24:29Z",
       "focus": [
         "研究開発",
