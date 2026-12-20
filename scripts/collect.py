@@ -28,6 +28,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
+from zoneinfo import ZoneInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,7 +36,8 @@ ARCHIVE_PATH = ROOT / "data" / "news.json"
 PUBLIC_PATH = ROOT / "docs" / "data" / "news.json"
 RESULT_PATH = ROOT / ".work" / "update_result.json"
 
-COVERAGE_START = datetime(2026, 1, 1, tzinfo=timezone.utc)
+COVERAGE_START = datetime(2026, 12, 18, 8, 29, tzinfo=timezone.utc)
+JST = ZoneInfo("Asia/Tokyo")
 CADENCE_MINUTES = 30
 MAX_RESPONSE_BYTES = 6 * 1024 * 1024
 REQUEST_TIMEOUT_SECONDS = 18
@@ -44,7 +46,7 @@ USER_AGENT = "ChitoseNewsWatch/1.0 (+https://github.com/yagiharuka/kumamoto)"
 GOOGLE_NEWS_RSS = "https://news.google.com/rss/search"
 NEDO_NEWS_INDEX = "https://www.nedo.go.jp/news/index.html"
 QUERY_LABEL = "ちとせ研究所・ちとせグループ（CHITOSE GROUP）"
-TARGETED_QUERY = '("ちとせ研究所" OR "ちとせグループ" OR "CHITOSE GROUP") after:2026-01-01'
+TARGETED_QUERY = '("ちとせ研究所" OR "ちとせグループ" OR "CHITOSE GROUP") after:2026-12-18'
 RSS_DEGRADED_WARNING = "Google News RSS unavailable; NEDO direct only"
 
 
@@ -71,8 +73,8 @@ CATEGORIES = (
         "ちとせ研究所",
         "株式会社ちとせ研究所に関する報道",
         (
-            '"ちとせ研究所" after:2026-01-01',
-            '"株式会社ちとせ研究所" after:2026-01-01',
+            '"ちとせ研究所" after:2026-12-18',
+            '"株式会社ちとせ研究所" after:2026-12-18',
         ),
     ),
     Category(
@@ -80,9 +82,9 @@ CATEGORIES = (
         "ちとせグループ",
         "CHITOSE GROUPとグループ企業に関する報道",
         (
-            '"ちとせグループ" after:2026-01-01',
-            '"CHITOSE GROUP" after:2026-01-01',
-            'ちとせ バイオ 企業 after:2026-01-01',
+            '"ちとせグループ" after:2026-12-18',
+            '"CHITOSE GROUP" after:2026-12-18',
+            'ちとせ バイオ 企業 after:2026-12-18',
         ),
     ),
     Category(
@@ -90,8 +92,8 @@ CATEGORIES = (
         "事業・プロジェクト",
         "MATSURI、微細藻類、バイオものづくり等の事業",
         (
-            'ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-01-01',
-            'CHITOSE (MATSURI OR algae OR bioeconomy) after:2026-01-01',
+            'ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-12-18',
+            'CHITOSE (MATSURI OR algae OR bioeconomy) after:2026-12-18',
         ),
     ),
     Category(
@@ -99,9 +101,9 @@ CATEGORIES = (
         "公的資金・不正受給",
         "不正受給、交付取消、補助金返還等に関する報道",
         (
-            '"ちとせ研究所" (不正受給 OR 補助金 OR 交付取消 OR 返還) after:2026-01-01',
-            'ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-01-01',
-            '"CHITOSE GROUP" (fraud OR subsidy OR repayment) after:2026-01-01',
+            '"ちとせ研究所" (不正受給 OR 補助金 OR 交付取消 OR 返還) after:2026-12-18',
+            'ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-12-18',
+            '"CHITOSE GROUP" (fraud OR subsidy OR repayment) after:2026-12-18',
         ),
     ),
 )
@@ -190,6 +192,321 @@ OUTLETS = (
         "chitose-bio.com",
     ),
     Outlet(
+        "yahoo",
+        "Yahoo!ニュース",
+        "ニュース配信",
+        ("Yahoo!ニュース", "Yahooニュース"),
+        "news.yahoo.co.jp",
+    ),
+    Outlet(
+        "toyokeizai",
+        "東洋経済オンライン",
+        "経済媒体",
+        ("東洋経済オンライン", "東洋経済"),
+        "toyokeizai.net",
+    ),
+    Outlet(
+        "diamond",
+        "ダイヤモンド・オンライン",
+        "経済媒体",
+        ("ダイヤモンド・オンライン", "ダイヤモンドオンライン"),
+        "diamond.jp",
+    ),
+    Outlet(
+        "tdb",
+        "帝国データバンク",
+        "信用調査",
+        ("帝国データバンク",),
+        "tdb.co.jp",
+    ),
+    Outlet(
+        "tsr",
+        "東京商工リサーチ",
+        "信用調査",
+        ("東京商工リサーチ",),
+        "tsr-net.co.jp",
+    ),
+    Outlet(
+        "chemicaldaily",
+        "化学工業日報",
+        "専門紙",
+        ("化学工業日報", "化学工業日報 電子版"),
+        "chemicaldaily.co.jp",
+    ),
+    Outlet(
+        "nikkankogyo",
+        "日刊工業新聞",
+        "専門紙",
+        ("日刊工業新聞", "日刊工業新聞 電子版"),
+        "nikkan.co.jp",
+    ),
+    Outlet(
+        "newswitch",
+        "ニュースイッチ",
+        "専門紙",
+        ("ニュースイッチ", "ニュースイッチ by 日刊工業新聞社"),
+        "newswitch.jp",
+    ),
+    Outlet(
+        "nikkeibio",
+        "日経バイオテクONLINE",
+        "専門紙",
+        ("日経バイオテクONLINE", "日経バイオテク"),
+        "bio.nikkeibp.co.jp",
+    ),
+    Outlet(
+        "meti",
+        "経済産業省",
+        "公式発表",
+        ("経済産業省", "METI"),
+        "meti.go.jp",
+    ),
+    Outlet(
+        "jst",
+        "科学技術振興機構",
+        "公式発表",
+        ("科学技術振興機構", "JST"),
+        "jst.go.jp",
+    ),
+    Outlet(
+        "utokyo",
+        "東京大学",
+        "大学・研究機関",
+        ("東京大学", "東京大学大学院工学系研究科"),
+        "u-tokyo.ac.jp",
+    ),
+    Outlet(
+        "reuters",
+        "ロイター",
+        "海外通信・経済",
+        ("ロイター", "Reuters", "REUTERS"),
+        "reuters.com",
+    ),
+    Outlet(
+        "bloomberg",
+        "Bloomberg",
+        "海外通信・経済",
+        ("Bloomberg", "ブルームバーグ"),
+        "bloomberg.co.jp",
+    ),
+    Outlet(
+        "tbs",
+        "TBS NEWS DIG",
+        "テレビ報道",
+        ("TBS NEWS DIG", "TBS NEWS DIG Powered by JNN"),
+        "newsdig.tbs.co.jp",
+    ),
+    Outlet(
+        "ntv",
+        "日テレNEWS NNN",
+        "テレビ報道",
+        ("日テレNEWS NNN", "日テレNEWS"),
+        "news.ntv.co.jp",
+    ),
+    Outlet(
+        "fnn",
+        "FNNプライムオンライン",
+        "テレビ報道",
+        ("FNNプライムオンライン",),
+        "fnn.jp",
+    ),
+    Outlet(
+        "tvasahi",
+        "テレ朝news",
+        "テレビ報道",
+        ("テレ朝news", "テレビ朝日系（ANN）"),
+        "news.tv-asahi.co.jp",
+    ),
+    Outlet(
+        "txbiz",
+        "テレ東BIZ",
+        "テレビ報道",
+        ("テレ東BIZ", "テレビ東京"),
+        "txbiz.tv-tokyo.co.jp",
+    ),
+    Outlet(
+        "facta",
+        "FACTA",
+        "週刊誌・調査報道",
+        ("FACTA", "FACTA ONLINE"),
+        "facta.co.jp",
+    ),
+    Outlet(
+        "nikkeibusiness",
+        "日経ビジネス",
+        "週刊誌・調査報道",
+        ("日経ビジネス", "日経ビジネス電子版"),
+        "business.nikkei.com",
+    ),
+    Outlet(
+        "economist",
+        "週刊エコノミスト Online",
+        "週刊誌・調査報道",
+        ("週刊エコノミスト Online", "週刊エコノミストオンライン"),
+        "weekly-economist.mainichi.jp",
+    ),
+    Outlet(
+        "president",
+        "PRESIDENT Online",
+        "週刊誌・調査報道",
+        ("PRESIDENT Online", "プレジデントオンライン"),
+        "president.jp",
+    ),
+    Outlet(
+        "aera",
+        "AERA dot.",
+        "週刊誌・調査報道",
+        ("AERA dot.", "AERA dot. (アエラドット)"),
+        "dot.asahi.com",
+    ),
+    Outlet(
+        "bunshun",
+        "文春オンライン",
+        "週刊誌・調査報道",
+        ("文春オンライン", "週刊文春"),
+        "bunshun.jp",
+    ),
+    Outlet(
+        "shincho",
+        "デイリー新潮",
+        "週刊誌・調査報道",
+        ("デイリー新潮", "週刊新潮"),
+        "dailyshincho.jp",
+    ),
+    Outlet(
+        "gendai",
+        "現代ビジネス",
+        "週刊誌・調査報道",
+        ("現代ビジネス", "週刊現代"),
+        "gendai.media",
+    ),
+    Outlet(
+        "postseven",
+        "NEWSポストセブン",
+        "週刊誌・調査報道",
+        ("NEWSポストセブン", "週刊ポスト"),
+        "news-postseven.com",
+    ),
+    Outlet(
+        "friday",
+        "FRIDAYデジタル",
+        "週刊誌・調査報道",
+        ("FRIDAYデジタル", "FRIDAY"),
+        "friday.kodansha.co.jp",
+    ),
+    Outlet(
+        "smartflash",
+        "SmartFLASH",
+        "週刊誌・調査報道",
+        ("SmartFLASH", "Smart FLASH", "FLASH"),
+        "smart-flash.jp",
+    ),
+    Outlet(
+        "zaiten",
+        "ZAITEN",
+        "週刊誌・調査報道",
+        ("ZAITEN",),
+        "zaiten.co.jp",
+    ),
+    Outlet(
+        "sentaku",
+        "選択",
+        "週刊誌・調査報道",
+        ("選択", "選択出版"),
+        "sentaku.co.jp",
+    ),
+    Outlet(
+        "businessinsider",
+        "Business Insider Japan",
+        "ビジネスメディア",
+        ("Business Insider Japan", "BUSINESS INSIDER JAPAN"),
+        "businessinsider.jp",
+    ),
+    Outlet(
+        "newspicks",
+        "NewsPicks",
+        "ビジネスメディア",
+        ("NewsPicks",),
+        "newspicks.com",
+    ),
+    Outlet(
+        "jbpress",
+        "JBpress",
+        "ビジネスメディア",
+        ("JBpress",),
+        "jbpress.ismedia.jp",
+    ),
+    Outlet(
+        "forbesjapan",
+        "Forbes JAPAN",
+        "ビジネスメディア",
+        ("Forbes JAPAN",),
+        "forbesjapan.com",
+    ),
+    Outlet(
+        "itmediabusiness",
+        "ITmedia ビジネスオンライン",
+        "ビジネスメディア",
+        ("ITmedia ビジネスオンライン",),
+        "itmedia.co.jp",
+    ),
+    Outlet(
+        "monoist",
+        "MONOist",
+        "ビジネスメディア",
+        ("MONOist",),
+        "monoist.itmedia.co.jp",
+    ),
+    Outlet(
+        "jcast",
+        "J-CASTニュース",
+        "ビジネスメディア",
+        ("J-CASTニュース", "J-CAST News"),
+        "j-cast.com",
+    ),
+    Outlet(
+        "bengo4",
+        "弁護士ドットコムニュース",
+        "ビジネスメディア",
+        ("弁護士ドットコムニュース",),
+        "bengo4.com",
+    ),
+    Outlet(
+        "jbaudit",
+        "会計検査院",
+        "行政・監査",
+        ("会計検査院",),
+        "jbaudit.go.jp",
+    ),
+    Outlet(
+        "cao",
+        "内閣府",
+        "行政・監査",
+        ("内閣府",),
+        "cao.go.jp",
+    ),
+    Outlet(
+        "env",
+        "環境省",
+        "行政・監査",
+        ("環境省",),
+        "env.go.jp",
+    ),
+    Outlet(
+        "mext",
+        "文部科学省",
+        "行政・監査",
+        ("文部科学省",),
+        "mext.go.jp",
+    ),
+    Outlet(
+        "maff",
+        "農林水産省",
+        "行政・監査",
+        ("農林水産省",),
+        "maff.go.jp",
+    ),
+    Outlet(
         "x",
         "X",
         "SNS",
@@ -202,22 +519,9 @@ OUTLETS = (
 # targeted query so specialist media and primary-source announcements are not
 # crowded out by higher-authority general news sites.
 DISCOVERY_DOMAINS = tuple(
-    dict.fromkeys(
-        [outlet.domain for outlet in OUTLETS]
-        + [
-            "news.yahoo.co.jp",
-            "toyokeizai.net",
-            "diamond.jp",
-            "chemicaldaily.co.jp",
-            "bio.nikkeibp.co.jp",
-            "chitose-bio.com",
-            "nedo.go.jp",
-            "meti.go.jp",
-            "jst.go.jp",
-            "u-tokyo.ac.jp",
-        ]
-    )
+    dict.fromkeys(outlet.domain for outlet in OUTLETS)
 )
+DISCOVERY_DOMAINS_PER_QUERY = 6
 
 OUTLETS_BY_ALIAS = {
     unicodedata.normalize("NFKC", alias).strip().casefold(): outlet
@@ -474,15 +778,14 @@ def resolve_outlet(source_label: str) -> Outlet | None:
 
 
 def source_metadata(source_label: str) -> tuple[str, str, str] | None:
-    """Return a stable id, display name and group for a Google News publisher."""
+    """Return metadata only for an explicitly approved publisher."""
     normalized = normalize_text(source_label)
     if not normalized:
         return None
     outlet = resolve_outlet(normalized)
     if outlet:
         return outlet.id, outlet.name, outlet.group
-    digest = hashlib.sha256(normalized.lower().encode("utf-8")).hexdigest()[:12]
-    return f"publisher-{digest}", normalized, "その他の報道"
+    return None
 
 
 def clean_title(raw_title: str, source_label: str) -> str:
@@ -512,6 +815,33 @@ def parse_published_at(value: str) -> datetime | None:
     if parsed.tzinfo is None:
         parsed = parsed.replace(tzinfo=timezone.utc)
     return parsed.astimezone(timezone.utc)
+
+
+def parse_iso_datetime(value: str) -> datetime | None:
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (AttributeError, TypeError, ValueError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def is_within_coverage_window(
+    published: datetime,
+    source_id: str,
+    seen_at: datetime,
+) -> bool:
+    if published >= COVERAGE_START:
+        return True
+    # NEDO exposes only a calendar date. Keep the incident-day announcement
+    # first observed after monitoring began.
+    return bool(
+        source_id == "nedo"
+        and seen_at >= COVERAGE_START
+        and published.astimezone(JST).date()
+        == COVERAGE_START.astimezone(JST).date()
+    )
 
 
 def has_chitose_organization_reference(value: str) -> bool:
@@ -628,7 +958,6 @@ def to_item(
         or not title
         or not is_article_title(title)
         or not published
-        or published < COVERAGE_START
         or parsed_link.scheme not in {"http", "https"}
         or not parsed_link.netloc
         or not is_category_report(category_id, title, record["description"])
@@ -636,6 +965,8 @@ def to_item(
         return None
 
     source_id, source_name, source_group = source
+    if not is_within_coverage_window(published, source_id, seen_at):
+        return None
 
     identity = record["guid"] or normalize_url(link)
     article_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:20]
@@ -716,9 +1047,14 @@ def collect_candidates(now: datetime) -> tuple[list[dict[str, Any]], list[str]]:
         candidates.extend(category_candidates)
         warnings.extend(category_warnings)
     if successful_categories:
-        # Search each publisher once, then classify the result into every category.
+        # Batch site filters to keep the expanded allow-list within RSS limits.
+        targeted_queries = []
+        for index in range(0, len(DISCOVERY_DOMAINS), DISCOVERY_DOMAINS_PER_QUERY):
+            domains = DISCOVERY_DOMAINS[index : index + DISCOVERY_DOMAINS_PER_QUERY]
+            site_filter = " OR ".join(f"site:{domain}" for domain in domains)
+            targeted_queries.append(f"{TARGETED_QUERY} ({site_filter})")
         targeted_records, targeted_warnings, _ = fetch_queries(
-            f"{TARGETED_QUERY} site:{domain}" for domain in DISCOVERY_DOMAINS
+            targeted_queries
         )
         warnings.extend(targeted_warnings)
         for record in targeted_records:
@@ -806,6 +1142,20 @@ def load_snapshot(path: Path = ARCHIVE_PATH) -> tuple[dict[str, Any], bool]:
             raise CollectionError("existing history contains an invalid item")
         if not is_article_title(str(item.get("title", ""))):
             continue
+        outlet = resolve_outlet(str(item.get("source", "")))
+        if outlet is None:
+            continue
+        published = parse_iso_datetime(str(item.get("published_at", "")))
+        first_seen = parse_iso_datetime(str(item.get("first_seen", "")))
+        if (
+            published is None
+            or first_seen is None
+            or not is_within_coverage_window(published, outlet.id, first_seen)
+        ):
+            continue
+        item["source_id"] = outlet.id
+        item["source"] = outlet.name
+        item["source_group"] = outlet.group
         category_ids = item.get("category_ids")
         if not isinstance(category_ids, list) or not category_ids:
             item["category_ids"] = ["laboratory"]

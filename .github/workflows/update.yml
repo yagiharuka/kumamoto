@@ -83,6 +83,7 @@ jobs:
 
       - name: Collect latest coverage
         id: collect
+        # Only explicitly approved publishers are retained; X remains site-only.
         if: ${{ steps.fallback_guard.outputs.should_run == 'true' }}
         continue-on-error: true
         run: |

@@ -14,8 +14,17 @@
     公共放送: "公共放送",
     プレスリリース: "プレスリリース",
     公式発表: "公式発表",
-    SNS: "SNS",
-    その他の報道: "その他の報道",
+    信用調査: "信用調査",
+    専門紙: "専門紙",
+    経済媒体: "経済媒体",
+    ニュース配信: "ニュース配信",
+    "大学・研究機関": "大学・研究機関",
+    テレビ報道: "テレビ報道",
+    "海外通信・経済": "海外通信・経済",
+    "週刊誌・調査報道": "週刊誌・調査報道",
+    ビジネスメディア: "ビジネスメディア",
+    "行政・監査": "行政・監査",
+    SNS: "SNS反応（内容未確認）",
   };
   const DEFAULT_CATEGORIES = [
     {
@@ -377,7 +386,37 @@
       return;
     }
 
-    elements.articleList.innerHTML = visibleItems.map(articleMarkup).join("");
+    const newsItems = visibleItems.filter((item) => item.source_group !== "SNS");
+    const socialItems = visibleItems.filter((item) => item.source_group === "SNS");
+    elements.articleList.innerHTML = [
+      articleSectionMarkup(
+        "報道・公式発表",
+        "許可リストに登録した報道機関・公式発表",
+        newsItems,
+      ),
+      articleSectionMarkup(
+        "SNS反応（内容未確認）",
+        "X上の公開投稿です。事実確認済みの報道とは区別して表示しています",
+        socialItems,
+        true,
+      ),
+    ].join("");
+  }
+
+  function articleSectionMarkup(title, description, items, isSocial = false) {
+    if (!items.length) return "";
+    return `
+      <section class="article-stream${isSocial ? " article-stream--social" : ""}">
+        <header class="article-stream__heading">
+          <div>
+            <h3>${escapeHtml(title)}</h3>
+            <p>${escapeHtml(description)}</p>
+          </div>
+          <strong>${items.length.toLocaleString("ja-JP")}件</strong>
+        </header>
+        ${items.map(articleMarkup).join("")}
+      </section>
+    `;
   }
 
   function articleMarkup(item) {

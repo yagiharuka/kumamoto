@@ -20,7 +20,7 @@ def rss_item(
     title: str = "ちとせ研究所が微細藻類の実証を開始 - 時事通信",
     source: str = "時事通信",
     link: str = "https://news.google.com/rss/articles/example",
-    published: str = "Tue, 28 Jul 2026 12:00:00 GMT",
+    published: str = "Sat, 19 Dec 2026 12:00:00 GMT",
     description: str = "株式会社ちとせ研究所が新たな研究開発を始めた",
 ) -> bytes:
     return f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -41,16 +41,18 @@ class OutletTests(unittest.TestCase):
                 self.assertEqual(collect.resolve_outlet(alias), outlet)
 
     def test_unknown_sources_are_not_mapped_to_an_allowlisted_outlet(self) -> None:
-        for label in ("TBS NEWS DIG", "Yahoo!ニュース", "北海道新聞", ""):
+        for label in ("coki", "NOVAIST", "神奈川新聞", "北海道新聞", ""):
             self.assertIsNone(collect.resolve_outlet(label))
         self.assertIsNone(collect.resolve_outlet("時事通信を引用した別媒体"))
 
-    def test_unknown_nonempty_source_gets_stable_metadata(self) -> None:
+    def test_specialist_source_gets_approved_metadata(self) -> None:
         first = collect.source_metadata("化学工業日報")
         second = collect.source_metadata(" 化学工業日報 ")
         self.assertEqual(first, second)
-        self.assertEqual(first[1:], ("化学工業日報", "その他の報道"))
-        self.assertTrue(first[0].startswith("publisher-"))
+        self.assertEqual(first, ("chemicaldaily", "化学工業日報", "専門紙"))
+
+    def test_unknown_nonempty_source_is_rejected(self) -> None:
+        self.assertIsNone(collect.source_metadata("coki"))
 
     def test_empty_source_has_no_metadata(self) -> None:
         self.assertIsNone(collect.source_metadata(""))
@@ -109,7 +111,7 @@ class ParsingTests(unittest.TestCase):
         )
         self.assertIsNotNone(item)
         self.assertEqual(item["source"], "化学工業日報")
-        self.assertEqual(item["source_group"], "その他の報道")
+        self.assertEqual(item["source_group"], "専門紙")
 
     def test_non_article_landing_page_is_rejected(self) -> None:
         records = collect.parse_rss(
@@ -135,6 +137,26 @@ class ParsingTests(unittest.TestCase):
         records = collect.parse_rss(rss_item(published="not-a-date"))
         self.assertIsNone(
             collect.to_item(records[0], datetime(2026, 7, 28, tzinfo=timezone.utc))
+        )
+
+    def test_article_before_monitoring_start_is_rejected(self) -> None:
+        records = collect.parse_rss(
+            rss_item(published="Fri, 18 Dec 2026 08:28:59 GMT")
+        )
+        self.assertIsNone(
+            collect.to_item(
+                records[0], datetime(2026, 12, 18, 9, 0, tzinfo=timezone.utc)
+            )
+        )
+
+    def test_article_at_monitoring_start_is_accepted(self) -> None:
+        records = collect.parse_rss(
+            rss_item(published="Fri, 18 Dec 2026 08:29:00 GMT")
+        )
+        self.assertIsNotNone(
+            collect.to_item(
+                records[0], datetime(2026, 12, 18, 9, 0, tzinfo=timezone.utc)
+            )
         )
 
     def test_laboratory_requires_the_company_name(self) -> None:
@@ -278,7 +300,7 @@ class CollectionTests(unittest.TestCase):
     def test_x_is_in_targeted_discovery_domains(self) -> None:
         self.assertIn("x.com", collect.DISCOVERY_DOMAINS)
 
-    def test_each_discovery_domain_is_searched_once_and_classified(self) -> None:
+    def test_each_discovery_domain_is_searched_in_batches_and_classified(self) -> None:
         targeted_record = collect.parse_rss(
             rss_item(
                 source="毎日新聞",
@@ -291,7 +313,7 @@ class CollectionTests(unittest.TestCase):
             patch("collect.collect_category", return_value=([], [])),
             patch(
                 "collect.fetch_queries",
-                return_value=([targeted_record], [], len(collect.DISCOVERY_DOMAINS)),
+                return_value=([targeted_record], [], 1),
             ) as mocked_fetch,
             patch("collect.collect_nedo_candidates", return_value=([], [])),
         ):
@@ -299,9 +321,15 @@ class CollectionTests(unittest.TestCase):
 
         targeted_queries = list(mocked_fetch.call_args.args[0])
         self.assertEqual(mocked_fetch.call_count, 1)
-        self.assertEqual(len(targeted_queries), len(collect.DISCOVERY_DOMAINS))
+        expected_query_count = (
+            len(collect.DISCOVERY_DOMAINS) + collect.DISCOVERY_DOMAINS_PER_QUERY - 1
+        ) // collect.DISCOVERY_DOMAINS_PER_QUERY
+        self.assertEqual(len(targeted_queries), expected_query_count)
         for domain in collect.DISCOVERY_DOMAINS:
-            self.assertIn(f"{collect.TARGETED_QUERY} site:{domain}", targeted_queries)
+            self.assertEqual(
+                sum(f"site:{domain}" in query for query in targeted_queries),
+                1,
+            )
         self.assertEqual(warnings, [])
         self.assertEqual({item["category_ids"][0] for item in candidates}, {"laboratory", "group"})
 
@@ -311,7 +339,7 @@ class CollectionTests(unittest.TestCase):
         detail = "株式会社ちとせ研究所が虚偽の報告を行い、委託費約89億円の返還を請求した"
         with patch("collect.fetch_bytes", side_effect=[index, detail.encode()]):
             candidates, warnings = collect.collect_nedo_candidates(
-                datetime(2026, 12, 18, tzinfo=timezone.utc)
+                datetime(2026, 12, 18, 9, 0, tzinfo=timezone.utc)
             )
         self.assertEqual(warnings, [])
         funding = [item for item in candidates if "funding" in item["category_ids"]]
@@ -325,7 +353,7 @@ class CollectionTests(unittest.TestCase):
 
 class MergeTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.now = "2026-07-28T12:00:00Z"
+        self.now = "2026-12-19T12:00:00Z"
 
     def item(
         self,
@@ -452,6 +480,29 @@ class StorageTests(unittest.TestCase):
             snapshot, _ = collect.load_snapshot(path)
 
             self.assertEqual(snapshot["items"], [])
+
+    def test_unapproved_history_is_removed_and_approved_sources_are_migrated(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "news.json"
+            helper = MergeTests()
+            helper.setUp()
+            payload = collect.empty_snapshot()
+            payload["items"] = [
+                helper.item("coki", source_id="publisher-old", source="coki"),
+                helper.item(
+                    "chemical",
+                    source_id="publisher-old",
+                    source="化学工業日報 電子版",
+                ),
+            ]
+            path.write_text(collect.serialized(payload), encoding="utf-8")
+
+            snapshot, _ = collect.load_snapshot(path)
+
+            self.assertEqual([item["id"] for item in snapshot["items"]], ["chemical"])
+            self.assertEqual(snapshot["items"][0]["source_id"], "chemicaldaily")
+            self.assertEqual(snapshot["items"][0]["source"], "化学工業日報")
+            self.assertEqual(snapshot["items"][0]["source_group"], "専門紙")
 
 
 if __name__ == "__main__":
