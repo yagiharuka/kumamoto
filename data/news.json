@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T11:30:47Z",
-  "updated_at_jst": "2026/12/20 20:30 JST",
+  "updated_at": "2026-12-20T12:00:47Z",
+  "updated_at_jst": "2026/12/20 21:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 22,
+  "article_count": 24,
   "source_count": 3,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 20,
+    "x": 22,
     "yahoo": 1,
     "nedo": 1
   },
@@ -321,10 +321,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 22,
-    "group": 22,
+    "laboratory": 24,
+    "group": 24,
     "projects": 4,
-    "funding": 17
+    "funding": 19
   },
   "items": [
     {
@@ -359,6 +359,25 @@
         "研究開発",
         "不正受給・交付取消",
         "公的資金"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "98f54a83c44b9712d7f8",
+      "title": "場所はKSPだな。 NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/pYmiofItbi",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T03:54:48Z",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBYWjRaTk0tRlVIOVpaZnd6Y3kwd1NNM3R1ZlFLRFpHanF4QXQxc0o3TFNLbEVKX01qcW5Zc0U5Q0JEOE5VOXZnY1M1a05nbTZmTGo1bzhaRjVtWWxNeEx6cUtYSHo?oc=5",
+      "first_seen": "2026-12-20T12:00:47Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
       ],
       "category_ids": [
         "funding",
@@ -665,6 +684,26 @@
       "first_seen": "2026-12-19T17:38:16Z",
       "focus": [
         "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "d03ceababbc9cf8d5f71",
+      "title": "@sakura_is ちとせ研究所、2025年3月期単体で赤字約6.7億&債務超過約3.2億(総資産約66.2億)。 そこにNEDOから約89億の返還請求&怒りの民事再生申立てってかなり厳しいのでは?",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T03:23:30Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE94UWFRUFY0NEhZOG1nNW55WTRlc3REdVZKX2VkZmJoNXFjTVk0WG9VM0h5M3BPSE5QVTl0dENCSFZ5dnpoWTlsTHZMakVYLU93SEktY0piUEpsU1RpNmtMOGVUNE5ObW8?oc=5",
+      "first_seen": "2026-12-20T12:00:47Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
         "措置・再生手続"
       ],
       "category_ids": [
