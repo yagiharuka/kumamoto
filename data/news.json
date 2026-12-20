@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T00:00:05Z",
-  "updated_at_jst": "2026/12/20 09:00 JST",
+  "updated_at": "2026-12-20T00:58:21Z",
+  "updated_at_jst": "2026/12/20 09:58 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 49,
-  "source_count": 10,
+  "article_count": 50,
+  "source_count": 11,
   "tracked_sources": [
     {
       "id": "asahi",
@@ -69,6 +69,7 @@
     }
   ],
   "source_counts": {
+    "publisher-daa483d0916c": 1,
     "x": 13,
     "publisher-c6acf366f3a4": 1,
     "nedo": 1,
@@ -103,12 +104,32 @@
     }
   ],
   "category_counts": {
-    "laboratory": 20,
-    "group": 48,
+    "laboratory": 21,
+    "group": 49,
     "projects": 19,
-    "funding": 7
+    "funding": 8
   },
   "items": [
+    {
+      "id": "f9bbf675816a2249ec19",
+      "title": "和製ユニコーンのちとせ研究所に何が NEDOが89億円返還請求、民事再生を申し立て",
+      "source": "coki.jp",
+      "source_id": "publisher-daa483d0916c",
+      "source_group": "その他の報道",
+      "published_at": "2026-12-20T00:52:15Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1sdC1FTTFSYXpYT2h3OVVDMXNWRV92VFFrWWp2V05ZN2tGNWphV1F4LWItNjVuWjE0N3VKazRNSUhoYzlyWEZrNk0wS2oxeWc?oc=5",
+      "first_seen": "2026-12-20T00:58:21Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "e752dfb09ba073d18409",
       "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/kC8UVevlrd びっくりすぎる・・。",
@@ -149,14 +170,14 @@
       ]
     },
     {
-      "id": "78a4dd15a6814dd62ce7",
-      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク)",
-      "source": "Yahoo!ニュース",
-      "source_id": "publisher-c6acf366f3a4",
-      "source_group": "その他の報道",
-      "published_at": "2026-12-19T15:35:21Z",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsYlQ1eV96NnR0elRvRXltT2FkZWhFX1hyZFpCT3EwT1hLb2wwWEcyLXBoRXhnWkFWdDktVlBuYVpwaElmX1g3QmdkQ0Z2WEZsWXJmbzJMSE4tMFB6Q29mT2xMNVU5QzZUSzdkNHJSRTdaZkppNzBSUkEtc2JaYUU?oc=5",
-      "first_seen": "2026-12-19T16:00:46Z",
+      "id": "822fb304e2f14768633f",
+      "title": "NEDOが、ちとせ研究所に対し #民事再生法 の適用を申し立てたことを公表 https://t.co/JiBXzTsj2m",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T15:33:22Z",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5EMUZhRjdwZUdpdjFadUJpa1BLelpMZ08xOU1CV242cTFhVzhkTEMzVmhUUHF4OGNTYmxHeFJ5d1p0SUtsUng0SjFGOE5QUEprd1E3YWFGV1h5eWs?oc=5",
+      "first_seen": "2026-12-19T20:30:45Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -168,14 +189,14 @@
       ]
     },
     {
-      "id": "822fb304e2f14768633f",
-      "title": "NEDOが、ちとせ研究所に対し #民事再生法 の適用を申し立てたことを公表 https://t.co/JiBXzTsj2m",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-19T15:33:22Z",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5EMUZhRjdwZUdpdjFadUJpa1BLelpMZ08xOU1CV242cTFhVzhkTEMzVmhUUHF4OGNTYmxHeFJ5d1p0SUtsUng0SjFGOE5QUEprd1E3YWFGV1h5eWs?oc=5",
-      "first_seen": "2026-12-19T20:30:45Z",
+      "id": "78a4dd15a6814dd62ce7",
+      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク)",
+      "source": "Yahoo!ニュース",
+      "source_id": "publisher-c6acf366f3a4",
+      "source_group": "その他の報道",
+      "published_at": "2026-12-19T15:28:16Z",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsYlQ1eV96NnR0elRvRXltT2FkZWhFX1hyZFpCT3EwT1hLb2wwWEcyLXBoRXhnWkFWdDktVlBuYVpwaElmX1g3QmdkQ0Z2WEZsWXJmbzJMSE4tMFB6Q29mT2xMNVU5QzZUSzdkNHJSRTdaZkppNzBSUkEtc2JaYUU?oc=5",
+      "first_seen": "2026-12-19T16:00:46Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
