@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T21:01:05Z",
-  "updated_at_jst": "2026/12/21 06:01 JST",
+  "updated_at": "2026-12-20T21:30:45Z",
+  "updated_at_jst": "2026/12/21 06:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 28,
@@ -864,5 +864,5 @@
       ]
     }
   ],
-  "collection_status": "degraded"
+  "collection_status": "ok"
 }
