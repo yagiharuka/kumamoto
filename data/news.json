@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T15:30:45Z",
-  "updated_at_jst": "2026/12/21 00:30 JST",
+  "updated_at": "2026-12-20T16:00:46Z",
+  "updated_at_jst": "2026/12/21 01:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 27,
+  "article_count": 28,
   "source_count": 3,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 25,
+    "x": 26,
     "yahoo": 1,
     "nedo": 1
   },
@@ -321,10 +321,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 26,
-    "group": 27,
+    "laboratory": 27,
+    "group": 28,
     "projects": 5,
-    "funding": 21
+    "funding": 22
   },
   "items": [
     {
@@ -373,6 +373,25 @@
       "published_at": "2026-12-20T07:33:36Z",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE44dWJFZEkxXzdVNk9iOGhZcDJQY1JKRENfRkg3R2o1MlFfd3BfZFVuRnhlc3lCZlRaaXR5Y3BIa2lvVXJNYkVxcTBDRlVtZDEtRHM2d3JmT2ZIdjNaeVZMUw?oc=5",
       "first_seen": "2026-12-20T11:07:34Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "1a99cdd8309b0ae52acd",
+      "title": "これはすごいわ 200人くらい従業員いたよな気が... NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/6tVbZqXVrB",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T07:15:48Z",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE81ekdib192ck9FMUxFNG9HemhHUnppYklPbW1DVjZhYlVjcE9rUk9pWlV1NndTbzZVNmp0RXVxLV9RSkE1OVlFNmcwNHFVZnRoVzRVSWlQNVpHRm9vb0FoMFljUVB3dw?oc=5",
+      "first_seen": "2026-12-20T16:00:46Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -470,7 +489,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-20T00:53:30Z",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TWGJXQ1dXMEdDRUN4VUlJQkdjaTdpNUNkNjhYZkROaGd5WmtQWFNiaUExOTFqUU55SkdKOU5fckE3NDY1YktyazJHN2FvdTRHdktOUWhIaEs1MUsySW1USG1OLVFHOWRw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE92NTQzX1pkTnB3WlFvSkNRV3l0Tl9pc0hHN25rRVJjVnFoM3lreFZTdUR5a09tX2luTTFkM1V2eUp2TWh4d0dqbnd3OFZXalpWTG1HX0tzNmFOUjlEUEIyY0tPSl94NGdG?oc=5",
       "first_seen": "2026-12-20T11:07:34Z",
       "focus": [
         "藻類・MATSURI",
