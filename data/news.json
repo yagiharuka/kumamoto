@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T04:00:44Z",
-  "updated_at_jst": "2026/12/21 13:00 JST",
+  "updated_at": "2026-12-21T04:30:47Z",
+  "updated_at_jst": "2026/12/21 13:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 39,
-  "source_count": 5,
+  "article_count": 43,
+  "source_count": 6,
   "tracked_sources": [
     {
       "id": "asahi",
@@ -294,9 +294,10 @@
     }
   ],
   "source_counts": {
-    "x": 34,
-    "tsr": 1,
+    "tdb": 1,
+    "x": 37,
     "yahoo": 2,
+    "tsr": 1,
     "nikkei": 1,
     "nedo": 1
   },
@@ -323,12 +324,84 @@
     }
   ],
   "category_counts": {
-    "laboratory": 37,
-    "group": 39,
+    "laboratory": 41,
+    "group": 43,
     "projects": 5,
-    "funding": 32
+    "funding": 34
   },
   "items": [
+    {
+      "id": "5ee462c2313cd58b603b",
+      "title": "株式会社ちとせ研究所",
+      "source": "帝国データバンク",
+      "source_id": "tdb",
+      "source_group": "信用調査",
+      "published_at": "2026-12-21T04:08:25Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5hdkJ6QXRmNHhIMV94WWhqVzVKRmpYaUlqZXNLaFktTkNqWlRmS1ZOQldaeUhhQXVkSnFhM2tOQTVzN2dDTFdVRjBEaG9oQW9pZ1ZFcTRmNkxPQ0RRTEU4bg?oc=5",
+      "first_seen": "2026-12-21T04:30:47Z",
+      "focus": [
+        "研究開発"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "ff09952401a75783be46",
+      "title": "去年のちとせ研究所絶賛記事もかなり「わからない」ので、これは記者の問題か...? ちとせバイオエボリューション・藤田朋宏CEO 千年先へ歩みは手堅く:日本経済新聞 https://t.co/t64EkJyoyp https://t.co/3K46CPTUZe",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T03:54:31Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0tdW1vZDdDNzI5aG1XQ3c2Tmo3b3dCT00xMDl6VzFQN3Y3bDY0SjUzc1EwV1U0eWk4dnlTTGp0LUZKSWFlSGM1Q0Z0XzVJMHpZb3kwdENsTHBTU1VrRHBF?oc=5",
+      "first_seen": "2026-12-21T04:30:47Z",
+      "focus": [
+        "研究開発"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "78a4dd15a6814dd62ce7",
+      "title": "バイオ系スタートアップのちとせ研究所が、NEDOから民事再生法の適用を申し立てられる(帝国データバンク)",
+      "source": "Yahoo!ニュース",
+      "source_id": "yahoo",
+      "source_group": "ニュース配信",
+      "published_at": "2026-12-21T03:39:49Z",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsYlQ1eV96NnR0elRvRXltT2FkZWhFX1hyZFpCT3EwT1hLb2wwWEcyLXBoRXhnWkFWdDktVlBuYVpwaElmX1g3QmdkQ0Z2WEZsWXJmbzJMSE4tMFB6Q29mT2xMNVU5QzZUSzdkNHJSRTdaZkppNzBSUkEtc2JaYUU?oc=5",
+      "first_seen": "2026-12-19T16:00:46Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "d6ffbd32fa0a2e91f924",
+      "title": "バイオ企業のちとせ研究所、NEDOが民事再生申し立て 委託事業で虚偽 https://t.co/qEMJIhdiBg",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T03:20:21Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HdTFmQ21BZ0hLVGVNVEk2elBtUEpTbnduOE1wZnBtY0FwVmtaZmJVM1dxLVFhaWstMHhidFZsU1hBUG5sektJYTUyZjlqZDRybzRUdmFjYUZqUEtMOV81LWM2ajBZMWs?oc=5",
+      "first_seen": "2026-12-21T04:30:47Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "834b4a451e4a0ba2e498",
       "title": "NEDOがちとせ研究所の民事再生を債権者申立てしたとのニュース。なかなかレアだと思う。金融機関が債権者申立てする例は見たことがあるが、NEDOがやるとは。管理型の民事再生になるはずだが、経営陣はどこまで協力するのだろうか。https://t.co/8y6QrbZ4an",
@@ -428,6 +501,25 @@
       "published_at": "2026-12-21T00:47:38Z",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1wYnItN01ZeTlkRjV5ajZLMGNmN3FKb2NKNEhXRjRIUlg3NDM5dFY2OWYtZFotcjR6VzdVR3VBa0JLd3UtSmEyRjlsaEw0VGFFRVJBb3NwbWpxdnVy?oc=5",
       "first_seen": "2026-12-21T01:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "faadb9cbbea1834c9547",
+      "title": "NEDO、バイオ企業のちとせ研究所に民事再生申し立て 委託事業で虚偽 https://t.co/jKHUkPQ2iK",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T00:16:01Z",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9rcjNBd2xkT1p5OFh2aGpXYXhXX3l4MUhNVTBVMDA3dHpWQVduRVVqTGszUnV2eVpfczdWYmxBSnVVMlRqdy1aVnhES3FEMGdQeWVYM3U0OXZGT2s?oc=5",
+      "first_seen": "2026-12-21T04:30:47Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -892,25 +984,6 @@
       "published_at": "2026-12-19T15:33:22Z",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5EMUZhRjdwZUdpdjFadUJpa1BLelpMZ08xOU1CV242cTFhVzhkTEMzVmhUUHF4OGNTYmxHeFJ5d1p0SUtsUng0SjFGOE5QUEprd1E3YWFGV1h5eWs?oc=5",
       "first_seen": "2026-12-19T20:30:45Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
-      "id": "78a4dd15a6814dd62ce7",
-      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク)",
-      "source": "Yahoo!ニュース",
-      "source_id": "yahoo",
-      "source_group": "ニュース配信",
-      "published_at": "2026-12-19T15:28:16Z",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsYlQ1eV96NnR0elRvRXltT2FkZWhFX1hyZFpCT3EwT1hLb2wwWEcyLXBoRXhnWkFWdDktVlBuYVpwaElmX1g3QmdkQ0Z2WEZsWXJmbzJMSE4tMFB6Q29mT2xMNVU5QzZUSzdkNHJSRTdaZkppNzBSUkEtc2JaYUU?oc=5",
-      "first_seen": "2026-12-19T16:00:46Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
