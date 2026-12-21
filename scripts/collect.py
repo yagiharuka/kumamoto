@@ -176,6 +176,13 @@ OUTLETS = (
         "kyodonews.jp",
     ),
     Outlet(
+        "47news",
+        "47NEWS",
+        "ニュース配信",
+        ("47NEWS", "47ニュース", "47NEWS（よんななニュース）"),
+        "47news.jp",
+    ),
+    Outlet(
         "nedo",
         "NEDO",
         "公式発表",
@@ -394,6 +401,13 @@ OUTLETS = (
         "週刊誌・調査報道",
         ("現代ビジネス", "週刊現代"),
         "gendai.media",
+    ),
+    Outlet(
+        "nikkan_gendai",
+        "日刊ゲンダイDIGITAL",
+        "週刊誌・調査報道",
+        ("日刊ゲンダイDIGITAL", "日刊ゲンダイ", "日刊ゲンダイデジタル"),
+        "nikkan-gendai.com",
     ),
     Outlet(
         "postseven",

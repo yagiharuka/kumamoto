@@ -70,6 +70,22 @@ class OutletTests(unittest.TestCase):
         self.assertIn("tokyo-np.co.jp", collect.DISCOVERY_DOMAINS)
         self.assertIsNone(collect.resolve_outlet("神奈川新聞"))
 
+    def test_47news_and_nikkan_gendai_are_approved(self) -> None:
+        self.assertEqual(
+            collect.source_metadata("47NEWS"),
+            ("47news", "47NEWS", "ニュース配信"),
+        )
+        self.assertEqual(
+            collect.source_metadata("日刊ゲンダイDIGITAL"),
+            ("nikkan_gendai", "日刊ゲンダイDIGITAL", "週刊誌・調査報道"),
+        )
+        for domain in ("47news.jp", "nikkan-gendai.com"):
+            self.assertIn(domain, collect.DISCOVERY_DOMAINS)
+
+    def test_nikkan_gendai_is_distinct_from_gendai_business(self) -> None:
+        self.assertEqual(collect.resolve_outlet("日刊ゲンダイ").id, "nikkan_gendai")
+        self.assertEqual(collect.resolve_outlet("現代ビジネス").id, "gendai")
+
     def test_empty_source_has_no_metadata(self) -> None:
         self.assertIsNone(collect.source_metadata(""))
 
@@ -94,6 +110,17 @@ class OutletTests(unittest.TestCase):
 
 
 class ParsingTests(unittest.TestCase):
+    def test_47news_and_nikkan_gendai_articles_are_accepted(self) -> None:
+        for source, source_id in (("47NEWS", "47news"), ("日刊ゲンダイDIGITAL", "nikkan_gendai")):
+            with self.subTest(source=source):
+                record = collect.parse_rss(rss_item(
+                    source=source,
+                    title=f"ちとせ研究所が民事再生手続へ - {source}",
+                ))[0]
+                item = collect.to_item(record, datetime(2026, 12, 21, tzinfo=timezone.utc))
+                self.assertIsNotNone(item)
+                self.assertEqual(item["source_id"], source_id)
+
     def test_relevant_tokyo_shimbun_article_is_accepted(self) -> None:
         record = collect.parse_rss(rss_item(
             source="東京新聞",
