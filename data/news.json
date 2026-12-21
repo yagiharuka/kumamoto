@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T11:00:50Z",
-  "updated_at_jst": "2026/12/21 20:00 JST",
+  "updated_at": "2026-12-21T11:30:58Z",
+  "updated_at_jst": "2026/12/21 20:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 56,
-  "source_count": 7,
+  "article_count": 57,
+  "source_count": 8,
   "tracked_sources": [
     {
       "id": "asahi",
@@ -31,6 +31,11 @@
       "id": "nikkei",
       "name": "日本経済新聞",
       "group": "全国紙"
+    },
+    {
+      "id": "tokyo",
+      "name": "東京新聞",
+      "group": "地方紙"
     },
     {
       "id": "nhk",
@@ -65,6 +70,11 @@
     {
       "id": "yahoo",
       "name": "Yahoo!ニュース",
+      "group": "ニュース配信"
+    },
+    {
+      "id": "livedoor",
+      "name": "ライブドアニュース",
       "group": "ニュース配信"
     },
     {
@@ -295,6 +305,7 @@
   ],
   "source_counts": {
     "x": 49,
+    "tokyo": 1,
     "tdb": 1,
     "chitose": 1,
     "tsr": 1,
@@ -325,10 +336,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 53,
-    "group": 56,
+    "laboratory": 54,
+    "group": 57,
     "projects": 5,
-    "funding": 45
+    "funding": 46
   },
   "items": [
     {
@@ -360,6 +371,26 @@
       "published_at": "2026-12-21T08:56:40Z",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9JbUhORDBOVnNYS0dBVEhFdmxSYXBDbWNrOVQxX1Z2S1kxR3M2aHcyNHZMS2dodGRja3J5SkxoaGtmZTRsTXVHZGs1VzhmQ2pta2pydmFDZkpMS1NCWGV4NUl4MHI?oc=5",
       "first_seen": "2026-12-21T09:30:47Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "74c90944fbf862d47d2d",
+      "title": "バイオ系スタートアップ「ちとせ研究所」が民事再生へ...NEDOに虚偽報告、89億円返還請求",
+      "source": "東京新聞",
+      "source_id": "tokyo",
+      "source_group": "地方紙",
+      "published_at": "2026-12-21T08:55:57Z",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB2XzBFUGtiQktVN0RkOEJvdC1zclp0ME9laEhRUzJza3l5Z0xDUEdpT2Q0TXpnWEZ0RFdQQVNSNERMNkhIWV81RktDTDRnSF9jbWxZ?oc=5",
+      "first_seen": "2026-12-21T11:30:58Z",
       "focus": [
         "研究開発",
         "公的資金",
