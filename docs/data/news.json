@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T04:30:47Z",
-  "updated_at_jst": "2026/12/21 13:30 JST",
+  "updated_at": "2026-12-21T05:00:46Z",
+  "updated_at_jst": "2026/12/21 14:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 43,
-  "source_count": 6,
+  "article_count": 44,
+  "source_count": 7,
   "tracked_sources": [
     {
       "id": "asahi",
@@ -297,6 +297,7 @@
     "tdb": 1,
     "x": 37,
     "yahoo": 2,
+    "chitose": 1,
     "tsr": 1,
     "nikkei": 1,
     "nedo": 1
@@ -325,7 +326,7 @@
   ],
   "category_counts": {
     "laboratory": 41,
-    "group": 43,
+    "group": 44,
     "projects": 5,
     "funding": 34
   },
@@ -381,6 +382,20 @@
         "funding",
         "group",
         "laboratory"
+      ]
+    },
+    {
+      "id": "af2f66d3f13f688d0afe",
+      "title": "一部報道について",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-12-21T03:22:59Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9xaGNaMzJLTXB0NkdMbk95c2F2bU84Q00wck4zaFRVMEVES0FMTTBiNk03djNfUjlSNzN3ZW1LREJWQjl1N01VaFkta3MycHc?oc=5",
+      "first_seen": "2026-12-21T05:00:46Z",
+      "focus": [],
+      "category_ids": [
+        "group"
       ]
     },
     {
