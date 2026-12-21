@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T22:00:45Z",
-  "updated_at_jst": "2026/12/22 07:00 JST",
+  "updated_at": "2026-12-21T22:30:47Z",
+  "updated_at_jst": "2026/12/22 07:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 67,
-  "source_count": 9,
+  "article_count": 68,
+  "source_count": 10,
   "tracked_sources": [
     {
       "id": "asahi",
@@ -314,6 +314,7 @@
     }
   ],
   "source_counts": {
+    "nikkeibio": 1,
     "x": 57,
     "nikkei": 2,
     "tokyo": 1,
@@ -347,12 +348,31 @@
     }
   ],
   "category_counts": {
-    "laboratory": 64,
-    "group": 67,
+    "laboratory": 65,
+    "group": 68,
     "projects": 6,
-    "funding": 56
+    "funding": 57
   },
   "items": [
+    {
+      "id": "bace539db89c2dfa1580",
+      "title": "NEDOがちとせ研究所の指名停止措置と民事再生手続き開始を申し立て、工事完了の虚偽報告などを受け",
+      "source": "日経バイオテクONLINE",
+      "source_id": "nikkeibio",
+      "source_group": "専門紙",
+      "published_at": "2026-12-21T22:02:14Z",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBlUzdiQlJQYVR1dVo4NTNVcXdlOERLR2NxSkE0ay1DdlBqTU9QNzZkX3dQMTQ4d2l2R1ZjdEdnRU1mb0RGRkJOaDV1ZHE4eTMtSHZNMGdhdEpWSG40OXJRa0l4Z2E4QQ?oc=5",
+      "first_seen": "2026-12-21T22:30:47Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "196da4a3322026bf0547",
       "title": "日経新聞 02:00 掲載 バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て 新エネルギー・産業技術総合開発機構(NEDO)は、バイオ企業のちとせ研究所(川崎市)の民事再生手続き開始を東京地方裁判所に申し立てたと発表した。藻を使った燃料製造など独自技",
