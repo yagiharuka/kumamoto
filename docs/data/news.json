@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T18:00:45Z",
-  "updated_at_jst": "2026/12/22 03:00 JST",
+  "updated_at": "2026-12-21T18:30:50Z",
+  "updated_at_jst": "2026/12/22 03:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 65,
+  "article_count": 66,
   "source_count": 9,
   "tracked_sources": [
     {
@@ -314,7 +314,7 @@
     }
   ],
   "source_counts": {
-    "x": 55,
+    "x": 56,
     "nikkei": 2,
     "tokyo": 1,
     "tdb": 1,
@@ -347,10 +347,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 62,
-    "group": 65,
-    "projects": 5,
-    "funding": 54
+    "laboratory": 63,
+    "group": 66,
+    "projects": 6,
+    "funding": 55
   },
   "items": [
     {
@@ -712,12 +712,12 @@
     },
     {
       "id": "f625383db703c32046f6",
-      "title": "【画像】バイオ関連受託研究ほかの(株)ちとせ研究所(神奈川)債権者から民事再生法を申し立てられる",
+      "title": "バイオ関連受託研究ほかの(株)ちとせ研究所(神奈川)債権者から民事再生法を申し立てられる",
       "source": "ライブドアニュース",
       "source_id": "livedoor",
       "source_group": "ニュース配信",
       "published_at": "2026-12-21T02:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBGaVpMWHZ1YW91SzlPeFZUTmFGTFdpVFY5YTh1RHVFOUhYMUh5ZEowekpIUE5EQWI3VEFxYVVaczdNZng5aG9KRXE4NkdlWUlwNk5OLWNiM2dHaU9VUlFVSTFidzI3M056NjRHczM1c0g5aENzdjIwcWN1OGQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4yRDdqdVNCZ1o3MHdQcEJkU3c1SkNTSF9aWWlpQUlhZFBSUjFQR2IyVzFKeGRXZEdpNjkyVV9sY0x0RDdYV1lPbWZDSERsR2tYbkJpeHBnQjBoMHMtZmdF?oc=5",
       "first_seen": "2026-12-21T12:00:47Z",
       "focus": [
         "研究開発",
@@ -766,6 +766,27 @@
         "funding",
         "group",
         "laboratory"
+      ]
+    },
+    {
+      "id": "03ece2ef98daa46e3097",
+      "title": "なんと!!あの仕事を選ばないキティーちゃんの展示はちとせ研究所だったのか!! 会期後半はなんか色褪せてて悲しくなりましたが、まさかそこから1年で民事再生とは🫢️ 昆虫も藻類も、やればやるほど家畜や天然ものの凄さを思い知るな",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T00:49:59Z",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1DQTcyVjVxNUQ2ZzBJYWhva0VEaG13X2loWGctemZFeWpoNTZIYi1nQ1BPQ1lNcFNvdWI3QXpHemRRN3JRZEp3YWhKX0JhLU1leUZTOVNHallPcHFMb3duTmx1UWI?oc=5",
+      "first_seen": "2026-12-21T18:30:50Z",
+      "focus": [
+        "藻類・MATSURI",
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory",
+        "projects"
       ]
     },
     {
