@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T00:00:55Z",
-  "updated_at_jst": "2026/12/21 09:00 JST",
+  "updated_at": "2026-12-21T00:30:56Z",
+  "updated_at_jst": "2026/12/21 09:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 28,
-  "source_count": 3,
+  "article_count": 29,
+  "source_count": 4,
   "tracked_sources": [
     {
       "id": "asahi",
@@ -294,6 +294,7 @@
     }
   ],
   "source_counts": {
+    "nikkei": 1,
     "x": 26,
     "yahoo": 1,
     "nedo": 1
@@ -321,12 +322,31 @@
     }
   ],
   "category_counts": {
-    "laboratory": 27,
-    "group": 28,
+    "laboratory": 28,
+    "group": 29,
     "projects": 5,
-    "funding": 22
+    "funding": 23
   },
   "items": [
+    {
+      "id": "a0a93419b76b097d93e1",
+      "title": "NEDO、バイオ企業のちとせ研究所に民事再生申し立て 委託事業で虚偽",
+      "source": "日本経済新聞",
+      "source_id": "nikkei",
+      "source_group": "全国紙",
+      "published_at": "2026-12-21T00:11:57Z",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84TFB2U0RaXzJPOExha1V6QzFkYUZvb3RyU2tTel9YVk04Zk1IVEJoRm5nMnBsWVF0MHVYSF96bGV0YVFZdURDVGc4eUFwWnRLOGFYMGhWZmxuVk5UQ0JveWRUNDVWSU1tUjMwZg?oc=5",
+      "first_seen": "2026-12-21T00:30:56Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "749504f7d5b86086335e",
       "title": "微細藻類の研究が問題なのではなくて、ちとせ研究所が不正してたってことですよね。 NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/0SubG8Ovpe",
