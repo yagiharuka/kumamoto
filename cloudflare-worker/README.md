@@ -4,7 +4,13 @@ Cloudflare Worker that starts the GitHub Actions collection workflow:
 
 - every 30 minutes with a Cron Trigger;
 - on demand from the public site's refresh button;
-- with the email check enabled on every scheduled 30-minute refresh.
+- as a restricted, authenticated Google News RSS fallback for GitHub Actions.
+
+The RSS endpoint (`GET /api/rss?q=...`) accepts only CHITOSE search queries,
+constructs the upstream URL itself, and requires a bearer credential derived
+from the existing GitHub token. It never forwards the credential to Google.
+No new secret is required: the collector uses the SHA-256 digest of
+`WORKER_GITHUB_TOKEN` and the Worker derives the same value from `GITHUB_TOKEN`.
 
 ## Required secret
 

@@ -86,6 +86,8 @@ jobs:
         # Only explicitly approved publishers are retained; X remains site-only.
         if: ${{ steps.fallback_guard.outputs.should_run == 'true' }}
         continue-on-error: true
+        env:
+          WORKER_GITHUB_TOKEN: ${{ secrets.WORKER_GITHUB_TOKEN }}
         run: |
           for attempt in 1 2 3; do
             echo "Collection attempt ${attempt} of 3"

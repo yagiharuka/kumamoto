@@ -39,3 +39,42 @@ test("scheduled and website dispatches only send supported workflow inputs", asy
     globalThis.caches = originalCaches;
   }
 });
+
+test("RSS relay rejects unauthenticated queries and restricts upstream", async () => {
+  const originalFetch = globalThis.fetch;
+  const requests = [];
+  const env = { GITHUB_TOKEN: "test-token" };
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(env.GITHUB_TOKEN));
+  const auth = "Bearer " + Buffer.from(digest).toString("hex");
+  const endpoint = "https://worker.example/api/rss";
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url: String(url), options });
+    return new Response("<rss><channel /></rss>");
+  };
+  try {
+    assert.equal((await worker.fetch(new Request(endpoint + "?q=CHITOSE"), env)).status, 401);
+    assert.equal((await worker.fetch(new Request(endpoint + "?q=unrelated", {
+      headers: { Authorization: auth },
+    }), env)).status, 400);
+    assert.equal(requests.length, 0);
+    const response = await worker.fetch(new Request(endpoint + "?q=CHITOSE&url=https://example.com", {
+      headers: { Authorization: auth },
+    }), env);
+    assert.equal(response.status, 200);
+    assert.equal(await response.text(), "<rss><channel /></rss>");
+    assert.equal(requests.length, 1);
+    const upstream = new URL(requests[0].url);
+    assert.equal(upstream.origin + upstream.pathname, "https://news.google.com/rss/search");
+    assert.equal(upstream.searchParams.get("q"), "CHITOSE");
+    assert.equal(upstream.searchParams.has("url"), false);
+    assert.equal(requests[0].options.headers.Authorization, undefined);
+    assert.equal(requests[0].options.redirect, "error");
+    globalThis.fetch = async () => new Response("Unavailable", { status: 503 });
+    const failure = await worker.fetch(new Request(endpoint + "?q=CHITOSE", {
+      headers: { Authorization: auth },
+    }), env);
+    assert.equal(failure.status, 503);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

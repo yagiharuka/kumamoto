@@ -63,6 +63,36 @@ class FetchFailureTests(unittest.TestCase):
 class CollectionFailureTests(unittest.TestCase):
     now = datetime(2026, 10, 12, 2, 0, tzinfo=timezone.utc)
 
+    def test_direct_rss_failure_recovers_using_cloudflare(self) -> None:
+        error = collect.CollectionError("RSS fetch failed (HTTPError): HTTP Error 503")
+        with (
+            patch.dict("os.environ", {"WORKER_GITHUB_TOKEN": "test-token"}),
+            patch("collect.fetch_bytes", side_effect=error),
+            patch("collect.fetch_relay_bytes", return_value=b"<rss><channel /></rss>") as relay,
+        ):
+            self.assertEqual(collect.fetch_query("CHITOSE"), ("CHITOSE", []))
+        relay.assert_called_once_with("CHITOSE")
+
+    def test_direct_success_does_not_use_relay(self) -> None:
+        with (
+            patch.dict("os.environ", {"WORKER_GITHUB_TOKEN": "test-token"}),
+            patch("collect.fetch_bytes", return_value=b"<rss><channel /></rss>"),
+            patch("collect.fetch_relay_bytes") as relay,
+        ):
+            self.assertEqual(collect.fetch_query("CHITOSE"), ("CHITOSE", []))
+        relay.assert_not_called()
+
+    def test_both_rss_routes_failure_preserves_diagnostics(self) -> None:
+        with (
+            patch.dict("os.environ", {"WORKER_GITHUB_TOKEN": "test-token"}),
+            patch("collect.fetch_bytes", side_effect=collect.CollectionError("direct 503")),
+            patch("collect.fetch_relay_bytes", side_effect=URLError("relay unavailable")),
+        ):
+            with self.assertRaises(collect.CollectionError) as caught:
+                collect.fetch_query("CHITOSE")
+        self.assertIn("direct 503", str(caught.exception))
+        self.assertIn("relay unavailable", str(caught.exception))
+
     def test_typed_parse_error_keeps_query_context(self) -> None:
         with patch("collect.fetch_bytes", return_value=b"<rss><broken>"):
             records, warnings, successes = collect.fetch_queries(["query-a"])

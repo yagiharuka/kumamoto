@@ -44,6 +44,7 @@ REQUEST_TIMEOUT_SECONDS = 18
 RETRY_DELAYS_SECONDS = (1, 3)
 USER_AGENT = "ChitoseNewsWatch/1.0 (+https://github.com/yagiharuka/kumamoto)"
 GOOGLE_NEWS_RSS = "https://news.google.com/rss/search"
+RSS_RELAY = "https://kumamoto-news-trigger.haru620328.workers.dev/api/rss"
 NEDO_NEWS_INDEX = "https://www.nedo.go.jp/news/index.html"
 QUERY_LABEL = "ちとせ研究所・ちとせグループ（CHITOSE GROUP）"
 TARGETED_QUERY = '("ちとせ研究所" OR "ちとせグループ" OR "CHITOSE GROUP") after:2026-12-18'
@@ -984,8 +985,36 @@ def to_item(
     }
 
 
+def fetch_relay_bytes(query: str) -> bytes:
+    token = os.environ.get("WORKER_GITHUB_TOKEN")
+    if not token:
+        raise CollectionError("RSS relay credentials are not configured")
+    request = Request(
+        f"{RSS_RELAY}?{urlencode({'q': query})}",
+        headers={"Accept": "application/rss+xml"},
+    )
+    # Do not transmit the GitHub token or forward the derived credential on redirects.
+    request.add_unredirected_header(
+        "Authorization", "Bearer " + hashlib.sha256(token.encode()).hexdigest()
+    )
+    with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+        return _read_response(response)
+
+
 def fetch_query(query: str) -> tuple[str, list[dict[str, str]]]:
-    return query, parse_rss(fetch_bytes(build_feed_url(query)))
+    try:
+        return query, parse_rss(fetch_bytes(build_feed_url(query)))
+    except CollectionError as direct_error:
+        if not os.environ.get("WORKER_GITHUB_TOKEN"):
+            raise
+        try:
+            records = parse_rss(fetch_relay_bytes(query))
+        except (HTTPError, URLError, OSError, CollectionError) as relay_error:
+            raise CollectionError(
+                f"{direct_error}; Cloudflare RSS relay also failed: {relay_error}"
+            ) from relay_error
+        print("Google News RSS: recovered via Cloudflare relay", file=sys.stderr)
+        return query, records
 
 
 def fetch_queries(
