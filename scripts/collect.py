@@ -47,7 +47,7 @@ GOOGLE_NEWS_RSS = "https://news.google.com/rss/search"
 RSS_RELAY = "https://kumamoto-news-trigger.haru620328.workers.dev/api/rss"
 NEDO_NEWS_INDEX = "https://www.nedo.go.jp/news/index.html"
 QUERY_LABEL = "ちとせ研究所・ちとせグループ（CHITOSE GROUP）"
-TARGETED_QUERY = '("ちとせ研究所" OR "ちとせグループ" OR "CHITOSE GROUP") after:2026-12-18'
+TARGETED_QUERY = '("ちとせ研究所" OR "ちとせグループ" OR "チトセ研究所" OR "チトセグループ" OR "CHITOSE GROUP" OR "CHITOSE BIO" OR "CHITOSE LABORATORY") after:2026-12-18'
 RSS_DEGRADED_WARNING = "Google News RSS unavailable; NEDO direct only"
 
 
@@ -76,6 +76,7 @@ CATEGORIES = (
         (
             '"ちとせ研究所" after:2026-12-18',
             '"株式会社ちとせ研究所" after:2026-12-18',
+            '("チトセ研究所" OR "CHITOSE LABORATORY") after:2026-12-18',
         ),
     ),
     Category(
@@ -86,6 +87,7 @@ CATEGORIES = (
             '"ちとせグループ" after:2026-12-18',
             '"CHITOSE GROUP" after:2026-12-18',
             'ちとせ バイオ 企業 after:2026-12-18',
+            '("チトセグループ" OR "CHITOSE BIO EVOLUTION") after:2026-12-18',
         ),
     ),
     Category(
@@ -105,6 +107,8 @@ CATEGORIES = (
             '"ちとせ研究所" (不正受給 OR 補助金 OR 交付取消 OR 返還) after:2026-12-18',
             'ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-12-18',
             '"CHITOSE GROUP" (fraud OR subsidy OR repayment) after:2026-12-18',
+            'NEDO ("89億円" OR "８９億円") (民事再生 OR 返還 OR 虚偽) after:2026-12-18',
+            'NEDO (民事再生 OR 監督命令 OR 調査命令) (バイオ OR ちとせ OR チトセ) after:2026-12-18',
         ),
     ),
 )
@@ -203,7 +207,7 @@ OUTLETS = (
         "chitose",
         "CHITOSE GROUP",
         "公式発表",
-        ("CHITOSE GROUP", "ちとせグループ"),
+        ("CHITOSE GROUP", "ちとせグループ", "CHITOSE BIO EVOLUTION", "CHITOSE BIO EVOLUTION official site"),
         "chitose-bio.com",
     ),
     Outlet(
@@ -677,6 +681,7 @@ def parse_rss(payload: bytes) -> list[dict[str, str]]:
                 "source": normalize_text(source_node.text or "")
                 if source_node is not None
                 else "",
+                "source_url": source_node.get("url", "") if source_node is not None else "",
                 "description": strip_markup(element_text(item, "description")),
             }
         )
@@ -806,12 +811,30 @@ def resolve_outlet(source_label: str) -> Outlet | None:
     return OUTLETS_BY_ALIAS.get(normalize_text(source_label).casefold())
 
 
-def source_metadata(source_label: str) -> tuple[str, str, str] | None:
+def source_metadata(source_label: str, source_url: str = "") -> tuple[str, str, str] | None:
     """Return metadata only for an explicitly approved publisher."""
     normalized = normalize_text(source_label)
     if not normalized:
         return None
     outlet = resolve_outlet(normalized)
+    # The RSS publisher URL is separate from the Google redirect URL.
+    # Match an exact allowed host or subdomain; never match arbitrary substrings.
+    if source_url:
+        try:
+            parsed = urlsplit(source_url)
+            host = (parsed.hostname or "").lower().rstrip(".")
+        except ValueError:
+            return None
+        if parsed.scheme not in {"https", "http"} or parsed.username or parsed.password:
+            return None
+        matches = [o for o in OUTLETS if host == o.domain or host.endswith("." + o.domain)]
+        if matches:
+            domain_outlet = max(matches, key=lambda o: len(o.domain))
+            if outlet is not None and outlet != domain_outlet:
+                return None
+            outlet = domain_outlet
+        elif outlet is None:
+            return None
     if outlet:
         return outlet.id, outlet.name, outlet.group
     return None
@@ -876,12 +899,12 @@ def is_within_coverage_window(
 def has_chitose_organization_reference(value: str) -> bool:
     combined = normalize_text(value)
     upper = combined.upper()
-    if re.search(r"(ちとせ研究所|株式会社ちとせ|ちとせグループ)", combined):
+    if re.search(r"((?:ちとせ|チトセ)(?:研究所|グループ)|株式会社(?:ちとせ|チトセ))", combined):
         return True
     if re.search(r"CHITOSE\s+(GROUP|BIO|LABORATORY|AGRICULTURE)", upper):
         return True
     return bool(
-        "ちとせ" in combined
+        re.search(r"(?:ちとせ|チトセ)", combined)
         and re.search(
             r"(研究所|グループ|企業|会社|バイオ|微細藻類|藻類|MATSURI|"
             r"培養|生物資源|資金調達|事業|プラント|サステナ)",
@@ -893,14 +916,14 @@ def has_chitose_organization_reference(value: str) -> bool:
 
 def is_laboratory_report(title: str, description: str) -> bool:
     combined = normalize_text(f"{title} {description}")
-    return bool(re.search(r"(株式会社)?ちとせ研究所", combined))
+    return bool(re.search(r"(?:ちとせ|チトセ)研究所|CHITOSE\s+LABORATORY", combined, re.IGNORECASE))
 
 
 def is_group_report(title: str, description: str) -> bool:
     combined = normalize_text(f"{title} {description}")
     upper = combined.upper()
     return bool(
-        re.search(r"(ちとせグループ|株式会社ちとせ)", combined)
+        re.search(r"((?:ちとせ|チトセ)グループ|株式会社(?:ちとせ|チトセ))", combined)
         or re.search(r"CHITOSE\s+(GROUP|BIO|AGRICULTURE)", upper)
         or has_chitose_organization_reference(combined)
     )
@@ -926,12 +949,17 @@ def is_funding_report(title: str, description: str) -> bool:
             r"(不正受給|不適切受給|補助金(?:返還|不正|取消)|交付(?:取消|決定取消)|"
             r"助成金(?:返還|不正)|公的資金|返還命令|委託費(?:約[0-9億万]+)?(?:の)?返還|"
             r"補助金交付等の停止|指名停止|虚偽(?:の)?(?:報告|請求)|民事再生|"
-            r"fraud|subsidy|repayment)",
+            r"監督命令|調査命令|再生手続|fraud|subsidy|repayment)",
             combined,
             re.IGNORECASE,
         )
     )
-    return has_funding_issue and has_chitose_organization_reference(combined)
+    incident_reference = bool(
+        re.search(r"NEDO|新エネルギー・産業技術総合開発機構", combined, re.IGNORECASE)
+        and re.search(r"89\s*億円", combined)
+        and re.search(r"民事再生|再生手続|返還|虚偽|指名停止", combined)
+    )
+    return (has_funding_issue or incident_reference) and (has_chitose_organization_reference(combined) or incident_reference)
 
 
 def is_category_report(category_id: str, title: str, description: str) -> bool:
@@ -976,7 +1004,7 @@ def to_item(
     category_id: str = "laboratory",
 ) -> dict[str, Any] | None:
     source_label = record["source"]
-    source = source_metadata(source_label)
+    source = source_metadata(source_label, record.get("source_url", ""))
     published = parse_published_at(record["pub_date"])
     link = record["link"].strip()
     title = clean_title(record["title"], source_label)
@@ -1360,8 +1388,9 @@ def main() -> int:
         merged, new_items = merge_items(previous["items"], candidates)
         snapshot = make_snapshot(merged, now)
         snapshot["collection_status"] = (
-            "degraded" if RSS_DEGRADED_WARNING in warnings else "ok"
+            "degraded" if RSS_DEGRADED_WARNING in warnings else "partial" if warnings else "ok"
         )
+        snapshot["collection_warnings"] = warnings
         content = serialized(snapshot)
         atomic_write(ARCHIVE_PATH, content)
         atomic_write(PUBLIC_PATH, content)

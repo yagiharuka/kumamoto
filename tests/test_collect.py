@@ -22,6 +22,7 @@ def rss_item(
     link: str = "https://news.google.com/rss/articles/example",
     published: str = "Sat, 19 Dec 2026 12:00:00 GMT",
     description: str = "株式会社ちとせ研究所が新たな研究開発を始めた",
+    source_url: str = "",
 ) -> bytes:
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><item>
@@ -30,7 +31,7 @@ def rss_item(
 <guid>{link}</guid>
 <pubDate>{published}</pubDate>
 <description>{description}</description>
-<source url="https://www.jiji.com/">${source}</source>
+<source url="{source_url}">${source}</source>
 </item></channel></rss>""".replace("$", "").encode()
 
 
@@ -110,6 +111,26 @@ class OutletTests(unittest.TestCase):
 
 
 class ParsingTests(unittest.TestCase):
+    def test_allowed_domain_recovers_unknown_publisher_label(self) -> None:
+        record = collect.parse_rss(rss_item(source="日経電子版ニュース", source_url="https://www.nikkei.com/"))[0]
+        item = collect.to_item(record, datetime(2026, 12, 21, tzinfo=timezone.utc))
+        self.assertEqual(item["source_id"], "nikkei")
+
+    def test_domain_spoof_and_conflicting_known_label_are_rejected(self) -> None:
+        self.assertIsNone(collect.source_metadata("別媒体", "https://nikkei.com.example.org/"))
+        self.assertIsNone(collect.source_metadata("時事通信", "https://www.nikkei.com/"))
+        self.assertIsNone(collect.source_metadata("別媒体", "https://nikkei.com@evil.example/"))
+
+    def test_katakana_and_english_company_names(self) -> None:
+        self.assertTrue(collect.is_laboratory_report("チトセ研究所の民事再生", ""))
+        self.assertTrue(collect.is_laboratory_report("CHITOSE LABORATORY", ""))
+        self.assertTrue(collect.is_group_report("CHITOSE BIO EVOLUTION", ""))
+        self.assertFalse(collect.is_group_report("チトセ市の観光", ""))
+
+    def test_incident_specific_reference_without_company_name(self) -> None:
+        self.assertTrue(collect.is_funding_report("NEDOが89億円返還請求", "民事再生手続"))
+        self.assertFalse(collect.is_funding_report("NEDOが89億円の事業に採択", ""))
+
     def test_47news_and_nikkan_gendai_articles_are_accepted(self) -> None:
         for source, source_id in (("47NEWS", "47news"), ("日刊ゲンダイDIGITAL", "nikkan_gendai")):
             with self.subTest(source=source):

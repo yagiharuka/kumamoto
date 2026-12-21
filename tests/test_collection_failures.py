@@ -176,6 +176,24 @@ class CollectionFailureTests(unittest.TestCase):
         self.assertEqual(candidates, [candidate])
         self.assertEqual(warnings, ["category unavailable", detail])
 
+    def test_partial_collection_is_visible_in_public_data(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            warning = "targeted query failed"
+            with (
+                patch("collect.ARCHIVE_PATH", root / "archive.json"),
+                patch("collect.PUBLIC_PATH", root / "public.json"),
+                patch("collect.RESULT_PATH", root / "result.json"),
+                patch("collect.load_snapshot", return_value=(collect.empty_snapshot(), True)),
+                patch("collect.collect_candidates", return_value=([], [warning])),
+                redirect_stdout(io.StringIO()),
+                redirect_stderr(io.StringIO()),
+            ):
+                self.assertEqual(collect.main(), 0)
+            snapshot = json.loads((root / "public.json").read_text())
+            self.assertEqual(snapshot["collection_status"], "partial")
+            self.assertEqual(snapshot["collection_warnings"], [warning])
+
     def test_main_preserves_both_snapshots_and_reports_failure(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
