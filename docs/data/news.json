@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T00:30:56Z",
-  "updated_at_jst": "2026/12/21 09:30 JST",
+  "updated_at": "2026-12-21T01:30:45Z",
+  "updated_at_jst": "2026/12/21 10:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 29,
+  "article_count": 33,
   "source_count": 4,
   "tracked_sources": [
     {
@@ -294,8 +294,8 @@
     }
   ],
   "source_counts": {
+    "x": 30,
     "nikkei": 1,
-    "x": 26,
     "yahoo": 1,
     "nedo": 1
   },
@@ -322,12 +322,45 @@
     }
   ],
   "category_counts": {
-    "laboratory": 28,
-    "group": 29,
+    "laboratory": 31,
+    "group": 33,
     "projects": 5,
-    "funding": 23
+    "funding": 26
   },
   "items": [
+    {
+      "id": "ded53ba537a8b88652cd",
+      "title": "ちとせバイオエボリューションは25年、資生堂やみずほ銀行、TOPPANホールディングスなどが引き受ける第三者割当増資で73億円を調達したと発表していた。",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T00:47:52Z",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBRLVFDNFNRcVJoRkFUa0F4RU54b1RmT3Jxc255ZG52a3didWI1eWkwUzlybExiSnBCWkl2aTlLX1FpT3JQeHB5ZGV4QXBkZ2JSaFQ3d185SHFLZXp0?oc=5",
+      "first_seen": "2026-12-21T01:30:45Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
+      "id": "7841162ad8efc89df9d5",
+      "title": "バイオ企業のちとせ研究所、NEDOが民事再生申し立て 委託事業で虚偽 https://t.co/DbM8njz7tn",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T00:47:38Z",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1wYnItN01ZeTlkRjV5ajZLMGNmN3FKb2NKNEhXRjRIUlg3NDM5dFY2OWYtZFotcjR6VzdVR3VBa0JLd3UtSmEyRjlsaEw0VGFFRVJBb3NwbWpxdnVy?oc=5",
+      "first_seen": "2026-12-21T01:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "a0a93419b76b097d93e1",
       "title": "NEDO、バイオ企業のちとせ研究所に民事再生申し立て 委託事業で虚偽",
@@ -337,6 +370,25 @@
       "published_at": "2026-12-21T00:11:57Z",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84TFB2U0RaXzJPOExha1V6QzFkYUZvb3RyU2tTel9YVk04Zk1IVEJoRm5nMnBsWVF0MHVYSF96bGV0YVFZdURDVGc4eUFwWnRLOGFYMGhWZmxuVk5UQ0JveWRUNDVWSU1tUjMwZg?oc=5",
       "first_seen": "2026-12-21T00:30:56Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "13fb6a1056b5fc904a1b",
+      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) https://t.co/rWN844c5wv",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T16:50:48Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5sOVVsYlhjdUg5eUIxWlhjSFpVQ1ZGSmlRYjlGYzZtZ2FEZG95ZEpZQXMzYUp2UmpLakM0ZTZqcXBNV3VxN1ZaSmdWd2dGd0NneWtEdTlZbENSYmJXazJTQk1rTjFSUms?oc=5",
+      "first_seen": "2026-12-21T01:30:45Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -443,6 +495,26 @@
       ]
     },
     {
+      "id": "dc3d93414a3c95ba882f",
+      "title": "和製ユニコーンのちとせ研究所に何が NEDOが89億円返還請求、民事再生を申し立て https://t.co/kMTJKm42jZ CEOの方は前々任校でPh.D取られたんだよな。審査員やったので覚えている。 農芸化学界の重鎮の先生が顧問なので安心安全と思っていたが世の中何が起こる",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T04:48:15Z",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5Tc1Y4QjhtTTlkUXg3Q3NmOG4yazhJTlBfZExhV2ZiZnoyNW81WnppQUx1S1hzZGRkVmVRdkZBc3FuWmFlM3dMT3NQNzlRU1RWYjBCTnE5TUpFWVd1VjdTNXV3?oc=5",
+      "first_seen": "2026-12-21T01:30:45Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "98f54a83c44b9712d7f8",
       "title": "場所はKSPだな。 NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/pYmiofItbi",
       "source": "X",
@@ -509,7 +581,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-20T00:53:30Z",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE92NTQzX1pkTnB3WlFvSkNRV3l0Tl9pc0hHN25rRVJjVnFoM3lreFZTdUR5a09tX2luTTFkM1V2eUp2TWh4d0dqbnd3OFZXalpWTG1HX0tzNmFOUjlEUEIyY0tPSl94NGdG?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBqY1JwYk9RQlFpRy1pa09UTUVHZ0s2aGRyZzlCRHJtMzlZOUU2cUFmR2l3SzZrbFV0dWkxc1lOby1jR0h3c2lPTk14VnhGMTZ6TnhmTFpPcXlJUmtxYThkejh3U2JZV0xZ?oc=5",
       "first_seen": "2026-12-20T11:07:34Z",
       "focus": [
         "藻類・MATSURI",
