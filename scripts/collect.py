@@ -200,6 +200,13 @@ OUTLETS = (
         "news.yahoo.co.jp",
     ),
     Outlet(
+        "livedoor",
+        "ライブドアニュース",
+        "ニュース配信",
+        ("ライブドアニュース",),
+        "news.livedoor.com",
+    ),
+    Outlet(
         "toyokeizai",
         "東洋経済オンライン",
         "経済媒体",

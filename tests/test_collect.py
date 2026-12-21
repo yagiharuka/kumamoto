@@ -54,6 +54,14 @@ class OutletTests(unittest.TestCase):
     def test_unknown_nonempty_source_is_rejected(self) -> None:
         self.assertIsNone(collect.source_metadata("coki"))
 
+    def test_livedoor_is_approved_for_news_distribution(self) -> None:
+        self.assertEqual(
+            collect.source_metadata("ライブドアニュース"),
+            ("livedoor", "ライブドアニュース", "ニュース配信"),
+        )
+        self.assertIn("news.livedoor.com", collect.DISCOVERY_DOMAINS)
+        self.assertIsNone(collect.resolve_outlet("ライブドアブログ"))
+
     def test_empty_source_has_no_metadata(self) -> None:
         self.assertIsNone(collect.source_metadata(""))
 
@@ -78,6 +86,16 @@ class OutletTests(unittest.TestCase):
 
 
 class ParsingTests(unittest.TestCase):
+    def test_relevant_livedoor_article_is_accepted(self) -> None:
+        record = collect.parse_rss(rss_item(
+            source="ライブドアニュース",
+            title="ちとせ研究所が民事再生手続へ - ライブドアニュース",
+        ))[0]
+        item = collect.to_item(record, datetime(2026, 12, 21, tzinfo=timezone.utc))
+        self.assertIsNotNone(item)
+        self.assertEqual(item["source_id"], "livedoor")
+        self.assertEqual(item["source_group"], "ニュース配信")
+
     def test_parse_and_strip_exact_source_suffix(self) -> None:
         records = collect.parse_rss(rss_item())
         item = collect.to_item(records[0], datetime(2026, 7, 28, tzinfo=timezone.utc))
