@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T18:57:48Z",
-  "updated_at_jst": "2026/12/22 03:57 JST",
+  "updated_at": "2026-12-21T19:00:46Z",
+  "updated_at_jst": "2026/12/22 04:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 66,
+  "article_count": 67,
   "source_count": 9,
   "tracked_sources": [
     {
@@ -314,7 +314,7 @@
     }
   ],
   "source_counts": {
-    "x": 56,
+    "x": 57,
     "nikkei": 2,
     "tokyo": 1,
     "tdb": 1,
@@ -347,10 +347,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 63,
-    "group": 66,
+    "laboratory": 64,
+    "group": 67,
     "projects": 6,
-    "funding": 55
+    "funding": 56
   },
   "items": [
     {
@@ -522,6 +522,26 @@
         "研究開発"
       ],
       "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "050dc19d434c19a7d7e5",
+      "title": "新エネルギー・産業技術総合開発機構(NEDO)は、バイオ企業のちとせ研究所の民事再生手続き開始を東京地裁に申し立てたと発表した。NEDOが委託した工事を巡り虚偽の報告や請求が判明した。事業再生を図りつつ、委託費の回収を進める。",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T04:03:51Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ELXJoXzdZNEZrVjk3SlN3RlVYaThRMl9iY0pfSDVlekx6bFcyX2JWVnRqY2tYQjF4OHU2TjZ3b0ZNa3R6dWlTMzJGelluazc1WXB2by1BZW9NMHhxa0RpVjhodkFzOXM?oc=5",
+      "first_seen": "2026-12-21T19:00:46Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
         "group",
         "laboratory"
       ]
