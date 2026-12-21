@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T03:30:59Z",
-  "updated_at_jst": "2026/12/21 12:30 JST",
+  "updated_at": "2026-12-21T04:00:44Z",
+  "updated_at_jst": "2026/12/21 13:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 37,
+  "article_count": 39,
   "source_count": 5,
   "tracked_sources": [
     {
@@ -294,9 +294,9 @@
     }
   ],
   "source_counts": {
+    "x": 34,
     "tsr": 1,
     "yahoo": 2,
-    "x": 32,
     "nikkei": 1,
     "nedo": 1
   },
@@ -323,12 +323,31 @@
     }
   ],
   "category_counts": {
-    "laboratory": 35,
-    "group": 37,
+    "laboratory": 37,
+    "group": 39,
     "projects": 5,
-    "funding": 30
+    "funding": 32
   },
   "items": [
+    {
+      "id": "834b4a451e4a0ba2e498",
+      "title": "NEDOがちとせ研究所の民事再生を債権者申立てしたとのニュース。なかなかレアだと思う。金融機関が債権者申立てする例は見たことがあるが、NEDOがやるとは。管理型の民事再生になるはずだが、経営陣はどこまで協力するのだろうか。https://t.co/8y6QrbZ4an",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T02:33:40Z",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE11SFVwUUotak5rcVhrQU9BdklrQmlZdWhVczFpdEZVS2ZHSi14ZjVaREl0dnlhWDhZUGkzdFpjTVNoV0tocGtmVTRwWGMwMlhNallOTXRtOWdPVjZWU1dQdlNn?oc=5",
+      "first_seen": "2026-12-21T04:00:44Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "953d3ef840229a106907",
       "title": "バイオ関連受託研究ほかの(株)ちとせ研究所(神奈川)債権者から民事再生法を申し立てられる",
@@ -409,6 +428,25 @@
       "published_at": "2026-12-21T00:47:38Z",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1wYnItN01ZeTlkRjV5ajZLMGNmN3FKb2NKNEhXRjRIUlg3NDM5dFY2OWYtZFotcjR6VzdVR3VBa0JLd3UtSmEyRjlsaEw0VGFFRVJBb3NwbWpxdnVy?oc=5",
       "first_seen": "2026-12-21T01:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "0a896bd427c43f2e0f7b",
+      "title": "NEDO、バイオ企業のちとせ研究所に民事再生申し立て 委託事業で虚偽 https://t.co/qWviUjbUPk",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T00:12:53Z",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBTamVtMlo3dmticjBzakMwRzB2QWs1SzQzNTBJYjZoYVpneVAtSjRyQVU4TEtoYTRGS1phV3VHc0t6dnEzWmxZenR0UEt5UFcyUWl0THB6bkNzLTA5Smc0ck9lSmk?oc=5",
+      "first_seen": "2026-12-21T04:00:44Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -659,7 +697,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-20T00:53:30Z",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TWGJXQ1dXMEdDRUN4VUlJQkdjaTdpNUNkNjhYZkROaGd5WmtQWFNiaUExOTFqUU55SkdKOU5fckE3NDY1YktyazJHN2FvdTRHdktOUWhIaEs1MUsySW1USG1OLVFHOWRw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE92NTQzX1pkTnB3WlFvSkNRV3l0Tl9pc0hHN25rRVJjVnFoM3lreFZTdUR5a09tX2luTTFkM1V2eUp2TWh4d0dqbnd3OFZXalpWTG1HX0tzNmFOUjlEUEIyY0tPSl94NGdG?oc=5",
       "first_seen": "2026-12-20T11:07:34Z",
       "focus": [
         "藻類・MATSURI",
@@ -1034,5 +1072,5 @@
       ]
     }
   ],
-  "collection_status": "degraded"
+  "collection_status": "ok"
 }
