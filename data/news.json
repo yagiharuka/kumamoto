@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T23:14:39Z",
-  "updated_at_jst": "2026/12/22 08:14 JST",
+  "updated_at": "2026-12-21T23:21:51Z",
+  "updated_at_jst": "2026/12/22 08:21 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 68,
+  "article_count": 70,
   "source_count": 10,
   "tracked_sources": [
     {
@@ -315,7 +315,7 @@
   ],
   "source_counts": {
     "nikkeibio": 1,
-    "x": 57,
+    "x": 59,
     "nikkei": 2,
     "tokyo": 1,
     "tdb": 1,
@@ -349,9 +349,9 @@
   ],
   "category_counts": {
     "laboratory": 65,
-    "group": 68,
+    "group": 69,
     "projects": 6,
-    "funding": 57
+    "funding": 58
   },
   "items": [
     {
@@ -409,6 +409,23 @@
         "funding",
         "group",
         "laboratory"
+      ]
+    },
+    {
+      "id": "df364a0b0047d3f0429c",
+      "title": "「NASDAQ上場も計画」というお決まりのダメパターン。 国内市場を軽視し、海外上場を掲げる企業ほど足元のガバナンスが崩壊している現実。未完了工事の虚偽報告でNEDOから約89億円の返還請求・民事再生申立て。関係者への甚大な被害、まさにバイオ界のオルツ。#ちと",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T09:16:25Z",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQNFVpUVFXWXVXUmVSNkQxbGtDU1FrSVN5amxYbFRFTkZ1UUZEdkR1dmhGdmJGelBiN3hoU2dOcXpTTTloWE93X1F0SnhSRVdwZWhEV0QzSHV6UG54bmxZVmo5anQ0aXNoSWVlUzdmeXdoU3FBYXVrRWtkUFNoaDNaczVlVGhrTGNoZ0NxSDBic1dOUlE?oc=5",
+      "first_seen": "2026-12-21T23:21:51Z",
+      "focus": [
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding"
       ]
     },
     {
@@ -489,6 +506,20 @@
         "funding",
         "group",
         "laboratory"
+      ]
+    },
+    {
+      "id": "bede9723bc02ed2d4131",
+      "title": "一部報道について - CHITOSE BIO EVOLUTION official site https://t.co/iOavmjrCDq",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T07:18:33Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5xUkFkMWl1NXhaV3BhMndCbktzaHlfVFNxcXFUak1uRHlCMU5nSmduUlNjQXlfZE1VVE55a2poN1NJRFZJWlIyYl9ocnh2bDhXel9tR2ltT0pqY01PazlZ?oc=5",
+      "first_seen": "2026-12-21T23:21:51Z",
+      "focus": [],
+      "category_ids": [
+        "group"
       ]
     },
     {
@@ -1649,5 +1680,6 @@
       ]
     }
   ],
-  "collection_status": "ok"
+  "collection_status": "ok",
+  "collection_warnings": []
 }
