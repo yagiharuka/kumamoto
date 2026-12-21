@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T08:00:48Z",
-  "updated_at_jst": "2026/12/21 17:00 JST",
+  "updated_at": "2026-12-21T08:31:02Z",
+  "updated_at_jst": "2026/12/21 17:31 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 48,
+  "article_count": 49,
   "source_count": 7,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 41,
+    "x": 42,
     "tdb": 1,
     "chitose": 1,
     "tsr": 1,
@@ -325,10 +325,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 45,
-    "group": 48,
+    "laboratory": 46,
+    "group": 49,
     "projects": 5,
-    "funding": 38
+    "funding": 39
   },
   "items": [
     {
@@ -445,6 +445,25 @@
       "published_at": "2026-12-21T02:29:13Z",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAzTlhNck1oMFJ2cHBwMl9rc29oakVxWWl1MDVWaHVNem11MkV3cnVEcFFPU0MyNEZlUXFmWHlXbUVoWFNGbllzc3ZVUmp6WFJvaXcydjN2ZFV2TEJsYW82QkRSV3F6TjAxQnk0?oc=5",
       "first_seen": "2026-12-21T02:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "28f528fdd9478d17f844",
+      "title": "バイオベンチャーの雄であるちとせ研究所も退場してしまうのか。NEDOからの委託事業で虚偽報告からの、委託金回収のための民事再生は一発アウトですかね。和製ユニコーンと言われていたころが懐かしい。残念でしかない。",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T02:25:20Z",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0tZHdxYjZRbG5PNnFhQm9PSkU1eVF1RUlfN0pvQk5JVHoxZ0dOMEEtdDMzV2k5OFhiR2RvQ1duWVhjUEJSQjc3T1JUcnFjN2wwUTFRWlh4dmIwdFFtZVE?oc=5",
+      "first_seen": "2026-12-21T08:31:02Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
