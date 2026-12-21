@@ -231,7 +231,12 @@
         ? Number(data.source_count).toLocaleString("ja-JP")
         : new Set(state.items.map((item) => item.source)).size.toLocaleString("ja-JP");
       elements.updatedAt.textContent = formatDateTime(updatedValue);
-      setLoadingMessage(`画面確認 ${formatDateTime(state.loadedAt.toISOString(), false)}`);
+      const collectionMessage = data.collection_status === "degraded"
+        ? "RSS取得障害・収集範囲限定"
+        : data.collection_status === "partial"
+          ? "一部の収集に失敗・取りこぼしの可能性あり"
+          : "";
+      setLoadingMessage([collectionMessage, `画面確認 ${formatDateTime(state.loadedAt.toISOString(), false)}`].filter(Boolean).join(" / "));
 
       renderCategoryControls();
       renderSourceControls();
