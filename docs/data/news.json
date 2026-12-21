@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T17:30:52Z",
-  "updated_at_jst": "2026/12/22 02:30 JST",
+  "updated_at": "2026-12-21T18:00:45Z",
+  "updated_at_jst": "2026/12/22 03:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 63,
+  "article_count": 65,
   "source_count": 9,
   "tracked_sources": [
     {
@@ -314,8 +314,8 @@
     }
   ],
   "source_counts": {
+    "x": 55,
     "nikkei": 2,
-    "x": 53,
     "tokyo": 1,
     "tdb": 1,
     "chitose": 1,
@@ -347,12 +347,31 @@
     }
   ],
   "category_counts": {
-    "laboratory": 60,
-    "group": 63,
+    "laboratory": 62,
+    "group": 65,
     "projects": 5,
-    "funding": 52
+    "funding": 54
   },
   "items": [
+    {
+      "id": "196da4a3322026bf0547",
+      "title": "日経新聞 02:00 掲載 バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て 新エネルギー・産業技術総合開発機構(NEDO)は、バイオ企業のちとせ研究所(川崎市)の民事再生手続き開始を東京地方裁判所に申し立てたと発表した。藻を使った燃料製造など独自技",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T17:00:42Z",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5pbWMzWXFIY1pkck1GWE1RckV4bER3V1NzNER5dFQySHVPZUkwQWR3Y1lCdXBHc1RERGI5NDBaUXdQSU9fd2kzZFFJWmJDMDZWdC1WVzdONnlBR0EwQjFCQnNoMA?oc=5",
+      "first_seen": "2026-12-21T18:00:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "ec6c828cdc70c2cf88db",
       "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て",
@@ -693,12 +712,12 @@
     },
     {
       "id": "f625383db703c32046f6",
-      "title": "バイオ関連受託研究ほかの(株)ちとせ研究所(神奈川)債権者から民事再生法を申し立てられる",
+      "title": "【画像】バイオ関連受託研究ほかの(株)ちとせ研究所(神奈川)債権者から民事再生法を申し立てられる",
       "source": "ライブドアニュース",
       "source_id": "livedoor",
       "source_group": "ニュース配信",
       "published_at": "2026-12-21T02:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4yRDdqdVNCZ1o3MHdQcEJkU3c1SkNTSF9aWWlpQUlhZFBSUjFQR2IyVzFKeGRXZEdpNjkyVV9sY0x0RDdYV1lPbWZDSERsR2tYbkJpeHBnQjBoMHMtZmdF?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBGaVpMWHZ1YW91SzlPeFZUTmFGTFdpVFY5YTh1RHVFOUhYMUh5ZEowekpIUE5EQWI3VEFxYVVaczdNZng5aG9KRXE4NkdlWUlwNk5OLWNiM2dHaU9VUlFVSTFidzI3M056NjRHczM1c0g5aENzdjIwcWN1OGQ?oc=5",
       "first_seen": "2026-12-21T12:00:47Z",
       "focus": [
         "研究開発",
@@ -926,6 +945,26 @@
       "published_at": "2026-12-20T23:24:52Z",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9FX0RxVlhpdF9SNG1FemJHTU9ISUNTcEJIOFZvekNrMG9wM3ZmNDgtTU1sTUp4bF9qclB5cU5oamZvLWFrNmJReWo4QXQtR25hNS1VUXlJb2F2THpjYUF2Qw?oc=5",
       "first_seen": "2026-12-21T02:05:08Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "e8209e75d27f603ce0bf",
+      "title": "民事再生を申し立てたのは、委託費を出した側だった。 和製ユニコーンと報じられた川崎のバイオ企業、ちとせ研究所。 12月18日、NEDOが東京地裁に民事再生を申し立てた。 未完了の工事を完了と報告したとして、委託費約89億円の返還請求。 出した側が、なぜ自ら動いたの",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T21:30:01Z",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBEVlo3Z0lqdk9qeS05WWZudjNLVlNHb1duZ05wT3U0bGNVQ3ZGLWN2UUJ5YmgzTXE1Y2drSy1XdzVkblMyRFhSbExtZ3dyMC1UTnJiZXg1ODZ3TTQ0Z0trQ1dR?oc=5",
+      "first_seen": "2026-12-21T18:00:45Z",
       "focus": [
         "研究開発",
         "公的資金",
