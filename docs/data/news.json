@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T09:00:48Z",
-  "updated_at_jst": "2026/12/21 18:00 JST",
+  "updated_at": "2026-12-21T09:30:47Z",
+  "updated_at_jst": "2026/12/21 18:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 49,
+  "article_count": 51,
   "source_count": 7,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 42,
+    "x": 44,
     "tdb": 1,
     "chitose": 1,
     "tsr": 1,
@@ -325,12 +325,32 @@
     }
   ],
   "category_counts": {
-    "laboratory": 46,
-    "group": 49,
+    "laboratory": 48,
+    "group": 51,
     "projects": 5,
-    "funding": 39
+    "funding": 40
   },
   "items": [
+    {
+      "id": "0c951fca1889142ed2fe",
+      "title": "バイオ系スタートアップ「ちとせ研究所」が民事再生へ...NEDOに虚偽報告、89億円返還請求 https://t.co/ggBA6Mmz3m 東京新聞デジタル",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T08:56:40Z",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9JbUhORDBOVnNYS0dBVEhFdmxSYXBDbWNrOVQxX1Z2S1kxR3M2aHcyNHZMS2dodGRja3J5SkxoaGtmZTRsTXVHZGs1VzhmQ2pta2pydmFDZkpMS1NCWGV4NUl4MHI?oc=5",
+      "first_seen": "2026-12-21T09:30:47Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "ec77b5db9b7c57501f1d",
       "title": "昨日のニュースを見て、債権者でも申し立てできたのね、と思った。今日、会社のウェブサイトにも「一部報道について」という発表も出た https://t.co/QIGnhFyOfm →\"バイオ企業のちとせ研究所、NEDOが民事再生申し立て 委託事業で虚偽 - 日本経済新聞 https://t.co/IpHrhckgKl",
@@ -719,6 +739,23 @@
         "group",
         "laboratory",
         "projects"
+      ]
+    },
+    {
+      "id": "fbbe341674b7eb347cd8",
+      "title": "うわー、NEDOも大変な事になってるな...。ちとせ研究所?どこの研究所かな、いや研究所という名前の株式会社か...ん?川崎市坂戸てことはKSPね。",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T11:49:24Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4xYnAwTEszX1daMFhxdF85dDJvQ3NCdTZjRC1ua01JSU5aeXFuX0tkTVM0WENoYUhjQXFGNjYzODJMVGdFWHl4cXZ6YUEwTEV1TTJmcWhNQURIenN6LTBJ?oc=5",
+      "first_seen": "2026-12-21T09:30:47Z",
+      "focus": [
+        "研究開発"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
       ]
     },
     {
