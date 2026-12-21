@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T07:01:04Z",
-  "updated_at_jst": "2026/12/21 16:01 JST",
+  "updated_at": "2026-12-21T07:30:44Z",
+  "updated_at_jst": "2026/12/21 16:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 46,
+  "article_count": 47,
   "source_count": 7,
   "tracked_sources": [
     {
@@ -294,11 +294,11 @@
     }
   ],
   "source_counts": {
-    "x": 39,
+    "x": 40,
     "tdb": 1,
-    "yahoo": 2,
     "chitose": 1,
     "tsr": 1,
+    "yahoo": 2,
     "nikkei": 1,
     "nedo": 1
   },
@@ -325,10 +325,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 43,
-    "group": 46,
+    "laboratory": 44,
+    "group": 47,
     "projects": 5,
-    "funding": 36
+    "funding": 37
   },
   "items": [
     {
@@ -380,25 +380,6 @@
         "研究開発"
       ],
       "category_ids": [
-        "group",
-        "laboratory"
-      ]
-    },
-    {
-      "id": "78a4dd15a6814dd62ce7",
-      "title": "バイオ系スタートアップのちとせ研究所が、NEDOから民事再生法の適用を申し立てられる(帝国データバンク)",
-      "source": "Yahoo!ニュース",
-      "source_id": "yahoo",
-      "source_group": "ニュース配信",
-      "published_at": "2026-12-21T03:39:49Z",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsYlQ1eV96NnR0elRvRXltT2FkZWhFX1hyZFpCT3EwT1hLb2wwWEcyLXBoRXhnWkFWdDktVlBuYVpwaElmX1g3QmdkQ0Z2WEZsWXJmbzJMSE4tMFB6Q29mT2xMNVU5QzZUSzdkNHJSRTdaZkppNzBSUkEtc2JaYUU?oc=5",
-      "first_seen": "2026-12-19T16:00:46Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
         "group",
         "laboratory"
       ]
@@ -537,6 +518,26 @@
       "first_seen": "2026-12-21T01:30:45Z",
       "focus": [
         "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "a78c840c41e6b504cf64",
+      "title": "日経にも。悪質性はどのくらいなのか気になるな。 「工事が未完了にもかかわらず、完了したと虚偽の報告や費用請求があったとした。ちとせ研究所に対して約89億円の委託費返還を求めてきたが、具体的な返還計画が示されなかった」 バイオ企業のちとせ研究所、NEDOが民事",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T00:41:26Z",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA5MlluRHlpM292ZDdkZWNEdmllajhsdHNoS1JLSllyYWJqMVhpaG1ydW5UVUNmVW81MEFsUHZJZm1VODlPR2I0MmdscW5iQTJtcVR6dmNxY2VueXc?oc=5",
+      "first_seen": "2026-12-21T07:30:44Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
         "措置・再生手続"
       ],
       "category_ids": [
@@ -1037,6 +1038,25 @@
       "published_at": "2026-12-19T15:33:22Z",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5EMUZhRjdwZUdpdjFadUJpa1BLelpMZ08xOU1CV242cTFhVzhkTEMzVmhUUHF4OGNTYmxHeFJ5d1p0SUtsUng0SjFGOE5QUEprd1E3YWFGV1h5eWs?oc=5",
       "first_seen": "2026-12-19T20:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "78a4dd15a6814dd62ce7",
+      "title": "バイオ系スタートアップのちとせ研究所が、NEDOから民事再生法の適用を申し立てられる(帝国データバンク)",
+      "source": "Yahoo!ニュース",
+      "source_id": "yahoo",
+      "source_group": "ニュース配信",
+      "published_at": "2026-12-19T15:28:16Z",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsYlQ1eV96NnR0elRvRXltT2FkZWhFX1hyZFpCT3EwT1hLb2wwWEcyLXBoRXhnWkFWdDktVlBuYVpwaElmX1g3QmdkQ0Z2WEZsWXJmbzJMSE4tMFB6Q29mT2xMNVU5QzZUSzdkNHJSRTdaZkppNzBSUkEtc2JaYUU?oc=5",
+      "first_seen": "2026-12-19T16:00:46Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
