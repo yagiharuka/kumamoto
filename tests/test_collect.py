@@ -62,6 +62,14 @@ class OutletTests(unittest.TestCase):
         self.assertIn("news.livedoor.com", collect.DISCOVERY_DOMAINS)
         self.assertIsNone(collect.resolve_outlet("ライブドアブログ"))
 
+    def test_tokyo_shimbun_is_approved_without_opening_other_local_papers(self) -> None:
+        self.assertEqual(
+            collect.source_metadata("東京新聞"),
+            ("tokyo", "東京新聞", "地方紙"),
+        )
+        self.assertIn("tokyo-np.co.jp", collect.DISCOVERY_DOMAINS)
+        self.assertIsNone(collect.resolve_outlet("神奈川新聞"))
+
     def test_empty_source_has_no_metadata(self) -> None:
         self.assertIsNone(collect.source_metadata(""))
 
@@ -86,6 +94,15 @@ class OutletTests(unittest.TestCase):
 
 
 class ParsingTests(unittest.TestCase):
+    def test_relevant_tokyo_shimbun_article_is_accepted(self) -> None:
+        record = collect.parse_rss(rss_item(
+            source="東京新聞",
+            title="バイオ系スタートアップ「ちとせ研究所」が民事再生へ - 東京新聞",
+        ))[0]
+        item = collect.to_item(record, datetime(2026, 12, 21, tzinfo=timezone.utc))
+        self.assertIsNotNone(item)
+        self.assertEqual(item["source_id"], "tokyo")
+
     def test_relevant_livedoor_article_is_accepted(self) -> None:
         record = collect.parse_rss(rss_item(
             source="ライブドアニュース",

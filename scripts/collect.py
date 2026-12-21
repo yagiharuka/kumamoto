@@ -148,6 +148,13 @@ OUTLETS = (
         "nikkei.com",
     ),
     Outlet(
+        "tokyo",
+        "東京新聞",
+        "地方紙",
+        ("東京新聞", "東京新聞デジタル", "東京新聞 TOKYO Web"),
+        "tokyo-np.co.jp",
+    ),
+    Outlet(
         "nhk",
         "NHK",
         "公共放送",
