@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T11:30:58Z",
-  "updated_at_jst": "2026/12/21 20:30 JST",
+  "updated_at": "2026-12-21T12:00:47Z",
+  "updated_at_jst": "2026/12/21 21:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 57,
-  "source_count": 8,
+  "article_count": 61,
+  "source_count": 9,
   "tracked_sources": [
     {
       "id": "asahi",
@@ -51,6 +51,11 @@
       "id": "kyodo",
       "name": "共同通信",
       "group": "通信社"
+    },
+    {
+      "id": "47news",
+      "name": "47NEWS",
+      "group": "ニュース配信"
     },
     {
       "id": "nedo",
@@ -208,6 +213,11 @@
       "group": "週刊誌・調査報道"
     },
     {
+      "id": "nikkan_gendai",
+      "name": "日刊ゲンダイDIGITAL",
+      "group": "週刊誌・調査報道"
+    },
+    {
       "id": "postseven",
       "name": "NEWSポストセブン",
       "group": "週刊誌・調査報道"
@@ -304,12 +314,13 @@
     }
   ],
   "source_counts": {
-    "x": 49,
+    "x": 52,
     "tokyo": 1,
     "tdb": 1,
     "chitose": 1,
     "tsr": 1,
     "yahoo": 2,
+    "livedoor": 1,
     "nikkei": 1,
     "nedo": 1
   },
@@ -336,12 +347,32 @@
     }
   ],
   "category_counts": {
-    "laboratory": 54,
-    "group": 57,
+    "laboratory": 58,
+    "group": 61,
     "projects": 5,
-    "funding": 46
+    "funding": 50
   },
   "items": [
+    {
+      "id": "ce3836dd5b1012226846",
+      "title": "NEDOを騙して89億円の返還請求喰らって民事再生って、そんな会社再生しないほうがいいのでは?😆 バイオ系スタートアップ「ちとせ研究所」が民事再生へ...NEDOに虚偽報告、89億円返還請求:東京新聞デジタル https://t.co/XniY6pJu2t",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T09:03:12Z",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5kRGJqUzJOTGNTbXdCWV9XM1Zhb05JQ1dERkFLcjIxeWd0TlI4djVnOWQ0ZWJWb3hIR19zb0tWeU9oWDlWNkNUMVVYc0ZUVDZHb2dMak04QTNtOUFK?oc=5",
+      "first_seen": "2026-12-21T12:00:47Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "5baa82efb611d5cdd6e9",
       "title": "バイオ系スタートアップ「ちとせ研究所」が民事再生へ...NEDOに虚偽報告、89億円返還請求 https://t.co/2h5NTPpxFO",
@@ -585,6 +616,25 @@
       ]
     },
     {
+      "id": "80e9a9d3079230399906",
+      "title": "バイオ系ベンチャーのちとせ研究所、NEDOから民事再生法を申し立てられる 神奈川県川崎市の(株)ちとせ研究所は12月18日、債権者から東京地裁へ民事再生法を申し立てられた 申立人は国立研究開発法人新エネルギー・産業技術総合開発機構(通称:NEDO) 微生物に係",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T02:25:33Z",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE03bWxqY0xFR3ByeHp4TFk1dG9jOHhoUjR0ZjlwZjduMmF1T2VSajF2Tncxb3cydzlNM3lvTE5GamJLWEpUMmIydmRqb1pNbDBBTk9zVGJDVWYxNl9Ednc?oc=5",
+      "first_seen": "2026-12-21T12:00:47Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "28f528fdd9478d17f844",
       "title": "バイオベンチャーの雄であるちとせ研究所も退場してしまうのか。NEDOからの委託事業で虚偽報告からの、委託金回収のための民事再生は一発アウトですかね。和製ユニコーンと言われていたころが懐かしい。残念でしかない。",
       "source": "X",
@@ -612,6 +662,25 @@
       "published_at": "2026-12-21T02:05:00Z",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE80aGJIQ1hFckZabHpGYkQyWlBDaXp5eThxTXNMRXVTTm1YUDdkdHB0b3phSlEyZGc2Nmc0Q1E0UlR4UFpxQkR3TlVLNlZjenNKd0ZodkZBZXdZUDhtU0puTEhVSTB3ajY3eGpMVG9xVjZqX3Y0aS04eEM0dXJ0aWs?oc=5",
       "first_seen": "2026-12-21T02:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "f625383db703c32046f6",
+      "title": "バイオ関連受託研究ほかの(株)ちとせ研究所(神奈川)債権者から民事再生法を申し立てられる",
+      "source": "ライブドアニュース",
+      "source_id": "livedoor",
+      "source_group": "ニュース配信",
+      "published_at": "2026-12-21T02:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4yRDdqdVNCZ1o3MHdQcEJkU3c1SkNTSF9aWWlpQUlhZFBSUjFQR2IyVzFKeGRXZEdpNjkyVV9sY0x0RDdYV1lPbWZDSERsR2tYbkJpeHBnQjBoMHMtZmdF?oc=5",
+      "first_seen": "2026-12-21T12:00:47Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -989,6 +1058,25 @@
       "published_at": "2026-12-20T03:54:48Z",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBYWjRaTk0tRlVIOVpaZnd6Y3kwd1NNM3R1ZlFLRFpHanF4QXQxc0o3TFNLbEVKX01qcW5Zc0U5Q0JEOE5VOXZnY1M1a05nbTZmTGo1bzhaRjVtWWxNeEx6cUtYSHo?oc=5",
       "first_seen": "2026-12-20T12:00:47Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "32f987a93b3cfa97f7aa",
+      "title": "ちとせ研究所って日本のバイオベンチャーの代表格だと思うんだけど、なかなか悪質ね。 NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/45s4Fq56DM",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T03:50:11Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9mMldKejkzd0xWSkpYTjNLRkpkeHlMTkxNYktrM1BOVnRHd29BdFhUYmhCMjFnbW5NRWJPM0pJT2N3RW1uMFdxcDYxMTM3TDRUYnM4VHpja1dwWmpVLWZ3?oc=5",
+      "first_seen": "2026-12-21T12:00:47Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
