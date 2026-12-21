@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T16:30:46Z",
-  "updated_at_jst": "2026/12/22 01:30 JST",
+  "updated_at": "2026-12-21T17:00:48Z",
+  "updated_at_jst": "2026/12/22 02:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 61,
+  "article_count": 62,
   "source_count": 9,
   "tracked_sources": [
     {
@@ -314,7 +314,7 @@
     }
   ],
   "source_counts": {
-    "x": 52,
+    "x": 53,
     "tokyo": 1,
     "tdb": 1,
     "chitose": 1,
@@ -347,10 +347,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 58,
-    "group": 61,
+    "laboratory": 59,
+    "group": 62,
     "projects": 5,
-    "funding": 50
+    "funding": 51
   },
   "items": [
     {
@@ -674,12 +674,12 @@
     },
     {
       "id": "f625383db703c32046f6",
-      "title": "【画像】バイオ関連受託研究ほかの(株)ちとせ研究所(神奈川)債権者から民事再生法を申し立てられる",
+      "title": "バイオ関連受託研究ほかの(株)ちとせ研究所(神奈川)債権者から民事再生法を申し立てられる",
       "source": "ライブドアニュース",
       "source_id": "livedoor",
       "source_group": "ニュース配信",
       "published_at": "2026-12-21T02:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBGaVpMWHZ1YW91SzlPeFZUTmFGTFdpVFY5YTh1RHVFOUhYMUh5ZEowekpIUE5EQWI3VEFxYVVaczdNZng5aG9KRXE4NkdlWUlwNk5OLWNiM2dHaU9VUlFVSTFidzI3M056NjRHczM1c0g5aENzdjIwcWN1OGQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4yRDdqdVNCZ1o3MHdQcEJkU3c1SkNTSF9aWWlpQUlhZFBSUjFQR2IyVzFKeGRXZEdpNjkyVV9sY0x0RDdYV1lPbWZDSERsR2tYbkJpeHBnQjBoMHMtZmdF?oc=5",
       "first_seen": "2026-12-21T12:00:47Z",
       "focus": [
         "研究開発",
@@ -870,6 +870,26 @@
       "first_seen": "2026-12-21T00:30:56Z",
       "focus": [
         "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "9b3a636f21d2687ac757",
+      "title": "ちとせ研究所の微生物によるCO2原料化などへの補助金で不正があったとして89億円の返還請求と民事再生手続開始の申し立て NEDO: 補助金交付等の停止及び契約に係る指名停止措置並びに民事再生手続開始の申立てについてhttps://t.co/SNEjvkQjcn",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T23:35:05Z",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9lOUxGYUhnMzRMUE1mZ0kybk9lMGMweTFpVTMzS25KcG01NkpCVXVSWFJyMDFOMmw3eVczVnVYWFJXT1A1NlRDX182VlhHRGVqVTlpNWZ3X3FpNm82ZkE?oc=5",
+      "first_seen": "2026-12-21T17:00:48Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
         "措置・再生手続"
       ],
       "category_ids": [
