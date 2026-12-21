@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T09:30:47Z",
-  "updated_at_jst": "2026/12/21 18:30 JST",
+  "updated_at": "2026-12-21T10:01:07Z",
+  "updated_at_jst": "2026/12/21 19:01 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 51,
+  "article_count": 52,
   "source_count": 7,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 44,
+    "x": 45,
     "tdb": 1,
     "chitose": 1,
     "tsr": 1,
@@ -325,12 +325,32 @@
     }
   ],
   "category_counts": {
-    "laboratory": 48,
-    "group": 51,
+    "laboratory": 49,
+    "group": 52,
     "projects": 5,
-    "funding": 40
+    "funding": 41
   },
   "items": [
+    {
+      "id": "5baa82efb611d5cdd6e9",
+      "title": "バイオ系スタートアップ「ちとせ研究所」が民事再生へ...NEDOに虚偽報告、89億円返還請求 https://t.co/2h5NTPpxFO",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T09:00:02Z",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5FLUQ1VG5KYmNjS3dkMEpQQXIwbHhhZE5LZ1pMb19XaWpZbmRTdlFwdzNwYkpyWWpjQ2pMNzdUcmFEdmY1M29tRlZhaU5KTk5ET25CSVYwaFpDVlNWMHh1R25oMDc?oc=5",
+      "first_seen": "2026-12-21T10:01:07Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "0c951fca1889142ed2fe",
       "title": "バイオ系スタートアップ「ちとせ研究所」が民事再生へ...NEDOに虚偽報告、89億円返還請求 https://t.co/ggBA6Mmz3m 東京新聞デジタル",
