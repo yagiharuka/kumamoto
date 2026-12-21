@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T02:00:47Z",
-  "updated_at_jst": "2026/12/21 11:00 JST",
+  "updated_at": "2026-12-21T02:05:08Z",
+  "updated_at_jst": "2026/12/21 11:05 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 33,
+  "article_count": 34,
   "source_count": 4,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 30,
+    "x": 31,
     "nikkei": 1,
     "yahoo": 1,
     "nedo": 1
@@ -322,10 +322,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 31,
-    "group": 33,
+    "laboratory": 32,
+    "group": 34,
     "projects": 5,
-    "funding": 26
+    "funding": 27
   },
   "items": [
     {
@@ -372,6 +372,26 @@
       "first_seen": "2026-12-21T00:30:56Z",
       "focus": [
         "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "60cc57c42e48a58f1600",
+      "title": "和製ユニコーンのちとせ研究所に何が NEDOが89億円返還請求、民事再生を申し立て https://t.co/HAZL8zXLmp",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T23:24:52Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9FX0RxVlhpdF9SNG1FemJHTU9ISUNTcEJIOFZvekNrMG9wM3ZmNDgtTU1sTUp4bF9qclB5cU5oamZvLWFrNmJReWo4QXQtR25hNS1VUXlJb2F2THpjYUF2Qw?oc=5",
+      "first_seen": "2026-12-21T02:05:08Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
         "措置・再生手続"
       ],
       "category_ids": [
