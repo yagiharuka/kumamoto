@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T07:30:44Z",
-  "updated_at_jst": "2026/12/21 16:30 JST",
+  "updated_at": "2026-12-21T08:00:48Z",
+  "updated_at_jst": "2026/12/21 17:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 47,
+  "article_count": 48,
   "source_count": 7,
   "tracked_sources": [
     {
@@ -294,7 +294,7 @@
     }
   ],
   "source_counts": {
-    "x": 40,
+    "x": 41,
     "tdb": 1,
     "chitose": 1,
     "tsr": 1,
@@ -325,10 +325,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 44,
-    "group": 47,
+    "laboratory": 45,
+    "group": 48,
     "projects": 5,
-    "funding": 37
+    "funding": 38
   },
   "items": [
     {
@@ -466,6 +466,26 @@
       "first_seen": "2026-12-21T02:30:45Z",
       "focus": [
         "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "847a04619303223a21d6",
+      "title": "ちとせ研究所の民事再生申立ての背景とバイオスタートアップ経営における課題 2026年12月18日、国立研究開発法人新エネルギー・産業技術総合開発機構(NEDO)は、株式会社ちとせ研究所に対し、約89億円の委託費の返還を求めるとともに、東京地方裁判所に民事再生手",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T01:56:46Z",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9RbWpBTkYycnQya1E5dXh3ZHZhOGVVWl9pbHhEQTRfc1JqRGdyT2k1MW9pZkRleFM3U3AwNnlqT0ZDT2R4WUptaUJ0NVByTFZIbG1iRUY1X1FuM3RSd1JOdVZGRGY?oc=5",
+      "first_seen": "2026-12-21T08:00:48Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
         "措置・再生手続"
       ],
       "category_ids": [
