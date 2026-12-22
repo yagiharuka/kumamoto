@@ -399,6 +399,7 @@ class CollectionTests(unittest.TestCase):
                 return_value=([targeted_record], [], 1),
             ) as mocked_fetch,
             patch("collect.collect_nedo_candidates", return_value=([], [])),
+            patch("collect.collect_nikkei_asia_candidates", return_value=([], [])),
         ):
             candidates, warnings = collect.collect_candidates(now)
 
@@ -415,6 +416,30 @@ class CollectionTests(unittest.TestCase):
             )
         self.assertEqual(warnings, [])
         self.assertEqual({item["category_ids"][0] for item in candidates}, {"laboratory", "group"})
+
+    def test_nikkei_asia_direct_feed_uses_original_date_and_allowed_domain(self) -> None:
+        link = "https://asia.nikkei.com/business/biotechnology/example"
+        feed = f'''<rdf:RDF xmlns="http://purl.org/rss/1.0/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+        <item><title>Japan state-funded body seeks civil rehabilitation of biotech firm Chitose</title><link>{link}</link></item>
+        <item><title>Chitose airport opens new terminal</title><link>https://asia.nikkei.com/airport</link></item>
+        <item><title>Biotech firm Chitose</title><link>https://asia.nikkei.com.evil.example/news</link></item>
+        </rdf:RDF>'''.encode()
+        page = b'''<meta name="description" content="NEDO made an announcement concerning Chitose Laboratory">
+        <div class="ArticleTimestamp_articleTimestampCreated__WDqHG"><span>December 21, 2026 13:56 JST</span></div>
+        <div class="ArticleTimestamp_articleTimestampUpdated__3hUKK">December 22, 2026 14:56 JST</div>'''
+        airport = page.replace(b"NEDO made an announcement concerning Chitose Laboratory", b"Airport terminal expansion")
+        now = datetime(2026, 12, 22, tzinfo=timezone.utc)
+        with patch("collect.fetch_bytes", side_effect=[feed, page, airport]) as fetch:
+            candidates, warnings = collect.collect_nikkei_asia_candidates(now)
+        self.assertEqual(fetch.call_count, 3)
+        self.assertEqual(warnings, ["Nikkei Asia: unexpected article URL"])
+        self.assertEqual({item["source_id"] for item in candidates}, {"nikkei"})
+        self.assertEqual({item["published_at"] for item in candidates}, {"2026-12-21T04:56:00Z"})
+        self.assertEqual({item["url"] for item in candidates}, {link})
+        self.assertEqual({item["category_ids"][0] for item in candidates}, {"laboratory", "group", "funding"})
+        merged, new = collect.merge_items([], candidates)
+        self.assertEqual(len(new), 1)
+        self.assertEqual(len(collect.merge_items(merged, candidates)[1]), 0)
 
     def test_nedo_direct_page_becomes_a_funding_candidate(self) -> None:
         index = '''<time datetime="2026-12-18">2026</time>

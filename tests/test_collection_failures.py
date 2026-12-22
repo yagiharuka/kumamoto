@@ -67,16 +67,26 @@ class CollectionFailureTests(unittest.TestCase):
         sleeper = patch("collect.time.sleep")
         self.sleep = sleeper.start()
         self.addCleanup(sleeper.stop)
+        direct = patch("collect.collect_nikkei_asia_candidates", return_value=([], []))
+        self.nikkei = direct.start()
+        self.addCleanup(direct.stop)
 
     def test_queries_are_paced_and_rate_limit_slows_next_request(self) -> None:
         with patch("collect.fetch_query", side_effect=[
-            ("a", []), collect.CollectionError("HTTP Error 429"), ("c", [])
+            ("a", []), collect.CollectionError("HTTP Error 429"), ("c", []), ("b", [])
         ]) as fetch:
             records, warnings, successes = collect.fetch_queries(["a", "b", "a", "c"])
-        self.assertEqual([call.args[0] for call in fetch.call_args_list], ["a", "b", "c"])
-        self.assertEqual([call.args[0] for call in self.sleep.call_args_list], [2, 15, 2])
-        self.assertEqual((records, successes), ([], 2))
+        self.assertEqual([call.args[0] for call in fetch.call_args_list], ["a", "b", "c", "b"])
+        self.assertEqual([call.args[0] for call in self.sleep.call_args_list], [2, 15, 2, 30, 2])
+        self.assertEqual((records, successes, warnings), ([], 3, []))
+
+    def test_failed_recovery_remains_visible(self) -> None:
+        error = collect.CollectionError("HTTP Error 429")
+        with patch("collect.fetch_query", side_effect=[("a", []), error, error]):
+            _, warnings, successes = collect.fetch_queries(["a", "b"])
+        self.assertEqual(successes, 1)
         self.assertEqual(len(warnings), 1)
+        self.assertIn("retry: CollectionError: HTTP Error 429", warnings[0])
 
     def test_relay_distinguishes_upstream_http_status(self) -> None:
         for body, expected in (
@@ -142,6 +152,7 @@ class CollectionFailureTests(unittest.TestCase):
         self.assertEqual(mocked_fetch.call_count, 1)
 
     def test_total_failure_keeps_every_category_and_query_cause(self) -> None:
+        self.nikkei.side_effect = TimeoutError("Nikkei unavailable")
         error = collect.CollectionError("RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests")
         with patch("collect.fetch_query", side_effect=error), patch(
             "collect.collect_nedo_candidates", side_effect=TimeoutError("NEDO unavailable")
@@ -221,6 +232,7 @@ class CollectionFailureTests(unittest.TestCase):
             self.assertEqual(snapshot["collection_warnings"], [warning])
 
     def test_main_preserves_both_snapshots_and_reports_failure(self) -> None:
+        self.nikkei.side_effect = TimeoutError("Nikkei unavailable")
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             archive = root / "data" / "news.json"
@@ -256,7 +268,7 @@ class CollectionFailureTests(unittest.TestCase):
                 len(failure_result["warnings"]),
                 len(collect.CATEGORIES)
                 + sum(len(category.broad_queries) for category in collect.CATEGORIES)
-                + 1,
+                + 2,
             )
             self.assertIn("HTTP Error 503", stderr.getvalue())
             for query in collect.CATEGORIES[0].broad_queries:

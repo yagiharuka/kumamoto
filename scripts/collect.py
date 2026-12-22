@@ -44,13 +44,15 @@ REQUEST_TIMEOUT_SECONDS = 18
 RETRY_DELAYS_SECONDS = (1, 3)
 RSS_QUERY_PAUSE_SECONDS = 2
 RSS_RATE_LIMIT_PAUSE_SECONDS = 15
+RSS_RECOVERY_PAUSE_SECONDS = 30
 USER_AGENT = "ChitoseNewsWatch/1.0 (+https://github.com/yagiharuka/kumamoto)"
 GOOGLE_NEWS_RSS = "https://news.google.com/rss/search"
 RSS_RELAY = "https://kumamoto-news-trigger.haru620328.workers.dev/api/rss"
 NEDO_NEWS_INDEX = "https://www.nedo.go.jp/news/index.html"
+NIKKEI_ASIA_FEED = "https://asia.nikkei.com/rss/feed/nar"
 QUERY_LABEL = "ちとせ研究所・ちとせグループ（CHITOSE GROUP）"
 TARGETED_QUERY = '("ちとせ研究所" OR "ちとせグループ" OR "チトセ研究所" OR "チトセグループ" OR "CHITOSE GROUP" OR "CHITOSE BIO" OR "CHITOSE LABORATORY") after:2026-12-18'
-RSS_DEGRADED_WARNING = "Google News RSS unavailable; NEDO direct only"
+RSS_DEGRADED_WARNING = "Google News RSS unavailable; direct publishers only"
 
 
 @dataclass(frozen=True)
@@ -809,6 +811,64 @@ def collect_nedo_candidates(
     return candidates, warnings
 
 
+class NikkeiAsiaArticleParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.published = ""
+        self.description = ""
+        self.capturing_date = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        if tag == "div" and "ArticleTimestamp_articleTimestampCreated" in (values.get("class") or ""):
+            self.capturing_date = True
+        if tag == "meta" and values.get("name") == "description":
+            self.description = values.get("content") or ""
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "div" and self.capturing_date:
+            self.capturing_date = False
+
+    def handle_data(self, data: str) -> None:
+        if self.capturing_date:
+            self.published += data
+
+
+def collect_nikkei_asia_candidates(now: datetime) -> tuple[list[dict[str, Any]], list[str]]:
+    # The publisher's own RSS 1.0 feed contains links but no publication dates.
+    root = ElementTree.fromstring(fetch_bytes(NIKKEI_ASIA_FEED))
+    if root.tag != "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF":
+        raise CollectionError("Nikkei Asia returned an unexpected feed format")
+    ns = {"rss": "http://purl.org/rss/1.0/"}
+    candidates: list[dict[str, Any]] = []
+    warnings: list[str] = []
+    for entry in root.findall("rss:item", ns):
+        title = normalize_text(entry.findtext("rss:title", "", ns))
+        link = entry.findtext("rss:link", "", ns).strip()
+        if not re.search(r"\bCHITOSE\b", title, re.IGNORECASE):
+            continue
+        parsed = urlsplit(link)
+        if parsed.scheme != "https" or parsed.netloc != "asia.nikkei.com":
+            warnings.append("Nikkei Asia: unexpected article URL")
+            continue
+        try:
+            parser = NikkeiAsiaArticleParser()
+            parser.feed(fetch_bytes(link).decode("utf-8"))
+            # Use the displayed original publication time, not the modified date.
+            published = datetime.strptime(normalize_text(parser.published), "%B %d, %Y %H:%M JST").replace(tzinfo=JST)
+            record = {"title": title, "link": link, "guid": link,
+                      "pub_date": format_datetime(published), "source": "Nikkei Asia",
+                      "source_url": NIKKEI_ASIA_FEED, "description": parser.description}
+            for category in CATEGORIES:
+                item = to_item(record, now, category.id)
+                if item is not None:
+                    item["source"] = "Nikkei Asia"
+                    candidates.append(item)
+        except (OSError, ValueError, CollectionError) as error:
+            warnings.append(f"Nikkei Asia {link}: {type(error).__name__}: {error}")
+    return candidates, warnings
+
+
 def resolve_outlet(source_label: str) -> Outlet | None:
     return OUTLETS_BY_ALIAS.get(normalize_text(source_label).casefold())
 
@@ -903,7 +963,7 @@ def has_chitose_organization_reference(value: str) -> bool:
     upper = combined.upper()
     if re.search(r"((?:ちとせ|チトセ)(?:研究所|グループ)|株式会社(?:ちとせ|チトセ))", combined):
         return True
-    if re.search(r"CHITOSE\s+(GROUP|BIO|LABORATORY|AGRICULTURE)", upper):
+    if re.search(r"CHITOSE\s+(GROUP|BIO|LABORATORY|AGRICULTURE)|BIOTECH\s+(?:FIRM|COMPANY)\s+CHITOSE\b", upper):
         return True
     return bool(
         re.search(r"(?:ちとせ|チトセ)", combined)
@@ -918,7 +978,7 @@ def has_chitose_organization_reference(value: str) -> bool:
 
 def is_laboratory_report(title: str, description: str) -> bool:
     combined = normalize_text(f"{title} {description}")
-    return bool(re.search(r"(?:ちとせ|チトセ)研究所|CHITOSE\s+LABORATORY", combined, re.IGNORECASE))
+    return bool(re.search(r"(?:ちとせ|チトセ)研究所|CHITOSE\s+LABORATORY|BIOTECH\s+(?:FIRM|COMPANY)\s+CHITOSE\b", combined, re.IGNORECASE))
 
 
 def is_group_report(title: str, description: str) -> bool:
@@ -951,7 +1011,7 @@ def is_funding_report(title: str, description: str) -> bool:
             r"(不正受給|不適切受給|補助金(?:返還|不正|取消)|交付(?:取消|決定取消)|"
             r"助成金(?:返還|不正)|公的資金|返還命令|委託費(?:約[0-9億万]+)?(?:の)?返還|"
             r"補助金交付等の停止|指名停止|虚偽(?:の)?(?:報告|請求)|民事再生|"
-            r"監督命令|調査命令|再生手続|fraud|subsidy|repayment)",
+            r"監督命令|調査命令|再生手続|fraud|subsidy|repayment|civil rehabilitation|false (?:reporting|billing))",
             combined,
             re.IGNORECASE,
         )
@@ -1095,20 +1155,40 @@ def fetch_queries(
     records: list[dict[str, str]] = []
     warnings: list[str] = []
     success_count = 0
+    retry_queries: list[tuple[str, str]] = []
 
     for query in query_list:
         delay = RSS_QUERY_PAUSE_SECONDS
         try:
             _, result = fetch_query(query)
         except Exception as error:  # A partial feed outage should not erase history.
-            warnings.append(f"{query}: {type(error).__name__}: {error}")
+            warning = f"{query}: {type(error).__name__}: {error}"
             if "429" in str(error) or "503" in str(error):
+                retry_queries.append((query, warning))
                 delay = RSS_RATE_LIMIT_PAUSE_SECONDS
+            else:
+                warnings.append(warning)
         else:
             success_count += 1
             records.extend(result)
         # Include the end of each batch so category boundaries are paced too.
         time.sleep(delay)
+    # Revisit a few rate-limited queries only when this batch has working RSS.
+    # Avoid additional traffic when the whole upstream is unavailable.
+    for index, (query, warning) in enumerate(retry_queries):
+        if not success_count or index >= 1:
+            warnings.append(warning)
+            continue
+        time.sleep(RSS_RECOVERY_PAUSE_SECONDS)
+        try:
+            _, result = fetch_query(query)
+        except Exception as error:
+            warnings.append(f"{warning}; retry: {type(error).__name__}: {error}")
+        else:
+            success_count += 1
+            records.extend(result)
+            print(f"Google News RSS query recovered after cooldown: {query}", file=sys.stderr)
+        time.sleep(RSS_QUERY_PAUSE_SECONDS)
     return records, warnings, success_count
 
 
@@ -1164,16 +1244,26 @@ def collect_candidates(now: datetime) -> tuple[list[dict[str, Any]], list[str]]:
                 item = to_item(record, now, category.id)
                 if item is not None:
                     candidates.append(item)
+    direct_successes = 0
     try:
         nedo_candidates, nedo_warnings = collect_nedo_candidates(now)
     except Exception as error:
         warnings.append(f"NEDO direct: {type(error).__name__}: {error}")
-        if successful_categories == 0:
-            raise CollectionError("all category RSS queries failed", diagnostics=warnings) from error
     else:
+        direct_successes += 1
         candidates.extend(nedo_candidates)
         warnings.extend(nedo_warnings)
+    try:
+        nikkei_candidates, nikkei_warnings = collect_nikkei_asia_candidates(now)
+    except Exception as error:
+        warnings.append(f"Nikkei Asia direct: {type(error).__name__}: {error}")
+    else:
+        direct_successes += 1
+        candidates.extend(nikkei_candidates)
+        warnings.extend(nikkei_warnings)
     if successful_categories == 0:
+        if direct_successes == 0:
+            raise CollectionError("all category RSS queries failed", diagnostics=warnings)
         warnings.append(RSS_DEGRADED_WARNING)
     return candidates, warnings
 
