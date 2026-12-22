@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T06:30:49Z",
-  "updated_at_jst": "2026/12/22 15:30 JST",
+  "updated_at": "2026-12-22T07:00:49Z",
+  "updated_at_jst": "2026/12/22 16:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 81,
+  "article_count": 83,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -315,7 +315,7 @@
   ],
   "source_counts": {
     "yahoo": 3,
-    "x": 68,
+    "x": 70,
     "businessinsider": 1,
     "nikkei": 2,
     "tokyo": 1,
@@ -349,10 +349,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 76,
-    "group": 80,
+    "laboratory": 78,
+    "group": 82,
     "projects": 6,
-    "funding": 69
+    "funding": 71
   },
   "items": [
     {
@@ -362,7 +362,7 @@
       "source_id": "yahoo",
       "source_group": "ニュース配信",
       "published_at": "2026-12-22T04:30:02Z",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQalhYUTlWMnhUTXhjUFREQ3BETUhJcE1rMlpUZTRRMXk2TVNhLU1hR29CWDhwWjY2Z2I4cFNxZnRkTEdlRjRXUmxqMmcxVnItVERqaDRZbk1jUWFZZ0kzamptOGp3Y3pHWTg0dTVta1Y5NzRfTTl3ck14YmEzUU1jWG5WUndLbkI0RmJnLVJn?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB3VVc0c2JfbmVDRWNpZFB1VzdjbzR1WHdiLTJJa1pwTS1JWFFrb2dESHFiajcwZzQtcm5iVF9SWmxKM0NvbEZRS0hPZHBId2dtLXItVjJDTzEzdmludER6LV9GVDZMNmhtQV9LVXFTV0xrOHFmRWVaWWdUNUVhT3c?oc=5",
       "first_seen": "2026-12-22T05:00:48Z",
       "focus": [
         "研究開発",
@@ -386,6 +386,26 @@
       "first_seen": "2026-12-22T05:00:48Z",
       "focus": [
         "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "5f5ff3980a2cc135c036",
+      "title": "ちとせ研究所がNEDOの委託事業において、工事が未完了にもかかわらず、完了したとする虚偽の報告・費用請求を行なっていた。委託費の返還請求、回収を進めるため、同社の民事再生手続き開始の申立てを行なった NEDOは工事委託費用として89億円の返還請求をしてい",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-22T03:55:59Z",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5JWnVvWDlnMkJoZ21sbUJSSXJMMEtBUmpaVEUyYldjWnZXU3VtSEFFTDhJS2llR1ZIZDY5bTlLVHI3dTJEdmZYeTJBQTg0aGt4N0tFSVVhRXJRQQ?oc=5",
+      "first_seen": "2026-12-22T07:00:49Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
         "措置・再生手続"
       ],
       "category_ids": [
@@ -503,6 +523,26 @@
       "focus": [
         "研究開発",
         "連携・採択",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "4fc255a06da87c823f6d",
+      "title": "バイオ系スタートアップ「ちとせ研究所」が民事再生へ...NEDOに虚偽報告、89億円返還請求 :東京新聞デジタル https://t.co/2bojGD7q8z",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T21:37:49Z",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5IWTA2a0wyMTQ2MTc5dGFhWHlOZ1RSX09NOW1JRFE5cmd4N2hYN1pQbVAxQVBjUFhialB5WUhmbGNkNW5aR3RFaGhzSWwwQ2I0eERHZi1PcHZuMFI3Z2dCRXJhZjU?oc=5",
+      "first_seen": "2026-12-22T07:00:49Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
         "措置・再生手続"
       ],
       "category_ids": [
@@ -1862,7 +1902,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-18T14:15:42Z",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9PWF9yRWxjUzRpY2NkaUY3U3NOVjZoajAxdTVsQkV5bjFsbVh5dEw0aDNnNVBqTHc0dVI0U1o4RWdjazBhbVo4X1VNcm10SlBlU01EZnNqak5kSHJNM2tR?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXVTl0c0k4Wm5QOXN4RDFOWTZXWHV4ZGtUWDBTdk1hZ2R5ZFR3NHhRMmszOEdKZ0RWTkZrd0NONHJsWEMxd2M4QmVMelFxb0s1WjQzRk45bGROVXNSVlJaZ1Y1SXZrUFp2QkE?oc=5",
       "first_seen": "2026-12-19T15:30:45Z",
       "focus": [
         "研究開発",
@@ -1895,10 +1935,6 @@
       ]
     }
   ],
-  "collection_status": "partial",
-  "collection_warnings": [
-    "\"CHITOSE GROUP\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "NEDO (民事再生 OR 監督命令 OR 調査命令) (バイオ OR ちとせ OR チトセ) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:nhk.or.jp OR site:jiji.com OR site:kyodonews.jp OR site:47news.jp OR site:nedo.go.jp OR site:prtimes.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
-  ]
+  "collection_status": "ok",
+  "collection_warnings": []
 }
