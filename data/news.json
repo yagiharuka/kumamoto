@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T09:30:54Z",
-  "updated_at_jst": "2026/12/22 18:30 JST",
+  "updated_at": "2026-12-22T10:00:59Z",
+  "updated_at_jst": "2026/12/22 19:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 84,
+  "article_count": 85,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -315,7 +315,7 @@
   ],
   "source_counts": {
     "yahoo": 4,
-    "x": 70,
+    "x": 71,
     "businessinsider": 1,
     "nikkei": 2,
     "tokyo": 1,
@@ -349,10 +349,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 78,
-    "group": 83,
+    "laboratory": 79,
+    "group": 84,
     "projects": 6,
-    "funding": 71
+    "funding": 72
   },
   "items": [
     {
@@ -362,7 +362,7 @@
       "source_id": "yahoo",
       "source_group": "ニュース配信",
       "published_at": "2026-12-22T04:30:02Z",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB3VVc0c2JfbmVDRWNpZFB1VzdjbzR1WHdiLTJJa1pwTS1JWFFrb2dESHFiajcwZzQtcm5iVF9SWmxKM0NvbEZRS0hPZHBId2dtLXItVjJDTzEzdmludER6LV9GVDZMNmhtQV9LVXFTV0xrOHFmRWVaWWdUNUVhT3c?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQalhYUTlWMnhUTXhjUFREQ3BETUhJcE1rMlpUZTRRMXk2TVNhLU1hR29CWDhwWjY2Z2I4cFNxZnRkTEdlRjRXUmxqMmcxVnItVERqaDRZbk1jUWFZZ0kzamptOGp3Y3pHWTg0dTVta1Y5NzRfTTl3ck14YmEzUU1jWG5WUndLbkI0RmJnLVJn?oc=5",
       "first_seen": "2026-12-22T05:00:48Z",
       "focus": [
         "研究開発",
@@ -501,6 +501,25 @@
       "published_at": "2026-12-22T01:01:45Z",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAyQ0ZoVDJveGNMa1ZreGpVNVhLYzNWN3JDUjd6cVFVV2tWWDFzVnFnbHpBR1dyNnhOdm5xNVdBRzFpUEVmSnl1N0F2UGRGdllWNFZldGZ5YjcxeWlWa1ZRMQ?oc=5",
       "first_seen": "2026-12-22T02:30:49Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "29cbc2fb4d602c1d7eeb",
+      "title": "NEDOはバイオ企業のちとせ研究所(川崎市)の民事再生手続き開始を東京地方裁判所に申し立てたと発表しました。委託事業で工事が未完了にもかかわらず、完了したと虚偽の報告や費用請求があったもいいます https://t.co/RxRRNISION",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-22T00:28:51Z",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5FS0k5SkZkNmJ0VkNmcFZlb1lSTXpqQnhHYTJSVzNiVHVCbTFyNnlqMXNqV1htY3JUWExwSzdDV2ducENPVHVKY0dHTTllb0JUZmVsZmphSm5abTlfQ0ZjS0p0MnI?oc=5",
+      "first_seen": "2026-12-22T10:00:59Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -1951,7 +1970,9 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:nhk.or.jp OR site:jiji.com OR site:kyodonews.jp OR site:47news.jp OR site:nedo.go.jp OR site:prtimes.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:president.jp OR site:dot.asahi.com OR site:bunshun.jp OR site:dailyshincho.jp OR site:gendai.media OR site:nikkan-gendai.com): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
+    "\"株式会社ちとせ研究所\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
+    "(\"チトセ研究所\" OR \"CHITOSE LABORATORY\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
+    "\"ちとせグループ\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
+    "\"CHITOSE GROUP\" (fraud OR subsidy OR repayment) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
   ]
 }
