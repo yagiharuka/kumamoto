@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T23:30:47Z",
-  "updated_at_jst": "2026/12/22 08:30 JST",
+  "updated_at": "2026-12-22T00:00:45Z",
+  "updated_at_jst": "2026/12/22 09:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 70,
+  "article_count": 71,
   "source_count": 10,
   "tracked_sources": [
     {
@@ -315,7 +315,7 @@
   ],
   "source_counts": {
     "nikkeibio": 1,
-    "x": 59,
+    "x": 60,
     "nikkei": 2,
     "tokyo": 1,
     "tdb": 1,
@@ -348,10 +348,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 65,
-    "group": 69,
+    "laboratory": 66,
+    "group": 70,
     "projects": 6,
-    "funding": 58
+    "funding": 59
   },
   "items": [
     {
@@ -403,6 +403,26 @@
       "first_seen": "2026-12-21T17:30:52Z",
       "focus": [
         "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "4a9a9fa75da316e07708",
+      "title": "バイオ系スタートアップ「ちとせ研究所」が民事再生へ...NEDOに虚偽報告、89億円返還請求:東京新聞デジタル https://t.co/MlsyVKoskY",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T14:43:39Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5Ec0lxRzZ1Q1VNeFBlZUkwWEhYM0N5dW5ma2dRNzlXVlB3WVpFLVlzNFhibE91QnFUQ0hmOUZhZWRwWUhULWdaMHN1T0QzaVFzWnF0SmpPTnUtOFlxNUNhRU9SRGlpYmc?oc=5",
+      "first_seen": "2026-12-22T00:00:45Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
         "措置・再生手続"
       ],
       "category_ids": [
@@ -604,7 +624,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-21T03:54:31Z",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0tdW1vZDdDNzI5aG1XQ3c2Tmo3b3dCT00xMDl6VzFQN3Y3bDY0SjUzc1EwV1U0eWk4dnlTTGp0LUZKSWFlSGM1Q0Z0XzVJMHpZb3kwdENsTHBTU1VrRHBF?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE16OTZmWXplQ3Z6OUI0b0xndXVJOTZHblFQU05GRWY0aXA3cERLaGRybk9nZGxMSmFmc1RVaU5uZzFhZ2lqR09GazctNjJRWEZXUE9kNGlOMmNwNTZzX3J0S0d0clo4UF9CYlE?oc=5",
       "first_seen": "2026-12-21T04:30:47Z",
       "focus": [
         "研究開発"
