@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T01:30:59Z",
-  "updated_at_jst": "2026/12/22 10:30 JST",
+  "updated_at": "2026-12-22T02:00:46Z",
+  "updated_at_jst": "2026/12/22 11:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 71,
+  "article_count": 73,
   "source_count": 10,
   "tracked_sources": [
     {
@@ -314,8 +314,8 @@
     }
   ],
   "source_counts": {
+    "x": 62,
     "nikkeibio": 1,
-    "x": 60,
     "nikkei": 2,
     "tokyo": 1,
     "tdb": 1,
@@ -348,12 +348,51 @@
     }
   ],
   "category_counts": {
-    "laboratory": 66,
-    "group": 70,
+    "laboratory": 68,
+    "group": 72,
     "projects": 6,
-    "funding": 59
+    "funding": 61
   },
   "items": [
+    {
+      "id": "81a8b79daa67c0855231",
+      "title": "ちとせ研究所、「藻の燃料」用途開拓進まず NEDOが民事再生申し立て https://t.co/IB7FzP7C6F",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-22T01:01:55Z",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9NT0doRW1fNWdJTWVVUDVRT3FyZkVJTXVJZzNaQklTQzhUTHhXUk1GRFlNV1hWWGlZeGJwcnBsSzJxMmpFX210Nkp2LWMwMnN2eXRDQWtmUlI3QzA?oc=5",
+      "first_seen": "2026-12-22T02:00:46Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "4d3e2059d5e9d146fc92",
+      "title": "規模拡大を急ぎ過ぎたのか。VCや連携企業だけでなく国から事業拡大を求められてたのもあると思う。会社や技術がなくなるわけではないので、これからも頑張って欲しい→\"バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て - 日本経済新聞 https://t.co/wTDAlC9",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T22:56:54Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5Sb3JoSU8zbUdvUWZIejRlNTJUNU1OSWFLR2x3V09YeFJ3azVXaW5mVEdwS0tYZW1kV3dfNFp3N2ZmM2ktTE5vV3dybmEteThHWUJGSWI1aDBUR3lScWVaMg?oc=5",
+      "first_seen": "2026-12-22T02:00:46Z",
+      "focus": [
+        "研究開発",
+        "連携・採択",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "bace539db89c2dfa1580",
       "title": "NEDOがちとせ研究所の指名停止措置と民事再生手続き開始を申し立て、工事完了の虚偽報告などを受け",
@@ -1700,15 +1739,6 @@
       ]
     }
   ],
-  "collection_status": "partial",
-  "collection_warnings": [
-    "all primary RSS queries failed for ちとせ研究所",
-    "(\"チトセ研究所\" OR \"CHITOSE LABORATORY\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "\"ちとせ研究所\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "\"株式会社ちとせ研究所\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "\"CHITOSE GROUP\" (fraud OR subsidy OR repayment) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:asahi.com OR site:yomiuri.co.jp OR site:mainichi.jp OR site:sankei.com OR site:nikkei.com OR site:tokyo-np.co.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:newspicks.com OR site:jbpress.ismedia.jp OR site:forbesjapan.com OR site:itmedia.co.jp OR site:monoist.itmedia.co.jp OR site:j-cast.com): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
-  ]
+  "collection_status": "ok",
+  "collection_warnings": []
 }
