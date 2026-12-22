@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T16:00:50Z",
-  "updated_at_jst": "2026/12/23 01:00 JST",
+  "updated_at": "2026-12-22T16:30:46Z",
+  "updated_at_jst": "2026/12/23 01:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 87,
+  "article_count": 90,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -314,8 +314,8 @@
     }
   ],
   "source_counts": {
+    "x": 75,
     "yahoo": 4,
-    "x": 72,
     "businessinsider": 1,
     "nikkeibio": 1,
     "nikkei": 3,
@@ -349,12 +349,29 @@
     }
   ],
   "category_counts": {
-    "laboratory": 81,
-    "group": 86,
+    "laboratory": 84,
+    "group": 89,
     "projects": 6,
-    "funding": 74
+    "funding": 76
   },
   "items": [
+    {
+      "id": "e9513c598d5a331d1637",
+      "title": "ちとせ研究所、社員160人なら月の人件費だけでざっくり1億円になりそう。大規模拠点なら月の賃料・光熱費・設備維持管理などの固定費が3000万円~1億円はあったのではないかと(あくまで予想)。 返済計画の提出が少し遅れれば、すぐ1億、2億と回収原資が減っていく。債権",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-22T10:07:41Z",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9vSmhXTFl6aUlsX2hacHJ6SjRZcC1sTFU0U1p5V1N3bVIwVFFpbk1VS1dyNDZzYU9WaW9FTlhWTjE3aURmV0h3Zkp0Tnp5UTZSZkxacWx6bGpwT1l5bF9ERHRmSQ?oc=5",
+      "first_seen": "2026-12-22T16:30:46Z",
+      "focus": [
+        "研究開発"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "6f1d12bbfc3986790671",
       "title": "NEDO「虚偽報告」で約89億円の返還請求。ちとせ研究所に民事再生の申し立て。GI基金等への影響は",
@@ -455,6 +472,25 @@
       ]
     },
     {
+      "id": "21dc4d055878fbf8d8de",
+      "title": "ちとせ研究所、「藻の燃料」用途開拓進まず NEDOが民事再生申し立て https://t.co/kBHPw7brHX",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-22T01:10:37Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE11MDdMVUtBbmozWTZNMF9nckdiSjBQck5BWUM2a3dib3g2YlRTaTJwUnZXaTZJTWVncDdxSTQ0NmRFMmREVGhZMkVZYTJjT2ZPb1ZGMnhzYzRmTmZtVkZ0X19DZml4emM?oc=5",
+      "first_seen": "2026-12-22T16:30:46Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "8ca4153852057b20da7c",
       "title": "ちとせ研究所、「藻の燃料」用途開拓進まず NEDOが民事再生申し立て - 日本経済新聞 https://t.co/8rpuQnc6MX",
       "source": "X",
@@ -520,6 +556,25 @@
       "published_at": "2026-12-22T00:28:51Z",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5FS0k5SkZkNmJ0VkNmcFZlb1lSTXpqQnhHYTJSVzNiVHVCbTFyNnlqMXNqV1htY3JUWExwSzdDV2ducENPVHVKY0dHTTllb0JUZmVsZmphSm5abTlfQ0ZjS0p0MnI?oc=5",
       "first_seen": "2026-12-22T10:00:59Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "472dc287bdedb75cc11f",
+      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て https://t.co/n7uKFEPlxy",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T23:12:55Z",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9hOGx0OXhSTmNXV3RxejAxR2d3Q0dLaWNVN2NNQ2NMYzFNdm5uZzBnQUY3RjdCUXBaMlBtazdYM0ZJMmZ2VWRUdmd4MF84NDVSNTF1TnhfcDU2dUR0VERqSUhrdVFjQQ?oc=5",
+      "first_seen": "2026-12-22T16:30:46Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -823,7 +878,7 @@
       "source_group": "全国紙",
       "published_at": "2026-12-21T04:56:00Z",
       "url": "https://asia.nikkei.com/business/biotechnology/japan-state-funded-body-seeks-civil-rehabilitation-of-biotech-firm-chitose2",
-      "first_seen": "2026-12-22T16:00:50Z",
+      "first_seen": "2026-12-22T16:30:46Z",
       "focus": [],
       "category_ids": [
         "funding",
@@ -932,7 +987,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-21T03:54:31Z",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE16OTZmWXplQ3Z6OUI0b0xndXVJOTZHblFQU05GRWY0aXA3cERLaGRybk9nZGxMSmFmc1RVaU5uZzFhZ2lqR09GazctNjJRWEZXUE9kNGlOMmNwNTZzX3J0S0d0clo4UF9CYlE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0tdW1vZDdDNzI5aG1XQ3c2Tmo3b3dCT00xMDl6VzFQN3Y3bDY0SjUzc1EwV1U0eWk4dnlTTGp0LUZKSWFlSGM1Q0Z0XzVJMHpZb3kwdENsTHBTU1VrRHBF?oc=5",
       "first_seen": "2026-12-21T04:30:47Z",
       "focus": [
         "研究開発"
@@ -2003,6 +2058,8 @@
       ]
     }
   ],
-  "collection_status": "ok",
-  "collection_warnings": []
+  "collection_status": "partial",
+  "collection_warnings": [
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:tsr-net.co.jp OR site:chemicaldaily.co.jp OR site:nikkan.co.jp OR site:newswitch.jp OR site:bio.nikkeibp.co.jp OR site:meti.go.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
+  ]
 }
