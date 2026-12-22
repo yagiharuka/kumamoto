@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T02:00:46Z",
-  "updated_at_jst": "2026/12/22 11:00 JST",
+  "updated_at": "2026-12-22T02:30:49Z",
+  "updated_at_jst": "2026/12/22 11:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 73,
-  "source_count": 10,
+  "article_count": 76,
+  "source_count": 11,
   "tracked_sources": [
     {
       "id": "asahi",
@@ -314,7 +314,8 @@
     }
   ],
   "source_counts": {
-    "x": 62,
+    "businessinsider": 1,
+    "x": 64,
     "nikkeibio": 1,
     "nikkei": 2,
     "tokyo": 1,
@@ -348,12 +349,50 @@
     }
   ],
   "category_counts": {
-    "laboratory": 68,
-    "group": 72,
+    "laboratory": 70,
+    "group": 75,
     "projects": 6,
-    "funding": 61
+    "funding": 64
   },
   "items": [
+    {
+      "id": "f159d91348f570e5e06c",
+      "title": "NEDO「虚偽報告」で約89億円の返還請求。ちとせ研究所に民事再生の申し立て。GI基金等への影響は",
+      "source": "Business Insider Japan",
+      "source_id": "businessinsider",
+      "source_group": "ビジネスメディア",
+      "published_at": "2026-12-22T02:15:00Z",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQT3RKV2Q0ZEZzR2JoR1NkREZPZ1BRVGxfT0phYmMtNXgtUVFUd3FvUUdkZi1sMmNqQnVXeVJldzZwbktwUk42RThwYjFEZ3NmeDRaSlVLWlNiMkJTUlVBXzQ1ajJkbjE2V2RlOHhodGZNZDluNFhKWVdBOFhJTjRkZ1UwMWs?oc=5",
+      "first_seen": "2026-12-22T02:30:49Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group"
+      ]
+    },
+    {
+      "id": "8ca4153852057b20da7c",
+      "title": "ちとせ研究所、「藻の燃料」用途開拓進まず NEDOが民事再生申し立て - 日本経済新聞 https://t.co/8rpuQnc6MX",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-22T01:08:46Z",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5xMTgzeGFBWUVmOE1YX21rYWNwb1RhbUV1MzVVUGVWYWc0T29rb1d1LUlGOVhLVi1BdkVVYktfX29GRW51NHZjb0dabnAzUkctUm9odS1LbU5CYXhKdkpWeWN3ZzA?oc=5",
+      "first_seen": "2026-12-22T02:30:49Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "81a8b79daa67c0855231",
       "title": "ちとせ研究所、「藻の燃料」用途開拓進まず NEDOが民事再生申し立て https://t.co/IB7FzP7C6F",
@@ -363,6 +402,25 @@
       "published_at": "2026-12-22T01:01:55Z",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9NT0doRW1fNWdJTWVVUDVRT3FyZkVJTXVJZzNaQklTQzhUTHhXUk1GRFlNV1hWWGlZeGJwcnBsSzJxMmpFX210Nkp2LWMwMnN2eXRDQWtmUlI3QzA?oc=5",
       "first_seen": "2026-12-22T02:00:46Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "fae9b12c7896695fdf4d",
+      "title": "バイオ企業のちとせ研究所、NEDOが民事再生申し立て 委託事業で虚偽 - 日本経済新聞 https://t.co/WiZuX2dx0L",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-22T01:01:45Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAyQ0ZoVDJveGNMa1ZreGpVNVhLYzNWN3JDUjd6cVFVV2tWWDFzVnFnbHpBR1dyNnhOdm5xNVdBRzFpUEVmSnl1N0F2UGRGdllWNFZldGZ5YjcxeWlWa1ZRMQ?oc=5",
+      "first_seen": "2026-12-22T02:30:49Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -1739,6 +1797,8 @@
       ]
     }
   ],
-  "collection_status": "ok",
-  "collection_warnings": []
+  "collection_status": "partial",
+  "collection_warnings": [
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:president.jp OR site:dot.asahi.com OR site:bunshun.jp OR site:dailyshincho.jp OR site:gendai.media OR site:nikkan-gendai.com): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
+  ]
 }
