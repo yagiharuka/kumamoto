@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T00:30:47Z",
-  "updated_at_jst": "2026/12/22 09:30 JST",
+  "updated_at": "2026-12-22T01:00:46Z",
+  "updated_at_jst": "2026/12/22 10:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 71,
@@ -394,7 +394,7 @@
     },
     {
       "id": "ec6c828cdc70c2cf88db",
-      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て",
+      "title": "ちとせ研究所、「藻の燃料」用途開拓進まず NEDOが民事再生申し立て",
       "source": "日本経済新聞",
       "source_id": "nikkei",
       "source_group": "全国紙",
@@ -1700,8 +1700,6 @@
       ]
     }
   ],
-  "collection_status": "partial",
-  "collection_warnings": [
-    "\"ちとせ研究所\" (不正受給 OR 補助金 OR 交付取消 OR 返還) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
-  ]
+  "collection_status": "ok",
+  "collection_warnings": []
 }
