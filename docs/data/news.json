@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T01:26:19Z",
-  "updated_at_jst": "2026/12/22 10:26 JST",
+  "updated_at": "2026-12-22T01:30:59Z",
+  "updated_at_jst": "2026/12/22 10:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 71,
@@ -1700,6 +1700,15 @@
       ]
     }
   ],
-  "collection_status": "ok",
-  "collection_warnings": []
+  "collection_status": "partial",
+  "collection_warnings": [
+    "all primary RSS queries failed for ちとせ研究所",
+    "(\"チトセ研究所\" OR \"CHITOSE LABORATORY\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
+    "\"ちとせ研究所\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
+    "\"株式会社ちとせ研究所\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
+    "\"CHITOSE GROUP\" (fraud OR subsidy OR repayment) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
+    "ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:asahi.com OR site:yomiuri.co.jp OR site:mainichi.jp OR site:sankei.com OR site:nikkei.com OR site:tokyo-np.co.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:newspicks.com OR site:jbpress.ismedia.jp OR site:forbesjapan.com OR site:itmedia.co.jp OR site:monoist.itmedia.co.jp OR site:j-cast.com): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
+  ]
 }
