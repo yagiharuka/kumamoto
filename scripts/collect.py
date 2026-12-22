@@ -42,6 +42,8 @@ CADENCE_MINUTES = 30
 MAX_RESPONSE_BYTES = 6 * 1024 * 1024
 REQUEST_TIMEOUT_SECONDS = 18
 RETRY_DELAYS_SECONDS = (1, 3)
+RSS_QUERY_PAUSE_SECONDS = 2
+RSS_RATE_LIMIT_PAUSE_SECONDS = 15
 USER_AGENT = "ChitoseNewsWatch/1.0 (+https://github.com/yagiharuka/kumamoto)"
 GOOGLE_NEWS_RSS = "https://news.google.com/rss/search"
 RSS_RELAY = "https://kumamoto-news-trigger.haru620328.workers.dev/api/rss"
@@ -1053,8 +1055,21 @@ def fetch_relay_bytes(query: str) -> bytes:
     request.add_unredirected_header(
         "Authorization", "Bearer " + hashlib.sha256(token.encode()).hexdigest()
     )
-    with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
-        return _read_response(response)
+    try:
+        with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+            return _read_response(response)
+    except HTTPError as error:
+        # The Worker forwards upstream status codes. Distinguish an upstream
+        # refusal from a refusal at the relay itself without logging credentials.
+        try:
+            detail = json.loads(error.read(4096))
+        except (ValueError, OSError, AttributeError):
+            detail = None
+        if isinstance(detail, dict) and detail.get("upstream_status") == error.code:
+            message = f"Google News upstream HTTP {error.code} via relay"
+        else:
+            message = f"Relay HTTP {error.code} (upstream status unconfirmed)"
+        raise CollectionError(message) from error
 
 
 def fetch_query(query: str) -> tuple[str, list[dict[str, str]]]:
@@ -1081,17 +1096,19 @@ def fetch_queries(
     warnings: list[str] = []
     success_count = 0
 
-    with ThreadPoolExecutor(max_workers=min(3, len(query_list) or 1)) as executor:
-        futures = {executor.submit(fetch_query, query): query for query in query_list}
-        for future in as_completed(futures):
-            query = futures[future]
-            try:
-                _, result = future.result()
-            except Exception as error:  # A partial feed outage should not erase history.
-                warnings.append(f"{query}: {type(error).__name__}: {error}")
-            else:
-                success_count += 1
-                records.extend(result)
+    for query in query_list:
+        delay = RSS_QUERY_PAUSE_SECONDS
+        try:
+            _, result = fetch_query(query)
+        except Exception as error:  # A partial feed outage should not erase history.
+            warnings.append(f"{query}: {type(error).__name__}: {error}")
+            if "429" in str(error) or "503" in str(error):
+                delay = RSS_RATE_LIMIT_PAUSE_SECONDS
+        else:
+            success_count += 1
+            records.extend(result)
+        # Include the end of each batch so category boundaries are paced too.
+        time.sleep(delay)
     return records, warnings, success_count
 
 
