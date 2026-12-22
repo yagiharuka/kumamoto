@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T03:30:47Z",
-  "updated_at_jst": "2026/12/22 12:30 JST",
+  "updated_at": "2026-12-22T04:01:09Z",
+  "updated_at_jst": "2026/12/22 13:01 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 76,
+  "article_count": 77,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -314,8 +314,8 @@
     }
   ],
   "source_counts": {
+    "x": 65,
     "businessinsider": 1,
-    "x": 64,
     "nikkeibio": 1,
     "nikkei": 2,
     "tokyo": 1,
@@ -349,12 +349,32 @@
     }
   ],
   "category_counts": {
-    "laboratory": 70,
-    "group": 75,
+    "laboratory": 71,
+    "group": 76,
     "projects": 6,
-    "funding": 64
+    "funding": 65
   },
   "items": [
+    {
+      "id": "9ac2d095123468eff13e",
+      "title": "NEDO「虚偽報告」で約89億円の返還請求。ちとせ研究所に民事再生の申し立て。GI基金等への影響は https://t.co/29OSFHD47a",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-22T02:40:50Z",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5pZVJaMzdTSGpOSWlJSlVqNEozUzFEMFpiYUtTbzZXenhpYlQ2bGpFbmx4SHh3X3VIWklWamRxVzh5Z2xOZkZOLVRFQ3BIV1JpS1Y5d29zR21IYWMz?oc=5",
+      "first_seen": "2026-12-22T04:01:09Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "f159d91348f570e5e06c",
       "title": "NEDO「虚偽報告」で約89億円の返還請求。ちとせ研究所に民事再生の申し立て。GI基金等への影響は",
@@ -1799,8 +1819,12 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
+    "(\"チトセ研究所\" OR \"CHITOSE LABORATORY\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
+    "(\"チトセグループ\" OR \"CHITOSE BIO EVOLUTION\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
     "\"CHITOSE GROUP\" (fraud OR subsidy OR repayment) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:chitose-bio.com OR site:news.yahoo.co.jp OR site:news.livedoor.com OR site:toyokeizai.net OR site:diamond.jp OR site:tdb.co.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:jst.go.jp OR site:u-tokyo.ac.jp OR site:reuters.com OR site:bloomberg.co.jp OR site:newsdig.tbs.co.jp OR site:news.ntv.co.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
+    "ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:nhk.or.jp OR site:jiji.com OR site:kyodonews.jp OR site:47news.jp OR site:nedo.go.jp OR site:prtimes.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:asahi.com OR site:yomiuri.co.jp OR site:mainichi.jp OR site:sankei.com OR site:nikkei.com OR site:tokyo-np.co.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:tsr-net.co.jp OR site:chemicaldaily.co.jp OR site:nikkan.co.jp OR site:newswitch.jp OR site:bio.nikkeibp.co.jp OR site:meti.go.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
   ]
 }
