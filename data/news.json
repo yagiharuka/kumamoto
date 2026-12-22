@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T19:37:02Z",
-  "updated_at_jst": "2026/12/23 04:37 JST",
+  "updated_at": "2026-12-22T20:01:05Z",
+  "updated_at_jst": "2026/12/23 05:01 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 90,
+  "article_count": 91,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -314,7 +314,7 @@
     }
   ],
   "source_counts": {
-    "x": 75,
+    "x": 76,
     "yahoo": 4,
     "businessinsider": 1,
     "nikkeibio": 1,
@@ -349,10 +349,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 84,
-    "group": 89,
+    "laboratory": 85,
+    "group": 90,
     "projects": 6,
-    "funding": 76
+    "funding": 77
   },
   "items": [
     {
@@ -443,6 +443,25 @@
       "focus": [
         "研究開発",
         "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "7f1dadb0658de8a63875",
+      "title": "NEDOがちとせ研究所の指名停止措置と民事再生手続き開始を申し立て、工事完了の虚偽報告などを受け (ニュース(1pt)) bio.​nikkeibp.​co.​jp/atcl/news/p1/26/12/21/15363/",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-22T02:30:43Z",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE93Tnh0enFUZFFleDJmaDhsOUs5MFE4ODE2dXQ1YXRjbzV2dVZtYkxvOXM3SGpONTlmTWJuMGdqbUtYei1OTzlSMWRyamt6SDZFUWlLc25Vd195cEV3SllqVFQzRFRGdzYtaXBHT1FPUQ?oc=5",
+      "first_seen": "2026-12-22T20:01:05Z",
+      "focus": [
+        "研究開発",
         "措置・再生手続"
       ],
       "category_ids": [
@@ -878,7 +897,7 @@
       "source_group": "全国紙",
       "published_at": "2026-12-21T04:56:00Z",
       "url": "https://asia.nikkei.com/business/biotechnology/japan-state-funded-body-seeks-civil-rehabilitation-of-biotech-firm-chitose2",
-      "first_seen": "2026-12-22T19:37:02Z",
+      "first_seen": "2026-12-22T20:01:05Z",
       "focus": [],
       "category_ids": [
         "funding",
@@ -1702,7 +1721,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-20T00:53:30Z",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE92NTQzX1pkTnB3WlFvSkNRV3l0Tl9pc0hHN25rRVJjVnFoM3lreFZTdUR5a09tX2luTTFkM1V2eUp2TWh4d0dqbnd3OFZXalpWTG1HX0tzNmFOUjlEUEIyY0tPSl94NGdG?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TWGJXQ1dXMEdDRUN4VUlJQkdjaTdpNUNkNjhYZkROaGd5WmtQWFNiaUExOTFqUU55SkdKOU5fckE3NDY1YktyazJHN2FvdTRHdktOUWhIaEs1MUsySW1USG1OLVFHOWRw?oc=5",
       "first_seen": "2026-12-20T11:07:34Z",
       "focus": [
         "藻類・MATSURI",
