@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T13:00:49Z",
-  "updated_at_jst": "2026/12/22 22:00 JST",
+  "updated_at": "2026-12-22T13:18:03Z",
+  "updated_at_jst": "2026/12/22 22:18 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 86,
+  "article_count": 87,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -318,7 +318,7 @@
     "x": 72,
     "businessinsider": 1,
     "nikkeibio": 1,
-    "nikkei": 2,
+    "nikkei": 3,
     "tokyo": 1,
     "tdb": 1,
     "chitose": 1,
@@ -349,10 +349,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 80,
-    "group": 85,
+    "laboratory": 81,
+    "group": 86,
     "projects": 6,
-    "funding": 73
+    "funding": 74
   },
   "items": [
     {
@@ -813,6 +813,22 @@
       "focus": [],
       "category_ids": [
         "group"
+      ]
+    },
+    {
+      "id": "bacd7b3badae748de73d",
+      "title": "Japan state-funded body seeks civil rehabilitation of biotech firm Chitose",
+      "source": "Nikkei Asia",
+      "source_id": "nikkei",
+      "source_group": "全国紙",
+      "published_at": "2026-12-21T04:56:00Z",
+      "url": "https://asia.nikkei.com/business/biotechnology/japan-state-funded-body-seeks-civil-rehabilitation-of-biotech-firm-chitose2",
+      "first_seen": "2026-12-22T13:18:03Z",
+      "focus": [],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
       ]
     },
     {
@@ -1987,9 +2003,6 @@
       ]
     }
   ],
-  "collection_status": "partial",
-  "collection_warnings": [
-    "\"CHITOSE GROUP\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:chitose-bio.com OR site:news.yahoo.co.jp OR site:news.livedoor.com OR site:toyokeizai.net OR site:diamond.jp OR site:tdb.co.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
-  ]
+  "collection_status": "ok",
+  "collection_warnings": []
 }
