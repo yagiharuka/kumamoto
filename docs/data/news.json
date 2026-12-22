@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T12:00:47Z",
-  "updated_at_jst": "2026/12/22 21:00 JST",
+  "updated_at": "2026-12-22T12:03:33Z",
+  "updated_at_jst": "2026/12/22 21:03 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 85,
+  "article_count": 86,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -315,7 +315,7 @@
   ],
   "source_counts": {
     "yahoo": 4,
-    "x": 71,
+    "x": 72,
     "businessinsider": 1,
     "nikkeibio": 1,
     "nikkei": 2,
@@ -349,10 +349,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 79,
-    "group": 84,
+    "laboratory": 80,
+    "group": 85,
     "projects": 6,
-    "funding": 72
+    "funding": 73
   },
   "items": [
     {
@@ -542,6 +542,25 @@
       "focus": [
         "研究開発",
         "連携・採択",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "57c27f3823e18d04bdb4",
+      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て - 日本経済新聞 https://t.co/kcFk2ltNyr",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T22:48:16Z",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5uNEtRdVpkX21QOURRNDNKZzFidER0NmhUSGQ4MXdpU0JqbTBTUmU0X2VmaG03S0NKRy1kME92aEd0eEFwbzlpS0FINS1HVTl6OXVjUWpSWHMydnZJTmc?oc=5",
+      "first_seen": "2026-12-22T12:03:33Z",
+      "focus": [
+        "研究開発",
         "措置・再生手続"
       ],
       "category_ids": [
@@ -1970,9 +1989,6 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
-    "\"ちとせ研究所\" (不正受給 OR 補助金 OR 交付取消 OR 返還) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
-    "ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
-    "\"CHITOSE GROUP\" (fraud OR subsidy OR repayment) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:nhk.or.jp OR site:jiji.com OR site:kyodonews.jp OR site:47news.jp OR site:nedo.go.jp OR site:prtimes.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:tsr-net.co.jp OR site:chemicaldaily.co.jp OR site:nikkan.co.jp OR site:newswitch.jp OR site:bio.nikkeibp.co.jp OR site:meti.go.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
   ]
 }
