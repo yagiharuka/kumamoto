@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T05:30:47Z",
-  "updated_at_jst": "2026/12/22 14:30 JST",
+  "updated_at": "2026-12-22T06:00:46Z",
+  "updated_at_jst": "2026/12/22 15:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 80,
+  "article_count": 81,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -315,7 +315,7 @@
   ],
   "source_counts": {
     "yahoo": 3,
-    "x": 67,
+    "x": 68,
     "businessinsider": 1,
     "nikkei": 2,
     "tokyo": 1,
@@ -349,10 +349,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 75,
-    "group": 79,
+    "laboratory": 76,
+    "group": 80,
     "projects": 6,
-    "funding": 68
+    "funding": 69
   },
   "items": [
     {
@@ -520,6 +520,25 @@
       "published_at": "2026-12-21T20:38:59Z",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11akhyR1dNcklXaWVWT2VfTWNPM0ptTGotU25KazVIX3dNeV83cDBZSTNUTkNJTVFnaEl6VHl0cGxuZjAyVWVhWEhTb20tTHpmNUhjRS05U01EX1hjY0xvNA?oc=5",
       "first_seen": "2026-12-22T05:00:48Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "2dc770bc59d67cdd957f",
+      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て - 日本経済新聞 https://t.co/6vtMpB30NI",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T20:07:14Z",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBFbldqZlpjby1mQkFqazJnb3dZd0tNd1Vod2Z3VkJmbXZMNTRRb1NXS28ySVMtMXQwcDFnLWRfUTNkam40TzdQWk0zNXBTeEszU3ZCdkMtSnZCenc5X1JIMk1B?oc=5",
+      "first_seen": "2026-12-22T06:00:46Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -1878,6 +1897,6 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:x.com): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
+    "ちとせ バイオ 企業 after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
   ]
 }
