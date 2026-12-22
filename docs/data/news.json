@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T08:31:02Z",
-  "updated_at_jst": "2026/12/22 17:31 JST",
+  "updated_at": "2026-12-22T08:54:10Z",
+  "updated_at_jst": "2026/12/22 17:54 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 83,
+  "article_count": 84,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -314,7 +314,7 @@
     }
   ],
   "source_counts": {
-    "yahoo": 3,
+    "yahoo": 4,
     "x": 70,
     "businessinsider": 1,
     "nikkei": 2,
@@ -350,7 +350,7 @@
   ],
   "category_counts": {
     "laboratory": 78,
-    "group": 82,
+    "group": 83,
     "projects": 6,
     "funding": 71
   },
@@ -362,7 +362,7 @@
       "source_id": "yahoo",
       "source_group": "ニュース配信",
       "published_at": "2026-12-22T04:30:02Z",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQalhYUTlWMnhUTXhjUFREQ3BETUhJcE1rMlpUZTRRMXk2TVNhLU1hR29CWDhwWjY2Z2I4cFNxZnRkTEdlRjRXUmxqMmcxVnItVERqaDRZbk1jUWFZZ0kzamptOGp3Y3pHWTg0dTVta1Y5NzRfTTl3ck14YmEzUU1jWG5WUndLbkI0RmJnLVJn?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB3VVc0c2JfbmVDRWNpZFB1VzdjbzR1WHdiLTJJa1pwTS1JWFFrb2dESHFiajcwZzQtcm5iVF9SWmxKM0NvbEZRS0hPZHBId2dtLXItVjJDTzEzdmludER6LV9GVDZMNmhtQV9LVXFTV0xrOHFmRWVaWWdUNUVhT3c?oc=5",
       "first_seen": "2026-12-22T05:00:48Z",
       "focus": [
         "研究開発",
@@ -756,6 +756,25 @@
       "focus": [],
       "category_ids": [
         "group"
+      ]
+    },
+    {
+      "id": "78a4dd15a6814dd62ce7",
+      "title": "バイオ系スタートアップのちとせ研究所が、NEDOから民事再生法の適用を申し立てられる(帝国データバンク)",
+      "source": "Yahoo!ニュース",
+      "source_id": "yahoo",
+      "source_group": "ニュース配信",
+      "published_at": "2026-12-21T04:50:00Z",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsYlQ1eV96NnR0elRvRXltT2FkZWhFX1hyZFpCT3EwT1hLb2wwWEcyLXBoRXhnWkFWdDktVlBuYVpwaElmX1g3QmdkQ0Z2WEZsWXJmbzJMSE4tMFB6Q29mT2xMNVU5QzZUSzdkNHJSRTdaZkppNzBSUkEtc2JaYUU?oc=5",
+      "first_seen": "2026-12-19T16:00:46Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
       ]
     },
     {
@@ -1304,6 +1323,20 @@
       ]
     },
     {
+      "id": "6a34c3a209df92b49a8d",
+      "title": "ちとせよしの、アイドルグループ卒業後も精力的な活動に意欲「違う忙しさを見つけたい」(WEBザテレビジョン)",
+      "source": "Yahoo!ニュース",
+      "source_id": "yahoo",
+      "source_group": "ニュース配信",
+      "published_at": "2026-12-20T22:35:00Z",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5VUV96cXVVUjd3NlZaNVhDQVNVNmhaMXdrVUdMOF9aQW9PY05LQmctV3NURVhsWkJuZlRsT3F2ODVWOUpmazN5RUlvWUhELWx2MHdJMkgzSlRfSC1sZjlQQi01U0MzWVlxTG9mWmdEN1BGRXpuZ3dPZnRkMWQ2Zjg?oc=5",
+      "first_seen": "2026-12-22T08:54:10Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
+    {
       "id": "e8209e75d27f603ce0bf",
       "title": "民事再生を申し立てたのは、委託費を出した側だった。 和製ユニコーンと報じられた川崎のバイオ企業、ちとせ研究所。 12月18日、NEDOが東京地裁に民事再生を申し立てた。 未完了の工事を完了と報告したとして、委託費約89億円の返還請求。 出した側が、なぜ自ら動いたの",
       "source": "X",
@@ -1766,25 +1799,6 @@
       ]
     },
     {
-      "id": "78a4dd15a6814dd62ce7",
-      "title": "バイオ系スタートアップのちとせ研究所が、NEDOから民事再生法の適用を申し立てられる(帝国データバンク)",
-      "source": "Yahoo!ニュース",
-      "source_id": "yahoo",
-      "source_group": "ニュース配信",
-      "published_at": "2026-12-19T15:28:16Z",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsYlQ1eV96NnR0elRvRXltT2FkZWhFX1hyZFpCT3EwT1hLb2wwWEcyLXBoRXhnWkFWdDktVlBuYVpwaElmX1g3QmdkQ0Z2WEZsWXJmbzJMSE4tMFB6Q29mT2xMNVU5QzZUSzdkNHJSRTdaZkppNzBSUkEtc2JaYUU?oc=5",
-      "first_seen": "2026-12-19T16:00:46Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
       "id": "2a4ba400ed3e5f0ecf06",
       "title": "ちとせ研究所の生産設備が欲しいスタートアップは結構あるんじゃないか。ぼくも欲しい",
       "source": "X",
@@ -1935,18 +1949,6 @@
       ]
     }
   ],
-  "collection_status": "partial",
-  "collection_warnings": [
-    "\"ちとせ研究所\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "\"株式会社ちとせ研究所\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "\"CHITOSE GROUP\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "all primary RSS queries failed for 事業・プロジェクト",
-    "ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "CHITOSE (MATSURI OR algae OR bioeconomy) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "\"CHITOSE GROUP\" (fraud OR subsidy OR repayment) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "NEDO (民事再生 OR 監督命令 OR 調査命令) (バイオ OR ちとせ OR チトセ) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:nhk.or.jp OR site:jiji.com OR site:kyodonews.jp OR site:47news.jp OR site:nedo.go.jp OR site:prtimes.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:chitose-bio.com OR site:news.yahoo.co.jp OR site:news.livedoor.com OR site:toyokeizai.net OR site:diamond.jp OR site:tdb.co.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
-  ]
+  "collection_status": "ok",
+  "collection_warnings": []
 }
