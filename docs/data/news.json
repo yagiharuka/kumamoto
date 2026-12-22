@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T10:00:59Z",
-  "updated_at_jst": "2026/12/22 19:00 JST",
+  "updated_at": "2026-12-22T10:30:48Z",
+  "updated_at_jst": "2026/12/22 19:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 85,
@@ -317,10 +317,10 @@
     "yahoo": 4,
     "x": 71,
     "businessinsider": 1,
+    "nikkeibio": 1,
     "nikkei": 2,
     "tokyo": 1,
     "tdb": 1,
-    "nikkeibio": 1,
     "chitose": 1,
     "tsr": 1,
     "livedoor": 1,
@@ -362,7 +362,7 @@
       "source_id": "yahoo",
       "source_group": "ニュース配信",
       "published_at": "2026-12-22T04:30:02Z",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQalhYUTlWMnhUTXhjUFREQ3BETUhJcE1rMlpUZTRRMXk2TVNhLU1hR29CWDhwWjY2Z2I4cFNxZnRkTEdlRjRXUmxqMmcxVnItVERqaDRZbk1jUWFZZ0kzamptOGp3Y3pHWTg0dTVta1Y5NzRfTTl3ck14YmEzUU1jWG5WUndLbkI0RmJnLVJn?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB3VVc0c2JfbmVDRWNpZFB1VzdjbzR1WHdiLTJJa1pwTS1JWFFrb2dESHFiajcwZzQtcm5iVF9SWmxKM0NvbEZRS0hPZHBId2dtLXItVjJDTzEzdmludER6LV9GVDZMNmhtQV9LVXFTV0xrOHFmRWVaWWdUNUVhT3c?oc=5",
       "first_seen": "2026-12-22T05:00:48Z",
       "focus": [
         "研究開発",
@@ -542,6 +542,25 @@
       "focus": [
         "研究開発",
         "連携・採択",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "bace539db89c2dfa1580",
+      "title": "NEDOがちとせ研究所の指名停止措置と民事再生手続き開始を申し立て、工事完了の虚偽報告などを受け",
+      "source": "日経バイオテクONLINE",
+      "source_id": "nikkeibio",
+      "source_group": "専門紙",
+      "published_at": "2026-12-21T22:02:14Z",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBlUzdiQlJQYVR1dVo4NTNVcXdlOERLR2NxSkE0ay1DdlBqTU9QNzZkX3dQMTQ4d2l2R1ZjdEdnRU1mb0RGRkJOaDV1ZHE4eTMtSHZNMGdhdEpWSG40OXJRa0l4Z2E4QQ?oc=5",
+      "first_seen": "2026-12-21T22:30:47Z",
+      "focus": [
+        "研究開発",
         "措置・再生手続"
       ],
       "category_ids": [
@@ -863,25 +882,6 @@
       "focus": [
         "研究開発",
         "公的資金",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
-      "id": "bace539db89c2dfa1580",
-      "title": "NEDOがちとせ研究所の指名停止措置と民事再生手続き開始を申し立て、工事完了の虚偽報告などを受け",
-      "source": "日経バイオテクONLINE",
-      "source_id": "nikkeibio",
-      "source_group": "専門紙",
-      "published_at": "2026-12-21T04:02:32Z",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBlUzdiQlJQYVR1dVo4NTNVcXdlOERLR2NxSkE0ay1DdlBqTU9QNzZkX3dQMTQ4d2l2R1ZjdEdnRU1mb0RGRkJOaDV1ZHE4eTMtSHZNMGdhdEpWSG40OXJRa0l4Z2E4QQ?oc=5",
-      "first_seen": "2026-12-21T22:30:47Z",
-      "focus": [
-        "研究開発",
         "措置・再生手続"
       ],
       "category_ids": [
@@ -1970,9 +1970,6 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
-    "\"株式会社ちとせ研究所\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
-    "(\"チトセ研究所\" OR \"CHITOSE LABORATORY\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
-    "\"ちとせグループ\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
-    "\"CHITOSE GROUP\" (fraud OR subsidy OR repayment) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
+    "ちとせ バイオ 企業 after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
   ]
 }
