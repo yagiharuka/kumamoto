@@ -63,6 +63,32 @@ class FetchFailureTests(unittest.TestCase):
 class CollectionFailureTests(unittest.TestCase):
     now = datetime(2026, 10, 12, 2, 0, tzinfo=timezone.utc)
 
+    def setUp(self) -> None:
+        sleeper = patch("collect.time.sleep")
+        self.sleep = sleeper.start()
+        self.addCleanup(sleeper.stop)
+
+    def test_queries_are_paced_and_rate_limit_slows_next_request(self) -> None:
+        with patch("collect.fetch_query", side_effect=[
+            ("a", []), collect.CollectionError("HTTP Error 429"), ("c", [])
+        ]) as fetch:
+            records, warnings, successes = collect.fetch_queries(["a", "b", "a", "c"])
+        self.assertEqual([call.args[0] for call in fetch.call_args_list], ["a", "b", "c"])
+        self.assertEqual([call.args[0] for call in self.sleep.call_args_list], [2, 15, 2])
+        self.assertEqual((records, successes), ([], 2))
+        self.assertEqual(len(warnings), 1)
+
+    def test_relay_distinguishes_upstream_http_status(self) -> None:
+        for body, expected in (
+            (b'{"upstream_status":403}', "Google News upstream HTTP 403 via relay"),
+            (b'Forbidden', "Relay HTTP 403 (upstream status unconfirmed)"),
+        ):
+            with self.subTest(body=body), patch.dict("os.environ", {"WORKER_GITHUB_TOKEN": "test-token"}), patch(
+                "collect.urlopen", side_effect=HTTPError(collect.RSS_RELAY, 403, "Forbidden", {}, io.BytesIO(body))
+            ):
+                with self.assertRaisesRegex(collect.CollectionError, expected.replace("(", r"\(").replace(")", r"\)")):
+                    collect.fetch_relay_bytes("CHITOSE")
+
     def test_direct_rss_failure_recovers_using_cloudflare(self) -> None:
         error = collect.CollectionError("RSS fetch failed (HTTPError): HTTP Error 503")
         with (
