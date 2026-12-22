@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T04:30:45Z",
-  "updated_at_jst": "2026/12/22 13:30 JST",
+  "updated_at": "2026-12-22T05:00:48Z",
+  "updated_at_jst": "2026/12/22 14:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 77,
+  "article_count": 80,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -314,7 +314,8 @@
     }
   ],
   "source_counts": {
-    "x": 65,
+    "yahoo": 3,
+    "x": 67,
     "businessinsider": 1,
     "nikkei": 2,
     "tokyo": 1,
@@ -322,7 +323,6 @@
     "nikkeibio": 1,
     "chitose": 1,
     "tsr": 1,
-    "yahoo": 2,
     "livedoor": 1,
     "nedo": 1
   },
@@ -349,12 +349,51 @@
     }
   ],
   "category_counts": {
-    "laboratory": 71,
-    "group": 76,
+    "laboratory": 75,
+    "group": 79,
     "projects": 6,
-    "funding": 65
+    "funding": 68
   },
   "items": [
+    {
+      "id": "6f1d12bbfc3986790671",
+      "title": "NEDO「虚偽報告」で約89億円の返還請求。ちとせ研究所に民事再生の申し立て。GI基金等への影響は",
+      "source": "Yahoo!ニュース",
+      "source_id": "yahoo",
+      "source_group": "ニュース配信",
+      "published_at": "2026-12-22T04:30:02Z",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB3VVc0c2JfbmVDRWNpZFB1VzdjbzR1WHdiLTJJa1pwTS1JWFFrb2dESHFiajcwZzQtcm5iVF9SWmxKM0NvbEZRS0hPZHBId2dtLXItVjJDTzEzdmludER6LV9GVDZMNmhtQV9LVXFTV0xrOHFmRWVaWWdUNUVhT3c?oc=5",
+      "first_seen": "2026-12-22T05:00:48Z",
+      "focus": [
+        "研究開発",
+        "公的資金",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "0ef564690e461933fd97",
+      "title": "「藻の燃料」 話題になりましたが、量産が難しかったようです・・・ NEDOは、バイオ企業のちとせ研究所の民事再生手続き開始を東京地方裁判所に申し立てた 藻を使った燃料製造など独自技術を強みに多額の資金を集めたが、「量産の壁」を乗り越えられなかった",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-22T04:03:47Z",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9pLTVRU0pFODFGWjFSWWhqRUFJVVBvWmRlTU9KWjBQbFIzWHJSNDZsNkRGRTl2WUVxSnJsYnU5Tk5OaGNyWmJuNmlGdTlDOHhCY0RYaTN2RE9YcFFTQW84WUYxaw?oc=5",
+      "first_seen": "2026-12-22T05:00:48Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "9ac2d095123468eff13e",
       "title": "NEDO「虚偽報告」で約89億円の返還請求。ちとせ研究所に民事再生の申し立て。GI基金等への影響は https://t.co/29OSFHD47a",
@@ -391,7 +430,8 @@
       ],
       "category_ids": [
         "funding",
-        "group"
+        "group",
+        "laboratory"
       ]
     },
     {
@@ -463,6 +503,25 @@
       "focus": [
         "研究開発",
         "連携・採択",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "7e08d34d2f3515b54b77",
+      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て:日本経済新聞 https://t.co/0IOWsPneyS",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T20:38:59Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11akhyR1dNcklXaWVWT2VfTWNPM0ptTGotU25KazVIX3dNeV83cDBZSTNUTkNJTVFnaEl6VHl0cGxuZjAyVWVhWEhTb20tTHpmNUhjRS05U01EX1hjY0xvNA?oc=5",
+      "first_seen": "2026-12-22T05:00:48Z",
+      "focus": [
+        "研究開発",
         "措置・再生手続"
       ],
       "category_ids": [
@@ -1819,6 +1878,7 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:chitose-bio.com OR site:news.yahoo.co.jp OR site:news.livedoor.com OR site:toyokeizai.net OR site:diamond.jp OR site:tdb.co.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
+    "ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:president.jp OR site:dot.asahi.com OR site:bunshun.jp OR site:dailyshincho.jp OR site:gendai.media OR site:nikkan-gendai.com): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
   ]
 }
