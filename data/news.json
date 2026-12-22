@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T10:30:48Z",
-  "updated_at_jst": "2026/12/22 19:30 JST",
+  "updated_at": "2026-12-22T11:00:46Z",
+  "updated_at_jst": "2026/12/22 20:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 85,
@@ -362,7 +362,7 @@
       "source_id": "yahoo",
       "source_group": "ニュース配信",
       "published_at": "2026-12-22T04:30:02Z",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB3VVc0c2JfbmVDRWNpZFB1VzdjbzR1WHdiLTJJa1pwTS1JWFFrb2dESHFiajcwZzQtcm5iVF9SWmxKM0NvbEZRS0hPZHBId2dtLXItVjJDTzEzdmludER6LV9GVDZMNmhtQV9LVXFTV0xrOHFmRWVaWWdUNUVhT3c?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQalhYUTlWMnhUTXhjUFREQ3BETUhJcE1rMlpUZTRRMXk2TVNhLU1hR29CWDhwWjY2Z2I4cFNxZnRkTEdlRjRXUmxqMmcxVnItVERqaDRZbk1jUWFZZ0kzamptOGp3Y3pHWTg0dTVta1Y5NzRfTTl3ck14YmEzUU1jWG5WUndLbkI0RmJnLVJn?oc=5",
       "first_seen": "2026-12-22T05:00:48Z",
       "focus": [
         "研究開発",
@@ -1970,6 +1970,10 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
-    "ちとせ バイオ 企業 after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
+    "ちとせ バイオ 企業 after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
+    "(\"チトセグループ\" OR \"CHITOSE BIO EVOLUTION\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
+    "\"ちとせ研究所\" (不正受給 OR 補助金 OR 交付取消 OR 返還) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
+    "\"CHITOSE GROUP\" (fraud OR subsidy OR repayment) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:asahi.com OR site:yomiuri.co.jp OR site:mainichi.jp OR site:sankei.com OR site:nikkei.com OR site:tokyo-np.co.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
   ]
 }
