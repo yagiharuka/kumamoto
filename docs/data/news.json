@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T09:01:11Z",
-  "updated_at_jst": "2026/12/22 18:01 JST",
+  "updated_at": "2026-12-22T09:30:54Z",
+  "updated_at_jst": "2026/12/22 18:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 84,
@@ -1951,15 +1951,7 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
-    "\"ちとせグループ\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"チトセグループ\" OR \"CHITOSE BIO EVOLUTION\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "all primary RSS queries failed for 事業・プロジェクト",
-    "CHITOSE (MATSURI OR algae OR bioeconomy) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "NEDO (\"89億円\" OR \"８９億円\") (民事再生 OR 返還 OR 虚偽) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:chitose-bio.com OR site:news.yahoo.co.jp OR site:news.livedoor.com OR site:toyokeizai.net OR site:diamond.jp OR site:tdb.co.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:asahi.com OR site:yomiuri.co.jp OR site:mainichi.jp OR site:sankei.com OR site:nikkei.com OR site:tokyo-np.co.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:fnn.jp OR site:news.tv-asahi.co.jp OR site:txbiz.tv-tokyo.co.jp OR site:facta.co.jp OR site:business.nikkei.com OR site:weekly-economist.mainichi.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:newspicks.com OR site:jbpress.ismedia.jp OR site:forbesjapan.com OR site:itmedia.co.jp OR site:monoist.itmedia.co.jp OR site:j-cast.com): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:nhk.or.jp OR site:jiji.com OR site:kyodonews.jp OR site:47news.jp OR site:nedo.go.jp OR site:prtimes.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden",
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:president.jp OR site:dot.asahi.com OR site:bunshun.jp OR site:dailyshincho.jp OR site:gendai.media OR site:nikkan-gendai.com): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: HTTP Error 403: Forbidden"
   ]
 }
