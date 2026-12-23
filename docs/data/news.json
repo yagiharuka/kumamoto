@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T02:30:44Z",
-  "updated_at_jst": "2026/12/23 11:30 JST",
+  "updated_at": "2026-12-23T03:00:46Z",
+  "updated_at_jst": "2026/12/23 12:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 91,
@@ -379,7 +379,7 @@
       "source_id": "yahoo",
       "source_group": "ニュース配信",
       "published_at": "2026-12-22T04:30:02Z",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQalhYUTlWMnhUTXhjUFREQ3BETUhJcE1rMlpUZTRRMXk2TVNhLU1hR29CWDhwWjY2Z2I4cFNxZnRkTEdlRjRXUmxqMmcxVnItVERqaDRZbk1jUWFZZ0kzamptOGp3Y3pHWTg0dTVta1Y5NzRfTTl3ck14YmEzUU1jWG5WUndLbkI0RmJnLVJn?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB3VVc0c2JfbmVDRWNpZFB1VzdjbzR1WHdiLTJJa1pwTS1JWFFrb2dESHFiajcwZzQtcm5iVF9SWmxKM0NvbEZRS0hPZHBId2dtLXItVjJDTzEzdmludER6LV9GVDZMNmhtQV9LVXFTV0xrOHFmRWVaWWdUNUVhT3c?oc=5",
       "first_seen": "2026-12-22T05:00:48Z",
       "focus": [
         "研究開発",
@@ -897,7 +897,7 @@
       "source_group": "全国紙",
       "published_at": "2026-12-21T04:56:00Z",
       "url": "https://asia.nikkei.com/business/biotechnology/japan-state-funded-body-seeks-civil-rehabilitation-of-biotech-firm-chitose2",
-      "first_seen": "2026-12-23T02:30:44Z",
+      "first_seen": "2026-12-23T03:00:46Z",
       "focus": [],
       "category_ids": [
         "funding",
@@ -2079,6 +2079,6 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
-    "NEDO (\"89億円\" OR \"８９億円\") (民事再生 OR 返還 OR 虚偽) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
+    "NEDO (民事再生 OR 監督命令 OR 調査命令) (バイオ OR ちとせ OR チトセ) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed); retry: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
   ]
 }
