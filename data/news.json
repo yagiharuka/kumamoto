@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T05:30:46Z",
-  "updated_at_jst": "2026/12/23 14:30 JST",
+  "updated_at": "2026-12-23T06:00:44Z",
+  "updated_at_jst": "2026/12/23 15:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 93,
@@ -914,7 +914,7 @@
       "source_group": "全国紙",
       "published_at": "2026-12-21T04:56:00Z",
       "url": "https://asia.nikkei.com/business/biotechnology/japan-state-funded-body-seeks-civil-rehabilitation-of-biotech-firm-chitose2",
-      "first_seen": "2026-12-23T05:30:46Z",
+      "first_seen": "2026-12-23T06:00:44Z",
       "focus": [],
       "category_ids": [
         "funding",
@@ -2114,6 +2114,9 @@
       ]
     }
   ],
-  "collection_status": "ok",
-  "collection_warnings": []
+  "collection_status": "partial",
+  "collection_warnings": [
+    "CHITOSE (MATSURI OR algae OR bioeconomy) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed); retry: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
+    "\"CHITOSE GROUP\" (fraud OR subsidy OR repayment) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
+  ]
 }
