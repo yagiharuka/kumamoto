@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T12:00:48Z",
-  "updated_at_jst": "2026/12/23 21:00 JST",
+  "updated_at": "2026-12-23T12:30:48Z",
+  "updated_at_jst": "2026/12/23 21:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 94,
@@ -2138,6 +2138,8 @@
       ]
     }
   ],
-  "collection_status": "ok",
-  "collection_warnings": []
+  "collection_status": "partial",
+  "collection_warnings": [
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:news-postseven.com OR site:friday.kodansha.co.jp OR site:smart-flash.jp OR site:zaiten.co.jp OR site:sentaku.co.jp OR site:businessinsider.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
+  ]
 }
