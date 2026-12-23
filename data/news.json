@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T09:00:59Z",
-  "updated_at_jst": "2026/12/23 18:00 JST",
+  "updated_at": "2026-12-23T09:31:09Z",
+  "updated_at_jst": "2026/12/23 18:31 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 93,
+  "article_count": 92,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -318,7 +318,7 @@
     "yahoo": 4,
     "businessinsider": 1,
     "nikkeibio": 1,
-    "nikkei": 3,
+    "nikkei": 2,
     "tokyo": 1,
     "tdb": 1,
     "chitose": 1,
@@ -349,10 +349,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 87,
-    "group": 92,
+    "laboratory": 86,
+    "group": 91,
     "projects": 6,
-    "funding": 78
+    "funding": 77
   },
   "items": [
     {
@@ -904,22 +904,6 @@
       "focus": [],
       "category_ids": [
         "group"
-      ]
-    },
-    {
-      "id": "bacd7b3badae748de73d",
-      "title": "Japan state-funded body seeks civil rehabilitation of biotech firm Chitose",
-      "source": "Nikkei Asia",
-      "source_id": "nikkei",
-      "source_group": "全国紙",
-      "published_at": "2026-12-21T04:56:00Z",
-      "url": "https://asia.nikkei.com/business/biotechnology/japan-state-funded-body-seeks-civil-rehabilitation-of-biotech-firm-chitose2",
-      "first_seen": "2026-12-23T09:00:59Z",
-      "focus": [],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
       ]
     },
     {
@@ -2114,8 +2098,6 @@
       ]
     }
   ],
-  "collection_status": "partial",
-  "collection_warnings": [
-    "(\"チトセグループ\" OR \"CHITOSE BIO EVOLUTION\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
-  ]
+  "collection_status": "ok",
+  "collection_warnings": []
 }
