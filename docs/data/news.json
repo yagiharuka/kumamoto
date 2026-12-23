@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T21:30:47Z",
-  "updated_at_jst": "2026/12/24 06:30 JST",
+  "updated_at": "2026-12-23T22:00:48Z",
+  "updated_at_jst": "2026/12/24 07:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 96,
@@ -349,7 +349,7 @@
     }
   ],
   "category_counts": {
-    "laboratory": 89,
+    "laboratory": 90,
     "group": 94,
     "projects": 9,
     "funding": 81
@@ -362,7 +362,7 @@
       "source_id": "nikkei",
       "source_group": "全国紙",
       "published_at": "2026-12-23T20:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWkJhbVN5dDdPSDBPQWd0Y2IzUFViYnBJZzBPUDZZN0tqbXpzSHV1YVowbWQ1NmtLX284TDN5YmNGdU1Qb0pMVGhMajhySDE1dk1xMFZSZlV5c051SzRfenNFY1k1S0V6U1RKd0JLT05xVm9VYWlWV2lieTlfOU5VOGNjRElkQUx3RDNRQm1TQmxBczhU?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGdnVOczA5WXBIWVJCYU5FdnU1YXlVWnozMnBlN3BrMVY0ZGFMblc5UmN3bDZLbEV0SlYtUmZyUDlrRW9NbHlUY3g0Yy11MnlvSUQ2T2dLb1l2S0wybzhyOTVjSU56R2RtLXE1Rg?oc=5",
       "first_seen": "2026-12-23T21:30:47Z",
       "focus": [
         "藻類・MATSURI",
@@ -371,6 +371,7 @@
       ],
       "category_ids": [
         "funding",
+        "laboratory",
         "projects"
       ]
     },
@@ -1157,7 +1158,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-21T03:20:21Z",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HdTFmQ21BZ0hLVGVNVEk2elBtUEpTbnduOE1wZnBtY0FwVmtaZmJVM1dxLVFhaWstMHhidFZsU1hBUG5sektJYTUyZjlqZDRybzRUdmFjYUZqUEtMOV81LWM2ajBZMWs?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9vX09aZUwwc2VxNnYyclAyUzdReXBYSWpwaHVIM1NUbnFrSExnYUdxellEd1ctM2FUaHdXYnpEV0kwT25vbWRNRHpmZTBHeElFaVY0Y0Y1bkRfb0NTdTVMUk10RWlRMVZyTUNGb2Fqd21WN2c3RldwZw?oc=5",
       "first_seen": "2026-12-21T04:30:47Z",
       "focus": [
         "研究開発",
