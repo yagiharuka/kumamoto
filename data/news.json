@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T04:00:47Z",
-  "updated_at_jst": "2026/12/23 13:00 JST",
+  "updated_at": "2026-12-23T04:30:54Z",
+  "updated_at_jst": "2026/12/23 13:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 91,
+  "article_count": 93,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -314,7 +314,7 @@
     }
   ],
   "source_counts": {
-    "x": 76,
+    "x": 78,
     "yahoo": 4,
     "businessinsider": 1,
     "nikkeibio": 1,
@@ -349,10 +349,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 85,
-    "group": 90,
+    "laboratory": 87,
+    "group": 92,
     "projects": 6,
-    "funding": 77
+    "funding": 78
   },
   "items": [
     {
@@ -663,6 +663,23 @@
       ]
     },
     {
+      "id": "7f5340d434ebc6217241",
+      "title": "ちとせ研究所は、前職でお世話になっていただけに、正直驚きです わからないものですね",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T21:49:29Z",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1UTTUwYkpKcE1USUdBMTlrOGJFWTVwdm4waHg5Y0JaMi1rZHdEcld3Tng2eko5ajFuQ2RlUVNETEIydmgxOWxsd3dBeXdnd3lHcDNBWmZuTi1zbFg5UnJKdThB?oc=5",
+      "first_seen": "2026-12-23T04:30:54Z",
+      "focus": [
+        "研究開発"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "4fc255a06da87c823f6d",
       "title": "バイオ系スタートアップ「ちとせ研究所」が民事再生へ...NEDOに虚偽報告、89億円返還請求 :東京新聞デジタル https://t.co/2bojGD7q8z",
       "source": "X",
@@ -897,7 +914,7 @@
       "source_group": "全国紙",
       "published_at": "2026-12-21T04:56:00Z",
       "url": "https://asia.nikkei.com/business/biotechnology/japan-state-funded-body-seeks-civil-rehabilitation-of-biotech-firm-chitose2",
-      "first_seen": "2026-12-23T04:00:47Z",
+      "first_seen": "2026-12-23T04:30:54Z",
       "focus": [],
       "category_ids": [
         "funding",
@@ -1879,6 +1896,26 @@
       "first_seen": "2026-12-20T01:24:29Z",
       "focus": [
         "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "f6022a7b9e7afd3ac13e",
+      "title": "うちの会社も出資しているようですが、大丈夫なんでしょうか?😰 #NEDO #ちとせ研究所 #投資 NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) https://t.co/Ee7Whi6wSh",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T16:06:54Z",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1wUG5Tcm54RHlhSERXeDVyMWZLMG9sV3RuVnVRdTNvVmxVVkFjdEk1OGRVYWVOb3JlMkFmOGxPMUhGZ3lIN041Rl9BaDM4aWlPd2VwS2RMOWQ3a0JPZG5OdmtoeHdjZw?oc=5",
+      "first_seen": "2026-12-23T04:30:54Z",
+      "focus": [
+        "研究開発",
+        "資金調達",
         "措置・再生手続"
       ],
       "category_ids": [
