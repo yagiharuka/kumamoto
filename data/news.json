@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T07:00:48Z",
-  "updated_at_jst": "2026/12/23 16:00 JST",
+  "updated_at": "2026-12-23T07:30:44Z",
+  "updated_at_jst": "2026/12/23 16:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 93,
@@ -914,7 +914,7 @@
       "source_group": "全国紙",
       "published_at": "2026-12-21T04:56:00Z",
       "url": "https://asia.nikkei.com/business/biotechnology/japan-state-funded-body-seeks-civil-rehabilitation-of-biotech-firm-chitose2",
-      "first_seen": "2026-12-23T07:00:48Z",
+      "first_seen": "2026-12-23T07:30:44Z",
       "focus": [],
       "category_ids": [
         "funding",
@@ -2114,9 +2114,6 @@
       ]
     }
   ],
-  "collection_status": "partial",
-  "collection_warnings": [
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:news-postseven.com OR site:friday.kodansha.co.jp OR site:smart-flash.jp OR site:zaiten.co.jp OR site:sentaku.co.jp OR site:businessinsider.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)",
-    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:bengo4.com OR site:jbaudit.go.jp OR site:cao.go.jp OR site:env.go.jp OR site:mext.go.jp OR site:maff.go.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
-  ]
+  "collection_status": "ok",
+  "collection_warnings": []
 }
