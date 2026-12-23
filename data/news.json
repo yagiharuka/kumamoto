@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T03:00:46Z",
-  "updated_at_jst": "2026/12/23 12:00 JST",
+  "updated_at": "2026-12-23T03:30:45Z",
+  "updated_at_jst": "2026/12/23 12:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 91,
@@ -897,7 +897,7 @@
       "source_group": "全国紙",
       "published_at": "2026-12-21T04:56:00Z",
       "url": "https://asia.nikkei.com/business/biotechnology/japan-state-funded-body-seeks-civil-rehabilitation-of-biotech-firm-chitose2",
-      "first_seen": "2026-12-23T03:00:46Z",
+      "first_seen": "2026-12-23T03:30:45Z",
       "focus": [],
       "category_ids": [
         "funding",
@@ -2077,8 +2077,6 @@
       ]
     }
   ],
-  "collection_status": "partial",
-  "collection_warnings": [
-    "NEDO (民事再生 OR 監督命令 OR 調査命令) (バイオ OR ちとせ OR チトセ) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed); retry: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
-  ]
+  "collection_status": "ok",
+  "collection_warnings": []
 }
