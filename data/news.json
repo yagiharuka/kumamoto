@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T19:31:03Z",
-  "updated_at_jst": "2026/12/24 04:31 JST",
+  "updated_at": "2026-12-23T20:00:45Z",
+  "updated_at_jst": "2026/12/24 05:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 94,
+  "article_count": 95,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -314,11 +314,11 @@
     }
   ],
   "source_counts": {
+    "nikkei": 3,
     "x": 80,
     "yahoo": 4,
     "businessinsider": 1,
     "nikkeibio": 1,
-    "nikkei": 2,
     "tokyo": 1,
     "tdb": 1,
     "chitose": 1,
@@ -352,9 +352,27 @@
     "laboratory": 88,
     "group": 93,
     "projects": 7,
-    "funding": 79
+    "funding": 80
   },
   "items": [
+    {
+      "id": "f7efaae2bd148c97501f",
+      "title": "NEDO、ちとせ研究所に89億円返還請求 微細藻類ものづくりに暗雲",
+      "source": "日本経済新聞",
+      "source_id": "nikkei",
+      "source_group": "全国紙",
+      "published_at": "2026-12-23T20:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE01UlJYXzJKYkpFZkMtUDQ0alMtZk55aGJ6am9IRmoxeHN5eTltdUtGaDlvYXJRVHVTbWJmd1VpZGYydjFsSVNDbXFPOUxxd0E1Nm9FUHZ2TjZPVkV1MFRwbzlQVUU0elU?oc=5",
+      "first_seen": "2026-12-23T20:00:45Z",
+      "focus": [
+        "藻類・MATSURI",
+        "研究開発",
+        "公的資金"
+      ],
+      "category_ids": [
+        "funding"
+      ]
+    },
     {
       "id": "ba50903548465e6dca98",
       "title": "NEDOがちとせ研究所に89億円返還請求と民事再生申し立て – マレーシア藻類大規模実証の「工事完了」虚偽報告はなぜ起き、GI基金の完了確認はなぜ見抜けなかったのか? https://t.co/DKAUUVwW7G @nikkeimatomeより",
@@ -879,7 +897,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-21T09:00:02Z",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9iYWZXVnhlRmN2eC1wWmtBelJTdVNVamRFSkxwb0VLV09ydW04Y01HTE41THY2Z2U0UHktWUp2UkxFaTJVemhkVkZCSTVMTHItNUVfM0lZMTE5ZkxrdHQ2Q3V1SFYyYngtbmdHTDFSZFBoTlB1SUE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5FLUQ1VG5KYmNjS3dkMEpQQXIwbHhhZE5LZ1pMb19XaWpZbmRTdlFwdzNwYkpyWWpjQ2pMNzdUcmFEdmY1M29tRlZhaU5KTk5ET25CSVYwaFpDVlNWMHh1R25oMDc?oc=5",
       "first_seen": "2026-12-21T10:01:07Z",
       "focus": [
         "研究開発",
