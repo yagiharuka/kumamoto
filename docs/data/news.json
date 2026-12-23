@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T21:00:47Z",
-  "updated_at_jst": "2026/12/24 06:00 JST",
+  "updated_at": "2026-12-23T21:30:47Z",
+  "updated_at_jst": "2026/12/24 06:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 95,
+  "article_count": 96,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -314,7 +314,7 @@
     }
   ],
   "source_counts": {
-    "nikkei": 3,
+    "nikkei": 4,
     "x": 80,
     "yahoo": 4,
     "businessinsider": 1,
@@ -351,10 +351,29 @@
   "category_counts": {
     "laboratory": 89,
     "group": 94,
-    "projects": 8,
-    "funding": 80
+    "projects": 9,
+    "funding": 81
   },
   "items": [
+    {
+      "id": "b7ed013bae4424ee0ccc",
+      "title": "NEDO、ちとせ研究所に89億円返還請求 微細藻類ものづくりに暗雲(2ページ目)",
+      "source": "日本経済新聞",
+      "source_id": "nikkei",
+      "source_group": "全国紙",
+      "published_at": "2026-12-23T20:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWkJhbVN5dDdPSDBPQWd0Y2IzUFViYnBJZzBPUDZZN0tqbXpzSHV1YVowbWQ1NmtLX284TDN5YmNGdU1Qb0pMVGhMajhySDE1dk1xMFZSZlV5c051SzRfenNFY1k1S0V6U1RKd0JLT05xVm9VYWlWV2lieTlfOU5VOGNjRElkQUx3RDNRQm1TQmxBczhU?oc=5",
+      "first_seen": "2026-12-23T21:30:47Z",
+      "focus": [
+        "藻類・MATSURI",
+        "研究開発",
+        "公的資金"
+      ],
+      "category_ids": [
+        "funding",
+        "projects"
+      ]
+    },
     {
       "id": "f7efaae2bd148c97501f",
       "title": "NEDO、ちとせ研究所に89億円返還請求 微細藻類ものづくりに暗雲",
@@ -1138,7 +1157,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-21T03:20:21Z",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9vX09aZUwwc2VxNnYyclAyUzdReXBYSWpwaHVIM1NUbnFrSExnYUdxellEd1ctM2FUaHdXYnpEV0kwT25vbWRNRHpmZTBHeElFaVY0Y0Y1bkRfb0NTdTVMUk10RWlRMVZyTUNGb2Fqd21WN2c3RldwZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HdTFmQ21BZ0hLVGVNVEk2elBtUEpTbnduOE1wZnBtY0FwVmtaZmJVM1dxLVFhaWstMHhidFZsU1hBUG5sektJYTUyZjlqZDRybzRUdmFjYUZqUEtMOV81LWM2ajBZMWs?oc=5",
       "first_seen": "2026-12-21T04:30:47Z",
       "focus": [
         "研究開発",
