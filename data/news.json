@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T10:01:15Z",
-  "updated_at_jst": "2026/12/23 19:01 JST",
+  "updated_at": "2026-12-23T10:30:47Z",
+  "updated_at_jst": "2026/12/23 19:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 92,
@@ -1007,7 +1007,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-21T03:54:31Z",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0tdW1vZDdDNzI5aG1XQ3c2Tmo3b3dCT00xMDl6VzFQN3Y3bDY0SjUzc1EwV1U0eWk4dnlTTGp0LUZKSWFlSGM1Q0Z0XzVJMHpZb3kwdENsTHBTU1VrRHBF?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE16OTZmWXplQ3Z6OUI0b0xndXVJOTZHblFQU05GRWY0aXA3cERLaGRybk9nZGxMSmFmc1RVaU5uZzFhZ2lqR09GazctNjJRWEZXUE9kNGlOMmNwNTZzX3J0S0d0clo4UF9CYlE?oc=5",
       "first_seen": "2026-12-21T04:30:47Z",
       "focus": [
         "研究開発"
@@ -2100,6 +2100,6 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
-    "(\"チトセグループ\" OR \"CHITOSE BIO EVOLUTION\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
+    "ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 403 (upstream status unconfirmed)"
   ]
 }
