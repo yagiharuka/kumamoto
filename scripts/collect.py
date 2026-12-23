@@ -42,9 +42,10 @@ CADENCE_MINUTES = 30
 MAX_RESPONSE_BYTES = 6 * 1024 * 1024
 REQUEST_TIMEOUT_SECONDS = 18
 RETRY_DELAYS_SECONDS = (1, 3)
-RSS_QUERY_PAUSE_SECONDS = 2
-RSS_RATE_LIMIT_PAUSE_SECONDS = 15
-RSS_RECOVERY_PAUSE_SECONDS = 30
+RSS_QUERY_PAUSE_SECONDS = 5
+RSS_RATE_LIMIT_PAUSE_SECONDS = 20
+RSS_RECOVERY_PAUSE_SECONDS = 45
+RSS_RECOVERY_MAX_QUERIES = 3
 USER_AGENT = "ChitoseNewsWatch/1.0 (+https://github.com/yagiharuka/kumamoto)"
 GOOGLE_NEWS_RSS = "https://news.google.com/rss/search"
 RSS_RELAY = "https://kumamoto-news-trigger.haru620328.workers.dev/api/rss"
@@ -1109,7 +1110,7 @@ def fetch_relay_bytes(query: str) -> bytes:
         raise CollectionError("RSS relay credentials are not configured")
     request = Request(
         f"{RSS_RELAY}?{urlencode({'q': query})}",
-        headers={"Accept": "application/rss+xml"},
+        headers={"Accept": "application/rss+xml", "User-Agent": USER_AGENT},
     )
     # Do not transmit the GitHub token or forward the derived credential on redirects.
     request.add_unredirected_header(
@@ -1173,10 +1174,10 @@ def fetch_queries(
             records.extend(result)
         # Include the end of each batch so category boundaries are paced too.
         time.sleep(delay)
-    # Revisit a few rate-limited queries only when this batch has working RSS.
-    # Avoid additional traffic when the whole upstream is unavailable.
+    # Retry several missed searches, not just the first one. Keep recovery
+    # bounded and avoid additional traffic when the whole batch is unavailable.
     for index, (query, warning) in enumerate(retry_queries):
-        if not success_count or index >= 1:
+        if not success_count or index >= RSS_RECOVERY_MAX_QUERIES:
             warnings.append(warning)
             continue
         time.sleep(RSS_RECOVERY_PAUSE_SECONDS)

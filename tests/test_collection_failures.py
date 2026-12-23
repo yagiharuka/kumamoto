@@ -77,8 +77,42 @@ class CollectionFailureTests(unittest.TestCase):
         ]) as fetch:
             records, warnings, successes = collect.fetch_queries(["a", "b", "a", "c"])
         self.assertEqual([call.args[0] for call in fetch.call_args_list], ["a", "b", "c", "b"])
-        self.assertEqual([call.args[0] for call in self.sleep.call_args_list], [2, 15, 2, 30, 2])
+        self.assertEqual([call.args[0] for call in self.sleep.call_args_list], [
+            collect.RSS_QUERY_PAUSE_SECONDS, collect.RSS_RATE_LIMIT_PAUSE_SECONDS,
+            collect.RSS_QUERY_PAUSE_SECONDS, collect.RSS_RECOVERY_PAUSE_SECONDS,
+            collect.RSS_QUERY_PAUSE_SECONDS,
+        ])
         self.assertEqual((records, successes, warnings), ([], 3, []))
+
+    def test_two_rate_limited_queries_both_recover(self) -> None:
+        error = collect.CollectionError("HTTP Error 429")
+        with patch("collect.fetch_query", side_effect=[
+            error, error, ("c", []), ("a", [{"title": "a"}]), ("b", [{"title": "b"}]),
+        ]) as fetch:
+            records, warnings, successes = collect.fetch_queries(["a", "b", "c"])
+        self.assertEqual([call.args[0] for call in fetch.call_args_list], ["a", "b", "c", "a", "b"])
+        self.assertEqual((records, warnings, successes), ([{"title": "a"}, {"title": "b"}], [], 3))
+
+    def test_recovery_is_bounded_and_unretried_queries_stay_visible(self) -> None:
+        error = collect.CollectionError("HTTP Error 429")
+        with patch("collect.RSS_RECOVERY_MAX_QUERIES", 2), patch(
+            "collect.fetch_query", side_effect=[("a", []), error, error, error, ("b", []), ("c", [])]
+        ) as fetch:
+            _, warnings, successes = collect.fetch_queries(["a", "b", "c", "d"])
+        self.assertEqual([call.args[0] for call in fetch.call_args_list], ["a", "b", "c", "d", "b", "c"])
+        self.assertEqual(successes, 3)
+        self.assertEqual(len(warnings), 1)
+        self.assertTrue(warnings[0].startswith("d: "))
+
+    def test_relay_identifies_collector_and_keeps_auth_unredirected(self) -> None:
+        with patch.dict("os.environ", {"WORKER_GITHUB_TOKEN": "test-token"}), patch("collect.urlopen") as opened:
+            opened.return_value.__enter__.return_value.headers = {}
+            opened.return_value.__enter__.return_value.read.return_value = b"<rss><channel /></rss>"
+            collect.fetch_relay_bytes("CHITOSE")
+        request = opened.call_args.args[0]
+        self.assertEqual(request.get_header("User-agent"), collect.USER_AGENT)
+        self.assertNotIn("Authorization", request.headers)
+        self.assertTrue(request.get_header("Authorization").startswith("Bearer "))
 
     def test_failed_recovery_remains_visible(self) -> None:
         error = collect.CollectionError("HTTP Error 429")
