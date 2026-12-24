@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T14:00:46Z",
-  "updated_at_jst": "2026/12/24 23:00 JST",
+  "updated_at": "2026-12-24T14:31:03Z",
+  "updated_at_jst": "2026/12/24 23:31 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 96,
@@ -2179,12 +2179,6 @@
       ]
     }
   ],
-  "collection_status": "partial",
-  "collection_warnings": [
-    "all primary RSS queries failed for ちとせグループ",
-    "\"ちとせグループ\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "\"CHITOSE GROUP\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "ちとせ バイオ 企業 after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "(\"チトセグループ\" OR \"CHITOSE BIO EVOLUTION\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)"
-  ]
+  "collection_status": "ok",
+  "collection_warnings": []
 }
