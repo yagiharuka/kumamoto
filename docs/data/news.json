@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T11:00:47Z",
-  "updated_at_jst": "2026/12/24 20:00 JST",
+  "updated_at": "2026-12-24T11:29:00Z",
+  "updated_at_jst": "2026/12/24 20:29 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 96,
@@ -2179,26 +2179,6 @@
       ]
     }
   ],
-  "collection_status": "degraded",
-  "collection_warnings": [
-    "all primary RSS queries failed for ちとせ研究所",
-    "\"ちとせ研究所\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "\"株式会社ちとせ研究所\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "(\"チトセ研究所\" OR \"CHITOSE LABORATORY\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "all primary RSS queries failed for ちとせグループ",
-    "\"ちとせグループ\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "\"CHITOSE GROUP\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "ちとせ バイオ 企業 after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "(\"チトセグループ\" OR \"CHITOSE BIO EVOLUTION\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "all primary RSS queries failed for 事業・プロジェクト",
-    "ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "CHITOSE (MATSURI OR algae OR bioeconomy) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "all primary RSS queries failed for 公的資金・不正受給",
-    "\"ちとせ研究所\" (不正受給 OR 補助金 OR 交付取消 OR 返還) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "\"CHITOSE GROUP\" (fraud OR subsidy OR repayment) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "NEDO (\"89億円\" OR \"８９億円\") (民事再生 OR 返還 OR 虚偽) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 400 (upstream status unconfirmed)",
-    "NEDO (民事再生 OR 監督命令 OR 調査命令) (バイオ OR ちとせ OR チトセ) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "Google News RSS unavailable; direct publishers only"
-  ]
+  "collection_status": "ok",
+  "collection_warnings": []
 }
