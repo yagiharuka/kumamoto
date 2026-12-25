@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T01:45:46Z",
-  "updated_at_jst": "2026/12/25 10:45 JST",
+  "updated_at": "2026-12-25T02:00:47Z",
+  "updated_at_jst": "2026/12/25 11:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 98,
+  "article_count": 99,
   "source_count": 12,
   "tracked_sources": [
     {
@@ -314,8 +314,8 @@
     }
   ],
   "source_counts": {
+    "x": 82,
     "nikkei": 4,
-    "x": 81,
     "newspicks": 1,
     "yahoo": 4,
     "businessinsider": 1,
@@ -350,12 +350,31 @@
     }
   ],
   "category_counts": {
-    "laboratory": 92,
-    "group": 96,
+    "laboratory": 93,
+    "group": 97,
     "projects": 10,
-    "funding": 83
+    "funding": 84
   },
   "items": [
+    {
+      "id": "8793f224b0a167602b81",
+      "title": "<#社説>(12月25日) バイオ業界は苦境からも教訓を得よ 昨年末のスパイバーの資金繰り悪化に続き、今年も年の瀬に、バイオ業界にとってショッキングなニュースが飛び込んできた。新エネルギー・産業技術総合開発機構(NEDO)が、ちとせ研究所を相手取り民事再生の手",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-24T22:18:01Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBDdTFiNnJEaEhqWTZuM3BTSHFfaG14UkRzdHFyVTlHUHQ5dDRQdjdfU0w3WmlUNkJ2T3Z1c1hlUk82QkwzNlA4RUpNanZQM0hBdFBRYldkTThET09ZRjNwVm1BaFFRdlk?oc=5",
+      "first_seen": "2026-12-25T02:00:47Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "b7ed013bae4424ee0ccc",
       "title": "NEDO、ちとせ研究所に89億円返還請求 微細藻類ものづくりに暗雲(2ページ目)",
