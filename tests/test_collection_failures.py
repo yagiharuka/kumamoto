@@ -70,6 +70,9 @@ class CollectionFailureTests(unittest.TestCase):
         direct = patch("collect.collect_nikkei_asia_candidates", return_value=([], []))
         self.nikkei = direct.start()
         self.addCleanup(direct.stop)
+        known = patch("collect.collect_known_chemicaldaily_candidates", return_value=([], []))
+        known.start()
+        self.addCleanup(known.stop)
 
     def test_queries_are_paced_and_rate_limit_slows_next_request(self) -> None:
         with patch("collect.fetch_query", side_effect=[

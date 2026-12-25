@@ -430,6 +430,64 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(warnings, [])
         self.assertEqual({item["category_ids"][0] for item in candidates}, {"laboratory", "group"})
 
+    def test_chemicaldaily_direct_metadata_uses_original_publication_time(self) -> None:
+        link = "https://chemicaldaily.com/archives/899144"
+        page = """<meta property="og:title" content="ちとせ研究所に民事再生申し立て | 化学工業日報 電子版">
+        <meta property="article:published_time" content="2026-12-25T06:00:00+09:00">
+        <meta property="article:modified_time" content="2026-12-25T09:00:00+09:00">""".encode()
+        record = collect.parse_chemicaldaily_record(page, link)
+        item = collect.to_item(record, datetime(2026, 12, 25, tzinfo=timezone.utc))
+        self.assertEqual(item["source_id"], "chemicaldaily")
+        self.assertEqual(item["url"], link)
+        self.assertEqual(item["published_at"], "2026-12-24T21:00:00Z")
+        self.assertNotIn("化学工業日報", item["title"])
+
+    def test_chemicaldaily_missing_original_time_does_not_create_item(self) -> None:
+        link = "https://chemicaldaily.com/archives/899144"
+        for date in ("", "2026-12-25", "2026-12-25T06:00:00"):
+            page = f'<meta property="og:title" content="ちとせ研究所"><meta property="article:published_time" content="{date}">'.encode()
+            with self.assertRaises(collect.CollectionError):
+                collect.parse_chemicaldaily_record(page, link)
+
+    def test_chemicaldaily_direct_jsonld_metadata(self) -> None:
+        link = "https://chemicaldaily.com/archives/899144"
+        page = """<script type="application/ld+json">
+        {"@type":"NewsArticle","headline":"ちとせ研究所に関連する報道","datePublished":"2026-12-25T06:00:00+09:00","dateModified":"2026-12-25T09:00:00+09:00"}
+        </script>""".encode()
+        self.assertEqual(
+            collect.parse_chemicaldaily_record(page, link)["title"],
+            "ちとせ研究所に関連する報道",
+        )
+
+    def test_chemicaldaily_known_url_is_not_fetched_after_collection(self) -> None:
+        link = "https://chemicaldaily.com/archives/899144"
+        with patch("collect.urlopen") as fetch:
+            self.assertEqual(
+                collect.collect_known_chemicaldaily_candidates(
+                    [{"url": link}], datetime(2026, 12, 25, tzinfo=timezone.utc)
+                ),
+                ([], []),
+            )
+        fetch.assert_not_called()
+
+    def test_chemicaldaily_redirect_to_login_is_rejected(self) -> None:
+        with patch("collect.urlopen") as fetch:
+            fetch.return_value.__enter__.return_value.geturl.return_value = "https://chemicaldaily.com/user/login"
+            candidates, warnings = collect.collect_known_chemicaldaily_candidates(
+                [], datetime(2026, 12, 25, tzinfo=timezone.utc)
+            )
+        self.assertEqual(candidates, [])
+        self.assertIn("redirected away", warnings[0])
+
+    def test_chemicaldaily_direct_failure_is_reported(self) -> None:
+        with patch("collect.urlopen", side_effect=OSError("unavailable")):
+            candidates, warnings = collect.collect_known_chemicaldaily_candidates(
+                [], datetime(2026, 12, 25, tzinfo=timezone.utc)
+            )
+        self.assertEqual(candidates, [])
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("899144", warnings[0])
+
     def test_nikkei_asia_direct_feed_uses_original_date_and_allowed_domain(self) -> None:
         link = "https://asia.nikkei.com/business/biotechnology/example"
         feed = f'''<rdf:RDF xmlns="http://purl.org/rss/1.0/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">

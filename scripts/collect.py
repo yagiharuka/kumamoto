@@ -51,6 +51,8 @@ GOOGLE_NEWS_RSS = "https://news.google.com/rss/search"
 RSS_RELAY = "https://kumamoto-news-trigger.haru620328.workers.dev/api/rss"
 NEDO_NEWS_INDEX = "https://www.nedo.go.jp/news/index.html"
 NIKKEI_ASIA_FEED = "https://asia.nikkei.com/rss/feed/nar"
+# User-identified article URLs not yet discoverable from search indexes.
+KNOWN_CHEMICALDAILY_ARTICLES = ("https://chemicaldaily.com/archives/899144",)
 QUERY_LABEL = "ちとせ研究所・ちとせグループ（CHITOSE GROUP）"
 TARGETED_QUERY = '("ちとせ研究所" OR "ちとせグループ" OR "チトセ研究所" OR "チトセグループ" OR "CHITOSE GROUP" OR "CHITOSE BIO" OR "CHITOSE LABORATORY") after:2026-12-18'
 RSS_DEGRADED_WARNING = "Google News RSS unavailable; direct publishers only"
@@ -872,6 +874,133 @@ def collect_nikkei_asia_candidates(now: datetime) -> tuple[list[dict[str, Any]],
     return candidates, warnings
 
 
+class PublicArticleMetadataParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.meta: dict[str, str] = {}
+        self.json_ld: list[str] = []
+        self.current_json_ld: list[str] | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        if tag == "meta":
+            key = values.get("property") or values.get("name") or values.get("itemprop")
+            if key and values.get("content"):
+                self.meta.setdefault(key, values["content"] or "")
+        elif tag == "time" and values.get("itemprop") == "datePublished":
+            if values.get("datetime"):
+                self.meta.setdefault("datePublished", values["datetime"] or "")
+        elif tag == "script" and (values.get("type") or "").lower() == "application/ld+json":
+            self.current_json_ld = []
+
+    def handle_data(self, data: str) -> None:
+        if self.current_json_ld is not None:
+            self.current_json_ld.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script" and self.current_json_ld is not None:
+            self.json_ld.append("".join(self.current_json_ld))
+            self.current_json_ld = None
+
+
+def chemicaldaily_article_url(value: str) -> bool:
+    parsed = urlsplit(value)
+    return (
+        parsed.scheme == "https"
+        and parsed.netloc in {"chemicaldaily.com", "www.chemicaldaily.com"}
+        and re.fullmatch(r"/archives/[0-9]+/?", parsed.path) is not None
+    )
+
+
+def parse_chemicaldaily_record(payload: bytes, link: str) -> dict[str, str]:
+    if not chemicaldaily_article_url(link):
+        raise CollectionError("unexpected Chemical Daily article URL")
+    parser = PublicArticleMetadataParser()
+    parser.feed(payload.decode("utf-8"))
+    title = parser.meta.get("og:title", "")
+    date = parser.meta.get("article:published_time") or parser.meta.get("datePublished", "")
+    description = parser.meta.get("og:description") or parser.meta.get("description", "")
+    article_nodes = []
+    # JSON-LD article metadata is public; do not read or republish article bodies.
+    for raw in parser.json_ld:
+        try:
+            value = json.loads(raw)
+        except ValueError:
+            continue
+        nodes = value if isinstance(value, list) else [value]
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            graph = node.get("@graph")
+            for item in [node, *(graph if isinstance(graph, list) else [])]:
+                if not isinstance(item, dict):
+                    continue
+                types = item.get("@type", [])
+                types = [types] if isinstance(types, str) else types
+                if isinstance(types, list) and any(
+                    t in ("Article", "NewsArticle", "ReportageNewsArticle", "BlogPosting")
+                    for t in types
+                ):
+                    article_nodes.append(item)
+    if len(article_nodes) == 1:
+        node = article_nodes[0]
+        title = node.get("headline") or title
+        date = node.get("datePublished") or date
+        description = description or node.get("description", "")
+    if not isinstance(title, str) or not isinstance(date, str):
+        raise CollectionError("invalid Chemical Daily article metadata")
+    # A date with no explicit publication time or timezone is not sufficient.
+    if not re.search(r"[T ]\d{2}:\d{2}.*(?:Z|[+-]\d{2}:?\d{2})$", date):
+        raise CollectionError("Chemical Daily original publication time unavailable")
+    published = parse_iso_datetime(date)
+    title = normalize_text(title)
+    title = re.sub(r"\s*[|｜]\s*化学工業日報(?:\s*電子版)?$", "", title).strip()
+    if not title or not published or not has_chitose_organization_reference(
+        f"{title} {description}"
+    ):
+        raise CollectionError("Chemical Daily relevant article metadata unavailable")
+    return {
+        "title": title,
+        "link": link,
+        "guid": link,
+        "pub_date": format_datetime(published),
+        "source": "化学工業日報",
+        "source_url": link,
+        "description": description if isinstance(description, str) else "",
+    }
+
+
+def collect_known_chemicaldaily_candidates(
+    existing_items: list[dict[str, Any]], now: datetime
+) -> tuple[list[dict[str, Any]], list[str]]:
+    candidates: list[dict[str, Any]] = []
+    warnings: list[str] = []
+    existing_urls = {normalize_url(item["url"]) for item in existing_items}
+    for link in KNOWN_CHEMICALDAILY_ARTICLES:
+        if normalize_url(link) in existing_urls:
+            continue
+        try:
+            request = Request(link, headers={"Accept": "text/html", "User-Agent": USER_AGENT})
+            with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                final_url = response.geturl()
+                if (
+                    not chemicaldaily_article_url(final_url)
+                    or urlsplit(final_url).path.rstrip("/") != urlsplit(link).path.rstrip("/")
+                ):
+                    raise CollectionError("Chemical Daily article redirected away")
+                record = parse_chemicaldaily_record(_read_response(response), link)
+            published = parse_published_at(record["pub_date"])
+            if published is None or published > now:
+                raise CollectionError("Chemical Daily original publication time is invalid")
+            for category in CATEGORIES:
+                item = to_item(record, now, category.id)
+                if item is not None:
+                    candidates.append(item)
+        except (OSError, ValueError, CollectionError) as error:
+            warnings.append(f"Chemical Daily {link}: {type(error).__name__}: {error}")
+    return candidates, warnings
+
+
 def resolve_outlet(source_label: str) -> Outlet | None:
     return OUTLETS_BY_ALIAS.get(normalize_text(source_label).casefold())
 
@@ -1502,6 +1631,11 @@ def main() -> int:
     try:
         previous, first_run = load_snapshot()
         candidates, warnings = collect_candidates(now)
+        known_candidates, known_warnings = collect_known_chemicaldaily_candidates(
+            [*previous["items"], *candidates], now
+        )
+        candidates.extend(known_candidates)
+        warnings.extend(known_warnings)
         merged, new_items = merge_items(previous["items"], candidates)
         snapshot = make_snapshot(merged, now)
         snapshot["collection_status"] = (
