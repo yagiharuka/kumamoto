@@ -52,6 +52,19 @@ class OutletTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(first, ("chemicaldaily", "化学工業日報", "専門紙"))
 
+    def test_chemicaldaily_electronic_edition_uses_same_outlet(self) -> None:
+        expected = ("chemicaldaily", "化学工業日報", "専門紙")
+        for host in ("chemicaldaily.co.jp", "chemicaldaily.com", "www.chemicaldaily.com"):
+            self.assertEqual(
+                collect.source_metadata("別表記", f"https://{host}/archives/899144"),
+                expected,
+            )
+        for domain in ("chemicaldaily.co.jp", "chemicaldaily.com"):
+            self.assertIn(domain, collect.DISCOVERY_DOMAINS)
+        self.assertIsNone(collect.source_metadata("別媒体", "https://chemicaldaily.com.example.org/"))
+        self.assertIsNone(collect.source_metadata("別媒体", "https://chill-times.chemicaldaily.com/"))
+        self.assertIsNone(collect.source_metadata("時事通信", "https://chemicaldaily.com/archives/899144"))
+
     def test_unknown_nonempty_source_is_rejected(self) -> None:
         self.assertIsNone(collect.source_metadata("coki"))
 

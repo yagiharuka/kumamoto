@@ -63,6 +63,7 @@ class Outlet:
     group: str
     aliases: tuple[str, ...]
     domain: str
+    alternate_domains: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -263,6 +264,7 @@ OUTLETS = (
         "専門紙",
         ("化学工業日報", "化学工業日報 電子版"),
         "chemicaldaily.co.jp",
+        ("chemicaldaily.com",),
     ),
     Outlet(
         "nikkankogyo",
@@ -557,7 +559,7 @@ OUTLETS = (
 # targeted query so specialist media and primary-source announcements are not
 # crowded out by higher-authority general news sites.
 DISCOVERY_DOMAINS = tuple(
-    dict.fromkeys(outlet.domain for outlet in OUTLETS)
+    dict.fromkeys(domain for outlet in OUTLETS for domain in (outlet.domain, *outlet.alternate_domains))
 )
 DISCOVERY_DOMAINS_PER_QUERY = 6
 
@@ -890,9 +892,16 @@ def source_metadata(source_label: str, source_url: str = "") -> tuple[str, str, 
             return None
         if parsed.scheme not in {"https", "http"} or parsed.username or parsed.password:
             return None
-        matches = [o for o in OUTLETS if host == o.domain or host.endswith("." + o.domain)]
+        matches = [
+            (o, len(domain))
+            for o in OUTLETS
+            for domain in (o.domain, *o.alternate_domains)
+            if host == domain
+            or (domain == o.domain and host.endswith("." + domain))
+            or (domain in o.alternate_domains and host == "www." + domain)
+        ]
         if matches:
-            domain_outlet = max(matches, key=lambda o: len(o.domain))
+            domain_outlet, _ = max(matches, key=lambda match: match[1])
             if outlet is not None and outlet != domain_outlet:
                 return None
             outlet = domain_outlet
