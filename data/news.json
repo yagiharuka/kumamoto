@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T21:00:45Z",
-  "updated_at_jst": "2026/12/26 06:00 JST",
+  "updated_at": "2026-12-25T21:30:44Z",
+  "updated_at_jst": "2026/12/26 06:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 99,
+  "article_count": 100,
   "source_count": 12,
   "tracked_sources": [
     {
@@ -314,7 +314,7 @@
     }
   ],
   "source_counts": {
-    "x": 82,
+    "x": 83,
     "nikkei": 4,
     "newspicks": 1,
     "yahoo": 4,
@@ -350,12 +350,31 @@
     }
   ],
   "category_counts": {
-    "laboratory": 93,
-    "group": 97,
+    "laboratory": 94,
+    "group": 98,
     "projects": 10,
-    "funding": 84
+    "funding": 85
   },
   "items": [
+    {
+      "id": "a4b3d67e0be2f6da13df",
+      "title": "本日の【e-News ASNA】号外より https://t.co/R2lLCoO6tO (株)ちとせ研究所|神奈川県川崎市高津区 【業種】 バイオ関連研究 【倒産形態】 民事再生手続開始を申し立てられる 【負債総額】 69億3,900万円(7/3期末) https://t.co/tUDFIaYGJA #東京経済 #倒産速報 #大型倒産",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-25T06:58:52Z",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1kRno1ajJ1cDdFb25jdjF6NEMtQ0Vqcm5oVTJFaDdJX0JJRTlRanBXNlhndDJtWG1mRFJUOHN0YmIza3hRYmNFNFE4UFY4bmZXaFgxSlhXSE5LNjljMlFzZ3V3?oc=5",
+      "first_seen": "2026-12-25T21:30:44Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "8793f224b0a167602b81",
       "title": "<#社説>(12月25日) バイオ業界は苦境からも教訓を得よ 昨年末のスパイバーの資金繰り悪化に続き、今年も年の瀬に、バイオ業界にとってショッキングなニュースが飛び込んできた。新エネルギー・産業技術総合開発機構(NEDO)が、ちとせ研究所を相手取り民事再生の手",
@@ -1218,7 +1237,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-21T03:20:21Z",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HdTFmQ21BZ0hLVGVNVEk2elBtUEpTbnduOE1wZnBtY0FwVmtaZmJVM1dxLVFhaWstMHhidFZsU1hBUG5sektJYTUyZjlqZDRybzRUdmFjYUZqUEtMOV81LWM2ajBZMWs?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9vX09aZUwwc2VxNnYyclAyUzdReXBYSWpwaHVIM1NUbnFrSExnYUdxellEd1ctM2FUaHdXYnpEV0kwT25vbWRNRHpmZTBHeElFaVY0Y0Y1bkRfb0NTdTVMUk10RWlRMVZyTUNGb2Fqd21WN2c3RldwZw?oc=5",
       "first_seen": "2026-12-21T04:30:47Z",
       "focus": [
         "研究開発",
@@ -1725,7 +1744,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-20T07:15:48Z",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TaUpxLXlnVkdhaDJTR1doR0pfbWQxME9SSDRhS0V2S3VHbU5sYk5oOUNzdGhiSkJpeTdfeVFrTzhNYkh4NGd4ZjhfcEVhd2dsbUtJaVZxVExLZmtuNmFOeHhTc1BERFF1NUhoTjZnRUQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE81ekdib192ck9FMUxFNG9HemhHUnppYklPbW1DVjZhYlVjcE9rUk9pWlV1NndTbzZVNmp0RXVxLV9RSkE1OVlFNmcwNHFVZnRoVzRVSWlQNVpHRm9vb0FoMFljUVB3dw?oc=5",
       "first_seen": "2026-12-20T16:00:46Z",
       "focus": [
         "研究開発",
