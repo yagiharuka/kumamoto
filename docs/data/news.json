@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T00:00:46Z",
-  "updated_at_jst": "2026/12/25 09:00 JST",
+  "updated_at": "2026-12-25T00:30:46Z",
+  "updated_at_jst": "2026/12/25 09:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 96,
+  "article_count": 97,
   "source_count": 11,
   "tracked_sources": [
     {
@@ -315,7 +315,7 @@
   ],
   "source_counts": {
     "nikkei": 4,
-    "x": 80,
+    "x": 81,
     "yahoo": 4,
     "businessinsider": 1,
     "nikkeibio": 1,
@@ -349,10 +349,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 90,
-    "group": 94,
-    "projects": 9,
-    "funding": 81
+    "laboratory": 91,
+    "group": 95,
+    "projects": 10,
+    "funding": 82
   },
   "items": [
     {
@@ -549,6 +549,27 @@
         "funding",
         "group",
         "laboratory"
+      ]
+    },
+    {
+      "id": "7b1e022f1d6308ab1f97",
+      "title": "NEDOに確認を取ってみました。バイオものづくり等の他事業への影響はないとするものの、ちとせ研究所が担当していた事業は中断中と。どうなるのだろうか。 NEDO「虚偽報告」で約89億円の返還請求。ちとせ研究所に民事再生の申し立て。GI基金等への影響は|BUSINESS",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-22T02:19:53Z",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9LbmQwMV84Z3NocEFrQl83cmpkSTFSQ1RubmhtS0xtVkd4aGt3YzNVcTNlVnJsZGo3ZG5nQnJEOWYweWd1VXhYeG0zQWFSbnRqZUxUbkpyR1RrVjd6eGc?oc=5",
+      "first_seen": "2026-12-25T00:30:46Z",
+      "focus": [
+        "バイオものづくり",
+        "研究開発",
+        "公的資金"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory",
+        "projects"
       ]
     },
     {
@@ -2179,6 +2200,8 @@
       ]
     }
   ],
-  "collection_status": "ok",
-  "collection_warnings": []
+  "collection_status": "partial",
+  "collection_warnings": [
+    "Chemical Daily https://chemicaldaily.com/archives/899144: HTTPError: HTTP Error 403: Forbidden"
+  ]
 }
