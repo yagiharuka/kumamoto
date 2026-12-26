@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T10:30:46Z",
-  "updated_at_jst": "2026/12/26 19:30 JST",
+  "updated_at": "2026-12-26T11:00:47Z",
+  "updated_at_jst": "2026/12/26 20:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 100,
@@ -2260,6 +2260,7 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
+    "(\"ちとせ研究所\" OR \"ちとせグループ\" OR \"チトセ研究所\" OR \"チトセグループ\" OR \"CHITOSE GROUP\" OR \"CHITOSE BIO\" OR \"CHITOSE LABORATORY\") after:2026-12-18 (site:j-cast.com OR site:bengo4.com OR site:jbaudit.go.jp OR site:cao.go.jp OR site:env.go.jp OR site:mext.go.jp): CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed); retry: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
     "Chemical Daily https://chemicaldaily.com/archives/899144: HTTPError: HTTP Error 403: Forbidden"
   ]
 }
