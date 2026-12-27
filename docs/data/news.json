@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T13:00:44Z",
-  "updated_at_jst": "2026/12/27 22:00 JST",
+  "updated_at": "2026-12-27T13:31:04Z",
+  "updated_at_jst": "2026/12/27 22:31 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 102,
+  "article_count": 103,
   "source_count": 12,
   "tracked_sources": [
     {
@@ -314,7 +314,7 @@
     }
   ],
   "source_counts": {
-    "x": 85,
+    "x": 86,
     "nikkei": 4,
     "newspicks": 1,
     "yahoo": 4,
@@ -350,12 +350,31 @@
     }
   ],
   "category_counts": {
-    "laboratory": 96,
-    "group": 100,
+    "laboratory": 97,
+    "group": 101,
     "projects": 11,
-    "funding": 87
+    "funding": 88
   },
   "items": [
+    {
+      "id": "6c98a91a340a4d23ac74",
+      "title": "ただいま、YouTubeでライブ配信中です。 今週の特集は、NEDO(ネド)さんがちとせ研究所さんに約89億円の返還を請求した件です。会社側は、事実関係を確認中と公表されています。決めつけずに、発表された事実を整理しながら、公的資金を使う経営者の方が備えておけるこ",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-27T13:08:40Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5sRTFvUENzTjRYTWt5VlhoR2MzLVRLd0d1SlNrUFBRdXA4RnUzX0FCcUhxZ2VLXzIzV29wMmVqYl95RktuOGQ2OHdKNDFZMFREcG5qeDRFdVl5dU5MeXB2Yw?oc=5",
+      "first_seen": "2026-12-27T13:31:04Z",
+      "focus": [
+        "研究開発",
+        "公的資金"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "153417330c5227aaa40c",
       "title": "【2026バイオ総括#8】日本の「バイオものづくり」の現実|山形方人 - 【生命をひらく】合成生物学が動かすバイオ産業革命|NewsPicks https://t.co/wDHGAfD0Tz 2026年、「スパイバー」の私的整理、「ちとせ研究所」民事再生法適用の申し立てを振り返り。",
