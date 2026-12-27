@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:59:40Z",
-  "updated_at_jst": "2026/12/27 08:59 JST",
+  "updated_at": "2026-12-27T00:05:41Z",
+  "updated_at_jst": "2026/12/27 09:05 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 101,
+  "article_count": 102,
   "source_count": 12,
   "tracked_sources": [
     {
@@ -314,7 +314,7 @@
     }
   ],
   "source_counts": {
-    "x": 84,
+    "x": 85,
     "nikkei": 4,
     "newspicks": 1,
     "yahoo": 4,
@@ -350,12 +350,33 @@
     }
   ],
   "category_counts": {
-    "laboratory": 95,
-    "group": 99,
-    "projects": 10,
-    "funding": 86
+    "laboratory": 96,
+    "group": 100,
+    "projects": 11,
+    "funding": 87
   },
   "items": [
+    {
+      "id": "153417330c5227aaa40c",
+      "title": "【2026バイオ総括#8】日本の「バイオものづくり」の現実|山形方人 - 【生命をひらく】合成生物学が動かすバイオ産業革命|NewsPicks https://t.co/wDHGAfD0Tz 2026年、「スパイバー」の私的整理、「ちとせ研究所」民事再生法適用の申し立てを振り返り。",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-26T21:39:52Z",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1UajJ5cjlOSVpTWWZvZDFyRVVZNGVWcVpORlczZktJY2dDQ3VfWmJQMHBkSXVucEZGTEt0NEVlenplSVVlbmFFbU1CVFk0Z1hmcVFLTldwbTdURS1Rek53?oc=5",
+      "first_seen": "2026-12-27T00:05:41Z",
+      "focus": [
+        "バイオものづくり",
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory",
+        "projects"
+      ]
+    },
     {
       "id": "a4b3d67e0be2f6da13df",
       "title": "本日の【e-News ASNA】号外より https://t.co/R2lLCoO6tO (株)ちとせ研究所|神奈川県川崎市高津区 【業種】 バイオ関連研究 【倒産形態】 民事再生手続開始を申し立てられる 【負債総額】 69億3,900万円(7/3期末) https://t.co/tUDFIaYGJA #東京経済 #倒産速報 #大型倒産",
