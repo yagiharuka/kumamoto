@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T09:30:48Z",
-  "updated_at_jst": "2026/12/28 18:30 JST",
+  "updated_at": "2026-12-28T10:00:45Z",
+  "updated_at_jst": "2026/12/28 19:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 105,
@@ -350,10 +350,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 98,
+    "laboratory": 100,
     "group": 103,
-    "projects": 11,
-    "funding": 89
+    "projects": 13,
+    "funding": 91
   },
   "items": [
     {
@@ -362,12 +362,15 @@
       "source": "CHITOSE GROUP",
       "source_id": "chitose",
       "source_group": "公式発表",
-      "published_at": "2026-12-28T06:08:33Z",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5XT2JacXN1VVljRFRKZ3ZSa3VHbHliTXNJZ1QtTjk3eVU5Y2pOTFJBQzVKaWJTSml5VDdKdGdGOGx6bnhadnE4UFZkRi1ZWjQ?oc=5",
+      "published_at": "2026-12-28T02:51:43Z",
+      "url": "https://chitose-bio.com/jp/news/12652/",
       "first_seen": "2026-12-28T08:30:49Z",
       "focus": [],
       "category_ids": [
-        "group"
+        "funding",
+        "group",
+        "laboratory",
+        "projects"
       ]
     },
     {
@@ -1290,20 +1293,6 @@
       ]
     },
     {
-      "id": "af2f66d3f13f688d0afe",
-      "title": "一部報道について - CHITOSE BIO EVOLUTION official site",
-      "source": "CHITOSE GROUP",
-      "source_id": "chitose",
-      "source_group": "公式発表",
-      "published_at": "2026-12-21T03:22:59Z",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9xaGNaMzJLTXB0NkdMbk95c2F2bU84Q00wck4zaFRVMEVES0FMTTBiNk03djNfUjlSNzN3ZW1LREJWQjl1N01VaFkta3MycHc?oc=5",
-      "first_seen": "2026-12-21T05:00:46Z",
-      "focus": [],
-      "category_ids": [
-        "group"
-      ]
-    },
-    {
       "id": "d6ffbd32fa0a2e91f924",
       "title": "バイオ企業のちとせ研究所、NEDOが民事再生申し立て 委託事業で虚偽 https://t.co/qEMJIhdiBg",
       "source": "X",
@@ -1320,6 +1309,23 @@
         "funding",
         "group",
         "laboratory"
+      ]
+    },
+    {
+      "id": "af2f66d3f13f688d0afe",
+      "title": "一部報道について",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-12-21T02:39:20Z",
+      "url": "https://chitose-bio.com/jp/news/12637/",
+      "first_seen": "2026-12-21T05:00:46Z",
+      "focus": [],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory",
+        "projects"
       ]
     },
     {
