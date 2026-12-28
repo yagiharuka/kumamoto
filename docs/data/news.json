@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T02:30:46Z",
-  "updated_at_jst": "2026/12/28 11:30 JST",
+  "updated_at": "2026-12-28T03:00:47Z",
+  "updated_at_jst": "2026/12/28 12:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 104,
@@ -350,8 +350,8 @@
     }
   ],
   "category_counts": {
-    "laboratory": 97,
-    "group": 101,
+    "laboratory": 98,
+    "group": 102,
     "projects": 11,
     "funding": 89
   },
@@ -1417,7 +1417,9 @@
         "措置・再生手続"
       ],
       "category_ids": [
-        "funding"
+        "funding",
+        "group",
+        "laboratory"
       ]
     },
     {
@@ -2336,6 +2338,9 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
+    "all primary RSS queries failed for 事業・プロジェクト",
+    "ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
+    "CHITOSE (MATSURI OR algae OR bioeconomy) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
     "Chemical Daily https://chemicaldaily.com/archives/899144: HTTPError: HTTP Error 403: Forbidden"
   ]
 }
