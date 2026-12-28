@@ -447,6 +447,11 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(merged[0]["url"], link)
         self.assertEqual(merged[0]["published_at"], "2026-12-28T02:51:43Z")
         self.assertEqual(collect.merge_items(merged, [rss])[0], merged)
+        rss_with_suffix = {**rss, "title": rss["title"] + " - CHITOSE BIO EVOLUTION official site"}
+        merged, new = collect.merge_items([rss_with_suffix], [direct])
+        self.assertEqual(new, [])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["id"], rss["id"])
 
     def test_official_index_strict_links_and_independent_sources(self) -> None:
         link = "https://chitose-bio.com/jp/news/12652/"

@@ -606,6 +606,8 @@ def normalize_url(value: str) -> str:
 
 def title_fingerprint(source_id: str, title: str) -> str:
     normalized = normalize_text(title).lower()
+    if source_id == "chitose":
+        normalized = re.sub(r"\s*[-|–—]\s*chitose bio evolution official site$", "", normalized)
     normalized = re.sub(r"^【[^】]+】", "", normalized)
     normalized = re.sub(r"[\s\"'「」『』【】［］（）()、。・…：:！？!?／/\\\-—–]", "", normalized)
     return f"{source_id}:{normalized}"
