@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T08:07:14Z",
-  "updated_at_jst": "2026/12/28 17:07 JST",
+  "updated_at": "2026-12-28T08:30:49Z",
+  "updated_at_jst": "2026/12/28 17:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 104,
+  "article_count": 105,
   "source_count": 12,
   "tracked_sources": [
     {
@@ -314,6 +314,7 @@
     }
   ],
   "source_counts": {
+    "chitose": 2,
     "x": 86,
     "nikkei": 4,
     "newspicks": 1,
@@ -322,7 +323,6 @@
     "nikkeibio": 1,
     "tokyo": 1,
     "tdb": 1,
-    "chitose": 1,
     "tsr": 1,
     "livedoor": 2,
     "nedo": 1
@@ -351,11 +351,25 @@
   ],
   "category_counts": {
     "laboratory": 98,
-    "group": 102,
+    "group": 103,
     "projects": 11,
     "funding": 89
   },
   "items": [
+    {
+      "id": "5224a4794f35cfed1c0e",
+      "title": "一部報道について(続報、2026年12月28日時点)",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-12-28T06:08:33Z",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5XT2JacXN1VVljRFRKZ3ZSa3VHbHliTXNJZ1QtTjk3eVU5Y2pOTFJBQzVKaWJTSml5VDdKdGdGOGx6bnhadnE4UFZkRi1ZWjQ?oc=5",
+      "first_seen": "2026-12-28T08:30:49Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
     {
       "id": "6c98a91a340a4d23ac74",
       "title": "ただいま、YouTubeでライブ配信中です。 今週の特集は、NEDO(ネド)さんがちとせ研究所さんに約89億円の返還を請求した件です。会社側は、事実関係を確認中と公表されています。決めつけずに、発表された事実を整理しながら、公的資金を使う経営者の方が備えておけるこ",
