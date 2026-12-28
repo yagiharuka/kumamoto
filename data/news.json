@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T02:00:45Z",
-  "updated_at_jst": "2026/12/28 11:00 JST",
+  "updated_at": "2026-12-28T02:30:46Z",
+  "updated_at_jst": "2026/12/28 11:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 103,
+  "article_count": 104,
   "source_count": 12,
   "tracked_sources": [
     {
@@ -324,7 +324,7 @@
     "tdb": 1,
     "chitose": 1,
     "tsr": 1,
-    "livedoor": 1,
+    "livedoor": 2,
     "nedo": 1
   },
   "tracked_categories": [
@@ -353,7 +353,7 @@
     "laboratory": 97,
     "group": 101,
     "projects": 11,
-    "funding": 88
+    "funding": 89
   },
   "items": [
     {
@@ -1401,6 +1401,23 @@
         "funding",
         "group",
         "laboratory"
+      ]
+    },
+    {
+      "id": "65a63d10c9dd84c54029",
+      "title": "バイオ関連受託研究ほかの(株)ちとせ研究所(神奈川)債権者から民事再生法を申し立てられる (2026年12月21日掲載)",
+      "source": "ライブドアニュース",
+      "source_id": "livedoor",
+      "source_group": "ニュース配信",
+      "published_at": "2026-12-21T02:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4zaWU0MDlrOG5TMXVRWXl1OFdHM0Y0QXA2OVBla0k5ZTgxZTh3Xzd5b211OEU3aXVJb0p3Vk84Mmg3T1BTaUViMnh5QmRXelNWekZjekZwbHA4T0pOdkE?oc=5",
+      "first_seen": "2026-12-28T02:30:46Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding"
       ]
     },
     {
