@@ -51,6 +51,8 @@ GOOGLE_NEWS_RSS = "https://news.google.com/rss/search"
 RSS_RELAY = "https://kumamoto-news-trigger.haru620328.workers.dev/api/rss"
 NEDO_NEWS_INDEX = "https://www.nedo.go.jp/news/index.html"
 NIKKEI_ASIA_FEED = "https://asia.nikkei.com/rss/feed/nar"
+CHITOSE_INDEXES = ("https://chitose-bio.com/jp/", "https://chitose-bio.com/jp/news/")
+CHITOSE_OFFICIAL_QUERY = "site:chitose-bio.com/jp/news/ after:2026-12-18"
 # User-identified article URLs not yet discoverable from search indexes.
 KNOWN_CHEMICALDAILY_ARTICLES = ("https://chemicaldaily.com/archives/899144",)
 QUERY_LABEL = "ちとせ研究所・ちとせグループ（CHITOSE GROUP）"
@@ -92,6 +94,7 @@ CATEGORIES = (
         "ちとせグループ",
         "CHITOSE GROUPとグループ企業に関する報道",
         (
+            CHITOSE_OFFICIAL_QUERY,
             '"ちとせグループ" after:2026-12-18',
             '"CHITOSE GROUP" after:2026-12-18',
             'ちとせ バイオ 企業 after:2026-12-18',
@@ -903,6 +906,90 @@ class PublicArticleMetadataParser(HTMLParser):
             self.current_json_ld = None
 
 
+def chitose_article_url(value: str) -> bool:
+    parsed = urlsplit(value)
+    return (
+        parsed.scheme == "https"
+        and parsed.netloc == "chitose-bio.com"
+        and re.fullmatch(r"/jp/news/[0-9]+/?", parsed.path) is not None
+    )
+
+
+class ChitoseIndexParser(HTMLParser):
+    def __init__(self, base: str) -> None:
+        super().__init__()
+        self.base = base
+        self.links: set[str] = set()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "a":
+            link = urljoin(self.base, dict(attrs).get("href") or "")
+            if chitose_article_url(link):
+                self.links.add(normalize_url(link).rstrip("/") + "/")
+
+
+def fetch_chitose_html(url: str) -> bytes:
+    request = Request(url, headers={"Accept": "text/html", "User-Agent": USER_AGENT})
+    with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+        if normalize_url(response.geturl()).rstrip("/") != normalize_url(url).rstrip("/"):
+            raise CollectionError("CHITOSE page redirected away")
+        return _read_response(response)
+
+
+def parse_chitose_record(payload: bytes, link: str) -> dict[str, str]:
+    if not chitose_article_url(link):
+        raise CollectionError("unexpected CHITOSE article URL")
+    parser = PublicArticleMetadataParser()
+    parser.feed(payload.decode("utf-8"))
+    title = clean_title(parser.meta.get("og:title", ""), "CHITOSE BIO EVOLUTION official site")
+    date = parser.meta.get("article:published_time", "")
+    if not re.search(r"[T ]\d{2}:\d{2}.*(?:Z|[+-]\d{2}:?\d{2})$", date):
+        raise CollectionError("CHITOSE original publication time unavailable")
+    published = parse_iso_datetime(date)
+    if not title or not published:
+        raise CollectionError("CHITOSE article metadata unavailable")
+    return {
+        "title": title, "link": link, "guid": link,
+        "pub_date": format_datetime(published), "source": "CHITOSE GROUP",
+        "source_url": link, "description": html_visible_text(payload),
+    }
+
+
+def collect_chitose_candidates(now: datetime) -> tuple[list[dict[str, Any]], list[str]]:
+    links: set[str] = set()
+    warnings: list[str] = []
+    candidates: list[dict[str, Any]] = []
+    for url in CHITOSE_INDEXES:
+        try:
+            parser = ChitoseIndexParser(url)
+            parser.feed(fetch_chitose_html(url).decode("utf-8"))
+            if not parser.links:
+                raise CollectionError("no official article links found")
+            links.update(parser.links)
+        except (OSError, ValueError, CollectionError) as error:
+            warnings.append(f"CHITOSE index {url}: {type(error).__name__}: {error}")
+    # The official index is newest-first, but IDs are not publication dates.
+    # Check every listed article and rely on its own metadata for the cutoff.
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        futures = {executor.submit(fetch_chitose_html, link): link for link in sorted(links)}
+        for future in as_completed(futures):
+            link = futures[future]
+            try:
+                record = parse_chitose_record(future.result(), link)
+                published = parse_published_at(record["pub_date"])
+                if published is None or published > now:
+                    raise CollectionError("CHITOSE original publication time is invalid")
+                if published < COVERAGE_START:
+                    continue
+                for category in CATEGORIES:
+                    item = to_item(record, now, category.id)
+                    if item is not None:
+                        candidates.append(item)
+            except (OSError, ValueError, CollectionError) as error:
+                warnings.append(f"CHITOSE article {link}: {type(error).__name__}: {error}")
+    return candidates, warnings
+
+
 def chemicaldaily_article_url(value: str) -> bool:
     parsed = urlsplit(value)
     return (
@@ -1211,21 +1298,33 @@ def to_item(
     title = clean_title(record["title"], source_label)
     parsed_link = urlsplit(link)
 
-    if (
-        not source
-        or not title
-        or not is_article_title(title)
-        or not published
-        or parsed_link.scheme not in {"http", "https"}
-        or not parsed_link.netloc
-        or not is_category_report(category_id, title, record["description"])
+    reason = None
+    if not source:
+        reason = "publisher not allowlisted"
+    elif not title or not is_article_title(title):
+        reason = "not an article title"
+    elif not published:
+        reason = "missing publication time"
+    elif parsed_link.scheme not in {"http", "https"} or not parsed_link.netloc:
+        reason = "invalid URL"
+    elif not is_category_report(category_id, title, record["description"]) and not (
+        category_id == "group" and source[0] == "chitose" and (
+            chitose_article_url(link) or (
+                record.get("official_query") == "1"
+                and urlsplit(record.get("source_url", "")).hostname == "chitose-bio.com"
+                and parsed_link.hostname == "news.google.com"
+                and parsed_link.path.startswith("/rss/articles/")
+            )
+        )
     ):
+        reason = "category relevance"
+    elif not is_within_coverage_window(published, source[0], seen_at):
+        reason = "outside coverage window"
+    if reason:
+        print(f"Rejected [{category_id}] {source_label!r} {title!r}: {reason}")
         return None
 
     source_id, source_name, source_group = source
-    if not is_within_coverage_window(published, source_id, seen_at):
-        return None
-
     identity = record["guid"] or normalize_url(link)
     article_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:20]
     return {
@@ -1302,6 +1401,7 @@ def fetch_queries(
             _, result = fetch_query(query)
         except Exception as error:  # A partial feed outage should not erase history.
             warning = f"{query}: {type(error).__name__}: {error}"
+            print(f"RSS query failed: {warning}", file=sys.stderr)
             if "429" in str(error) or "503" in str(error):
                 retry_queries.append((query, warning))
                 delay = RSS_RATE_LIMIT_PAUSE_SECONDS
@@ -1309,7 +1409,10 @@ def fetch_queries(
                 warnings.append(warning)
         else:
             success_count += 1
+            if query == CHITOSE_OFFICIAL_QUERY:
+                result = [{**record, "official_query": "1"} for record in result]
             records.extend(result)
+            log_query_result(query, result)
         # Include the end of each batch so category boundaries are paced too.
         time.sleep(delay)
     # Retry several missed searches, not just the first one. Keep recovery
@@ -1325,10 +1428,19 @@ def fetch_queries(
             warnings.append(f"{warning}; retry: {type(error).__name__}: {error}")
         else:
             success_count += 1
+            if query == CHITOSE_OFFICIAL_QUERY:
+                result = [{**record, "official_query": "1"} for record in result]
             records.extend(result)
+            log_query_result(query, result)
             print(f"Google News RSS query recovered after cooldown: {query}", file=sys.stderr)
         time.sleep(RSS_QUERY_PAUSE_SECONDS)
     return records, warnings, success_count
+
+
+def log_query_result(query: str, records: list[dict[str, str]]) -> None:
+    print(f"RSS query OK: {query}: {len(records)} records")
+    for record in records:
+        print(f"  RSS item: {record.get('source', '')!r} {record.get('title', '')!r}")
 
 
 def collect_category(
@@ -1357,7 +1469,8 @@ def collect_candidates(now: datetime) -> tuple[list[dict[str, Any]], list[str]]:
     candidates: list[dict[str, Any]] = []
     warnings: list[str] = []
     successful_categories = 0
-    for category in CATEGORIES:
+    # Prioritize official coverage before broader searches consume RSS capacity.
+    for category in sorted(CATEGORIES, key=lambda category: category.id != "group"):
         try:
             category_candidates, category_warnings = collect_category(category, now)
         except CollectionError as error:
@@ -1384,6 +1497,15 @@ def collect_candidates(now: datetime) -> tuple[list[dict[str, Any]], list[str]]:
                 if item is not None:
                     candidates.append(item)
     direct_successes = 0
+    try:
+        official_candidates, official_warnings = collect_chitose_candidates(now)
+    except Exception as error:
+        warnings.append(f"CHITOSE direct: {type(error).__name__}: {error}")
+    else:
+        if sum(w.startswith("CHITOSE index ") for w in official_warnings) < len(CHITOSE_INDEXES):
+            direct_successes += 1
+        candidates.extend(official_candidates)
+        warnings.extend(official_warnings)
     try:
         nedo_candidates, nedo_warnings = collect_nedo_candidates(now)
     except Exception as error:
@@ -1537,6 +1659,9 @@ def merge_items(
         if existing_index is not None:
             previous = merged[existing_index]
             refreshed = {**previous, **candidate}
+            if candidate["source_id"] == "chitose" and chitose_article_url(previous["url"]) and not chitose_article_url(candidate["url"]):
+                refreshed["url"] = previous["url"]
+                refreshed["published_at"] = previous["published_at"]
             refreshed["id"] = previous["id"]
             refreshed["first_seen"] = previous["first_seen"]
             refreshed["category_ids"] = sorted(
@@ -1662,6 +1787,10 @@ def main() -> int:
             f"Collected {len(candidates)} candidates; "
             f"{len(new_items)} new; {len(merged)} total."
         )
+        for item in new_items:
+            print(f"New article {item['id']} {item['title']!r}: "
+                  f"published={item['published_at']} first_seen={item['first_seen']}")
+        print(f"Snapshot written: updated_at={snapshot['updated_at']} completed_at={iso_utc(datetime.now(timezone.utc))}")
         for warning in warnings:
             print(f"warning: {warning}", file=sys.stderr)
         return 0
@@ -1688,3 +1817,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

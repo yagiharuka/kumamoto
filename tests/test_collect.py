@@ -413,6 +413,7 @@ class CollectionTests(unittest.TestCase):
             ) as mocked_fetch,
             patch("collect.collect_nedo_candidates", return_value=([], [])),
             patch("collect.collect_nikkei_asia_candidates", return_value=([], [])),
+            patch("collect.collect_chitose_candidates", return_value=([], [])),
         ):
             candidates, warnings = collect.collect_candidates(now)
 
@@ -429,6 +430,50 @@ class CollectionTests(unittest.TestCase):
             )
         self.assertEqual(warnings, [])
         self.assertEqual({item["category_ids"][0] for item in candidates}, {"laboratory", "group"})
+
+    def test_official_direct_metadata_and_existing_rss_identity(self) -> None:
+        link = "https://chitose-bio.com/jp/news/12652/"
+        page = '''<meta property="og:title" content="一部報道について（続報） - CHITOSE BIO EVOLUTION official site">
+        <meta property="article:published_time" content="2026-12-28T02:51:43+00:00">
+        <p>株式会社ちとせ研究所</p>'''.encode()
+        now = datetime(2026, 12, 28, 9, tzinfo=timezone.utc)
+        direct = collect.to_item(collect.parse_chitose_record(page, link), now, "group")
+        rss = {**direct, "id": "existing", "url": "https://news.google.com/rss/articles/example", "published_at": "2026-12-28T06:08:33Z", "first_seen": "2026-12-28T08:30:49Z"}
+        merged, new = collect.merge_items([rss], [direct, rss])
+        self.assertEqual(new, [])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["id"], "existing")
+        self.assertEqual(merged[0]["first_seen"], rss["first_seen"])
+        self.assertEqual(merged[0]["url"], link)
+        self.assertEqual(merged[0]["published_at"], "2026-12-28T02:51:43Z")
+        self.assertEqual(collect.merge_items(merged, [rss])[0], merged)
+
+    def test_official_index_strict_links_and_independent_sources(self) -> None:
+        link = "https://chitose-bio.com/jp/news/12652/"
+        index = f'<a href="{link}"></a><a href="https://evil.example/jp/news/1/"></a><a href="/jp/news/"></a>'.encode()
+        article = b'<meta property="og:title" content="Announcement"><meta property="article:published_time" content="2026-12-28T02:51:43Z">'
+        now = datetime(2026, 12, 28, 9, tzinfo=timezone.utc)
+        def fetch(url):
+            if url == collect.CHITOSE_INDEXES[0]:
+                raise TimeoutError("homepage unavailable")
+            return index if url == collect.CHITOSE_INDEXES[1] else article
+        with patch("collect.fetch_chitose_html", side_effect=fetch) as mocked:
+            items, warnings = collect.collect_chitose_candidates(now)
+        self.assertEqual([item["url"] for item in items], [link])
+        self.assertEqual(len(warnings), 1)
+        self.assertEqual(mocked.call_count, 3)
+
+    def test_official_query_without_company_name(self) -> None:
+        now = datetime(2026, 12, 28, 9, tzinfo=timezone.utc)
+        record = {"title": "一部報道について（続報）", "link": "https://news.google.com/rss/articles/example", "guid": "example", "pub_date": "Mon, 28 Dec 2026 06:08:33 GMT", "source": "CHITOSE GROUP", "source_url": "https://chitose-bio.com", "description": "", "official_query": "1"}
+        self.assertIsNotNone(collect.to_item(record, now, "group"))
+        self.assertIsNone(collect.to_item({**record, "official_query": "0"}, now, "group"))
+        self.assertIsNone(collect.to_item({**record, "source_url": "https://example.com"}, now, "group"))
+
+    def test_official_missing_original_time(self) -> None:
+        page = b'<meta property="og:title" content="Announcement">'
+        with self.assertRaises(collect.CollectionError):
+            collect.parse_chitose_record(page, "https://chitose-bio.com/jp/news/12652/")
 
     def test_chemicaldaily_direct_metadata_uses_original_publication_time(self) -> None:
         link = "https://chemicaldaily.com/archives/899144"
@@ -686,3 +731,4 @@ class StorageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

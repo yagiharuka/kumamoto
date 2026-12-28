@@ -73,6 +73,9 @@ class CollectionFailureTests(unittest.TestCase):
         known = patch("collect.collect_known_chemicaldaily_candidates", return_value=([], []))
         known.start()
         self.addCleanup(known.stop)
+        official = patch("collect.collect_chitose_candidates", return_value=([], []))
+        self.official = official.start()
+        self.addCleanup(official.stop)
 
     def test_queries_are_paced_and_rate_limit_slows_next_request(self) -> None:
         with patch("collect.fetch_query", side_effect=[
@@ -190,6 +193,7 @@ class CollectionFailureTests(unittest.TestCase):
 
     def test_total_failure_keeps_every_category_and_query_cause(self) -> None:
         self.nikkei.side_effect = TimeoutError("Nikkei unavailable")
+        self.official.side_effect = TimeoutError("CHITOSE unavailable")
         error = collect.CollectionError("RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests")
         with patch("collect.fetch_query", side_effect=error), patch(
             "collect.collect_nedo_candidates", side_effect=TimeoutError("NEDO unavailable")
@@ -270,6 +274,7 @@ class CollectionFailureTests(unittest.TestCase):
 
     def test_main_preserves_both_snapshots_and_reports_failure(self) -> None:
         self.nikkei.side_effect = TimeoutError("Nikkei unavailable")
+        self.official.side_effect = TimeoutError("CHITOSE unavailable")
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             archive = root / "data" / "news.json"
@@ -305,7 +310,7 @@ class CollectionFailureTests(unittest.TestCase):
                 len(failure_result["warnings"]),
                 len(collect.CATEGORIES)
                 + sum(len(category.broad_queries) for category in collect.CATEGORIES)
-                + 2,
+                + 3,
             )
             self.assertIn("HTTP Error 503", stderr.getvalue())
             for query in collect.CATEGORIES[0].broad_queries:
@@ -314,3 +319,4 @@ class CollectionFailureTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
