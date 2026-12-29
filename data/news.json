@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T18:30:48Z",
-  "updated_at_jst": "2026/12/30 03:30 JST",
+  "updated_at": "2026-12-29T18:50:52Z",
+  "updated_at_jst": "2026/12/30 03:50 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 106,
+  "article_count": 107,
   "source_count": 12,
   "tracked_sources": [
     {
@@ -315,7 +315,7 @@
   ],
   "source_counts": {
     "chitose": 2,
-    "x": 87,
+    "x": 88,
     "nikkei": 4,
     "newspicks": 1,
     "yahoo": 4,
@@ -350,10 +350,10 @@
     }
   ],
   "category_counts": {
-    "laboratory": 101,
-    "group": 104,
-    "projects": 13,
-    "funding": 91
+    "laboratory": 102,
+    "group": 105,
+    "projects": 14,
+    "funding": 92
   },
   "items": [
     {
@@ -430,6 +430,27 @@
         "funding",
         "group",
         "laboratory"
+      ]
+    },
+    {
+      "id": "b2fbd9f507ee8bc1e3ec",
+      "title": "【倒産情報】(株)ちとせ研究所(その他の事業サービス業、神奈川県、民事再生)微生物や微細藻類の研究開発業者。NEDOの委託事業で、未完了の工事を完了と偽った報告や費用請求が発覚し、約89億円の返還を求められたが、返還計画を示せず、今回の措置に至った。#与信",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-25T02:31:28Z",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JTlJCYlBpQlhVV2hiRTBJdlNFNEhleFJqb09taU5nSkdlVkEwOHNJVHE2UVV0d1pKYV9BWm03XzZlYlg4N0U0OTB3T2QyVWFyQXhhanFJVVFmUQ?oc=5",
+      "first_seen": "2026-12-29T18:50:52Z",
+      "focus": [
+        "藻類・MATSURI",
+        "研究開発",
+        "公的資金"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory",
+        "projects"
       ]
     },
     {
@@ -1853,6 +1874,25 @@
       ]
     },
     {
+      "id": "1a99cdd8309b0ae52acd",
+      "title": "これはすごいわ 200人くらい従業員いたよな気が... NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/6tVbZqXVrB",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T07:15:48Z",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TaUpxLXlnVkdhaDJTR1doR0pfbWQxME9SSDRhS0V2S3VHbU5sYk5oOUNzdGhiSkJpeTdfeVFrTzhNYkh4NGd4ZjhfcEVhd2dsbUtJaVZxVExLZmtuNmFOeHhTc1BERFF1NUhoTjZnRUQ?oc=5",
+      "first_seen": "2026-12-20T16:00:46Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "d950faf7120e4ca66e8f",
       "title": "補助金不正受給のちとせ研究所、 代表が「釘宮理恵」さんなのがすごい... ※当然ですが声優さんとは別人 https://t.co/08rfbTjPYy",
       "source": "X",
@@ -2228,25 +2268,6 @@
       "published_at": "2026-12-19T09:03:22Z",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE40YTRPSktIY1pnU1J3Q0VVWmwxRDZYU3oxZHF5c0k1Zk50d184NnZQRXlwMDJ6UzZLVGhaT1BkU05MSGsyTnVZeVVwRTdvaTRFLUxSTkNBbC02dS10?oc=5",
       "first_seen": "2026-12-19T17:38:16Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
-      "id": "1a99cdd8309b0ae52acd",
-      "title": "これはすごいわ 200人くらい従業員いたよな気が... NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/6tVbZqXVrB",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-19T08:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TaUpxLXlnVkdhaDJTR1doR0pfbWQxME9SSDRhS0V2S3VHbU5sYk5oOUNzdGhiSkJpeTdfeVFrTzhNYkh4NGd4ZjhfcEVhd2dsbUtJaVZxVExLZmtuNmFOeHhTc1BERFF1NUhoTjZnRUQ?oc=5",
-      "first_seen": "2026-12-20T16:00:46Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
