@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T10:58:22Z",
-  "updated_at_jst": "2026/12/29 19:58 JST",
+  "updated_at": "2026-12-29T11:01:19Z",
+  "updated_at_jst": "2026/12/29 20:01 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 105,
@@ -380,7 +380,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-27T13:08:40Z",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5uVVF3UW5fZ2dEVWhDTEpnZWxQX0F6OWx0dFlTSkVFbHU1elFwbWJ4UjJDUjVZXzRBSWFKRkNDS3RHelcxSy1pSS1YTEMzS1RvRnBndWZOTUJZRkJFcUZ5eENUQzVZWnpMTXpR?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5sRTFvUENzTjRYTWt5VlhoR2MzLVRLd0d1SlNrUFBRdXA4RnUzX0FCcUhxZ2VLXzIzV29wMmVqYl95RktuOGQ2OHdKNDFZMFREcG5qeDRFdVl5dU5MeXB2Yw?oc=5",
       "first_seen": "2026-12-27T13:31:04Z",
       "focus": [
         "研究開発",
@@ -1075,7 +1075,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-21T09:00:02Z",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9iYWZXVnhlRmN2eC1wWmtBelJTdVNVamRFSkxwb0VLV09ydW04Y01HTE41THY2Z2U0UHktWUp2UkxFaTJVemhkVkZCSTVMTHItNUVfM0lZMTE5ZkxrdHQ2Q3V1SFYyYngtbmdHTDFSZFBoTlB1SUE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5FLUQ1VG5KYmNjS3dkMEpQQXIwbHhhZE5LZ1pMb19XaWpZbmRTdlFwdzNwYkpyWWpjQ2pMNzdUcmFEdmY1M29tRlZhaU5KTk5ET25CSVYwaFpDVlNWMHh1R25oMDc?oc=5",
       "first_seen": "2026-12-21T10:01:07Z",
       "focus": [
         "研究開発",
@@ -1282,6 +1282,25 @@
       "published_at": "2026-12-21T03:48:03Z",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAyTWllOUVUSVVpTWl6NjUxcUcyZXN5b2owTlE3STRLRkxkRGRON3dELVZ6RTIzR2plQUpjaHhET0tuUmlsYlZheC16R0J3WGVvTDBlSjZ3c3pLZzg?oc=5",
       "first_seen": "2026-12-21T10:30:48Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "d6ffbd32fa0a2e91f924",
+      "title": "バイオ企業のちとせ研究所、NEDOが民事再生申し立て 委託事業で虚偽 https://t.co/qEMJIhdiBg",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T03:20:21Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HdTFmQ21BZ0hLVGVNVEk2elBtUEpTbnduOE1wZnBtY0FwVmtaZmJVM1dxLVFhaWstMHhidFZsU1hBUG5sektJYTUyZjlqZDRybzRUdmFjYUZqUEtMOV81LWM2ajBZMWs?oc=5",
+      "first_seen": "2026-12-21T04:30:47Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -1795,25 +1814,6 @@
       ],
       "category_ids": [
         "group"
-      ]
-    },
-    {
-      "id": "d6ffbd32fa0a2e91f924",
-      "title": "バイオ企業のちとせ研究所、NEDOが民事再生申し立て 委託事業で虚偽 https://t.co/qEMJIhdiBg",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-20T08:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9vX09aZUwwc2VxNnYyclAyUzdReXBYSWpwaHVIM1NUbnFrSExnYUdxellEd1ctM2FUaHdXYnpEV0kwT25vbWRNRHpmZTBHeElFaVY0Y0Y1bkRfb0NTdTVMUk10RWlRMVZyTUNGb2Fqd21WN2c3RldwZw?oc=5",
-      "first_seen": "2026-12-21T04:30:47Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
       ]
     },
     {
