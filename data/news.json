@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T13:01:02Z",
-  "updated_at_jst": "2026/12/29 22:01 JST",
+  "updated_at": "2026-12-29T13:30:50Z",
+  "updated_at_jst": "2026/12/29 22:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 105,
@@ -1299,7 +1299,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-21T03:20:21Z",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9vX09aZUwwc2VxNnYyclAyUzdReXBYSWpwaHVIM1NUbnFrSExnYUdxellEd1ctM2FUaHdXYnpEV0kwT25vbWRNRHpmZTBHeElFaVY0Y0Y1bkRfb0NTdTVMUk10RWlRMVZyTUNGb2Fqd21WN2c3RldwZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HdTFmQ21BZ0hLVGVNVEk2elBtUEpTbnduOE1wZnBtY0FwVmtaZmJVM1dxLVFhaWstMHhidFZsU1hBUG5sektJYTUyZjlqZDRybzRUdmFjYUZqUEtMOV81LWM2ajBZMWs?oc=5",
       "first_seen": "2026-12-21T04:30:47Z",
       "focus": [
         "研究開発",
@@ -1836,25 +1836,6 @@
       ]
     },
     {
-      "id": "1a99cdd8309b0ae52acd",
-      "title": "これはすごいわ 200人くらい従業員いたよな気が... NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/6tVbZqXVrB",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-20T07:15:48Z",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TaUpxLXlnVkdhaDJTR1doR0pfbWQxME9SSDRhS0V2S3VHbU5sYk5oOUNzdGhiSkJpeTdfeVFrTzhNYkh4NGd4ZjhfcEVhd2dsbUtJaVZxVExLZmtuNmFOeHhTc1BERFF1NUhoTjZnRUQ?oc=5",
-      "first_seen": "2026-12-20T16:00:46Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
       "id": "d950faf7120e4ca66e8f",
       "title": "補助金不正受給のちとせ研究所、 代表が「釘宮理恵」さんなのがすごい... ※当然ですが声優さんとは別人 https://t.co/08rfbTjPYy",
       "source": "X",
@@ -2230,6 +2211,25 @@
       "published_at": "2026-12-19T09:03:22Z",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE40YTRPSktIY1pnU1J3Q0VVWmwxRDZYU3oxZHF5c0k1Zk50d184NnZQRXlwMDJ6UzZLVGhaT1BkU05MSGsyTnVZeVVwRTdvaTRFLUxSTkNBbC02dS10?oc=5",
       "first_seen": "2026-12-19T17:38:16Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "1a99cdd8309b0ae52acd",
+      "title": "これはすごいわ 200人くらい従業員いたよな気が... NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/6tVbZqXVrB",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TaUpxLXlnVkdhaDJTR1doR0pfbWQxME9SSDRhS0V2S3VHbU5sYk5oOUNzdGhiSkJpeTdfeVFrTzhNYkh4NGd4ZjhfcEVhd2dsbUtJaVZxVExLZmtuNmFOeHhTc1BERFF1NUhoTjZnRUQ?oc=5",
+      "first_seen": "2026-12-20T16:00:46Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
