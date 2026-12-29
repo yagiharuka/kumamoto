@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T14:30:49Z",
-  "updated_at_jst": "2026/12/29 23:30 JST",
+  "updated_at": "2026-12-29T15:00:50Z",
+  "updated_at_jst": "2026/12/30 00:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 105,
+  "article_count": 106,
   "source_count": 12,
   "tracked_sources": [
     {
@@ -315,7 +315,7 @@
   ],
   "source_counts": {
     "chitose": 2,
-    "x": 86,
+    "x": 87,
     "nikkei": 4,
     "newspicks": 1,
     "yahoo": 4,
@@ -350,8 +350,8 @@
     }
   ],
   "category_counts": {
-    "laboratory": 100,
-    "group": 103,
+    "laboratory": 101,
+    "group": 104,
     "projects": 13,
     "funding": 91
   },
@@ -1293,25 +1293,6 @@
       ]
     },
     {
-      "id": "d6ffbd32fa0a2e91f924",
-      "title": "バイオ企業のちとせ研究所、NEDOが民事再生申し立て 委託事業で虚偽 https://t.co/qEMJIhdiBg",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-21T03:20:21Z",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9vX09aZUwwc2VxNnYyclAyUzdReXBYSWpwaHVIM1NUbnFrSExnYUdxellEd1ctM2FUaHdXYnpEV0kwT25vbWRNRHpmZTBHeElFaVY0Y0Y1bkRfb0NTdTVMUk10RWlRMVZyTUNGb2Fqd21WN2c3RldwZw?oc=5",
-      "first_seen": "2026-12-21T04:30:47Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
       "id": "af2f66d3f13f688d0afe",
       "title": "一部報道について",
       "source": "CHITOSE GROUP",
@@ -1814,6 +1795,42 @@
       ],
       "category_ids": [
         "group"
+      ]
+    },
+    {
+      "id": "d6ffbd32fa0a2e91f924",
+      "title": "バイオ企業のちとせ研究所、NEDOが民事再生申し立て 委託事業で虚偽 https://t.co/qEMJIhdiBg",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9vX09aZUwwc2VxNnYyclAyUzdReXBYSWpwaHVIM1NUbnFrSExnYUdxellEd1ctM2FUaHdXYnpEV0kwT25vbWRNRHpmZTBHeElFaVY0Y0Y1bkRfb0NTdTVMUk10RWlRMVZyTUNGb2Fqd21WN2c3RldwZw?oc=5",
+      "first_seen": "2026-12-21T04:30:47Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "f89265c52234a7aff4ad",
+      "title": "バイオでものづくりなんて無理にきまっとろーがみたいな論調を後出しする人とはあんまり付き合いたくないなと思った ちとせ研究所に残念なニュース https://t.co/OivhtObBUo",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE00WDNSTU1RbmQ5dUFrZUJ0em5mYjI1bTlRV2lyR0tFZFgzMDMwdzZUNGhhbWtZRjBzS0ZXMEYxSFR1SGVOZl9ZM3JSMUs2YVpZUlU4c2FMVV9zZWs?oc=5",
+      "first_seen": "2026-12-29T15:00:50Z",
+      "focus": [
+        "研究開発"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
       ]
     },
     {
