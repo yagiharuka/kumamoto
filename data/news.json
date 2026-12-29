@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T00:30:45Z",
-  "updated_at_jst": "2026/12/29 09:30 JST",
+  "updated_at": "2026-12-29T01:00:49Z",
+  "updated_at_jst": "2026/12/29 10:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 105,
@@ -594,7 +594,7 @@
       "source_id": "yahoo",
       "source_group": "ニュース配信",
       "published_at": "2026-12-22T04:30:02Z",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB3VVc0c2JfbmVDRWNpZFB1VzdjbzR1WHdiLTJJa1pwTS1JWFFrb2dESHFiajcwZzQtcm5iVF9SWmxKM0NvbEZRS0hPZHBId2dtLXItVjJDTzEzdmludER6LV9GVDZMNmhtQV9LVXFTV0xrOHFmRWVaWWdUNUVhT3c?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxObDdxbjhqWnJZX1ZnUThqLWM4cnBlblNzQ0V4V2ZwaW1BWm5xWnZYWWQ1dmFPQTl0YUdpcl8wOHJLbGRkN2p0UEdsbWJHSkR0TXVLSC11QW1qbjN2aWtpbzc3bGhfOTVhelZCQmpYMlNDMHJ1MTBMMklhanBkdXFCeDFHd1V4R3lj?oc=5",
       "first_seen": "2026-12-22T05:00:48Z",
       "focus": [
         "研究開発",
@@ -1075,7 +1075,7 @@
       "source_id": "x",
       "source_group": "SNS",
       "published_at": "2026-12-21T09:00:02Z",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5FLUQ1VG5KYmNjS3dkMEpQQXIwbHhhZE5LZ1pMb19XaWpZbmRTdlFwdzNwYkpyWWpjQ2pMNzdUcmFEdmY1M29tRlZhaU5KTk5ET25CSVYwaFpDVlNWMHh1R25oMDc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9iYWZXVnhlRmN2eC1wWmtBelJTdVNVamRFSkxwb0VLV09ydW04Y01HTE41THY2Z2U0UHktWUp2UkxFaTJVemhkVkZCSTVMTHItNUVfM0lZMTE5ZkxrdHQ2Q3V1SFYyYngtbmdHTDFSZFBoTlB1SUE?oc=5",
       "first_seen": "2026-12-21T10:01:07Z",
       "focus": [
         "研究開発",
@@ -2032,25 +2032,6 @@
       ]
     },
     {
-      "id": "cdf29e73164a243d691b",
-      "title": "NEDOが民事再生法の申し立てをした、ちとせ研究所って知らなくてNEDOの傘下なの?とわからなかったが、藤田朋宏 氏の率いる有望なベンチャー企業だったそう。 魚拓取ろうと思った経営陣のページはすでに魚拓が取られてた 代表の座右の銘は「迷った時はめんどくさい方を",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-19T23:35:45Z",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1tSXZIQ1BxeGJ0SzFhWnlCZHdTN3VSQUpqc0FoSkd0bEFUSVAydFdMMWRHOVZBYnBub09VN0oxVjNKZ25sNGdKbUd5eXBvZHhxQlUyQzBHYjN2US1TbXc?oc=5",
-      "first_seen": "2026-12-20T15:30:45Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
       "id": "6aa70f980fc90453d5a7",
       "title": "【神奈川】NEDOがちとせ研究所の民事再生を申し立て、委託費約89億円を返還請求 580億円規模のバイオ事業に採択、グループで73億円調達 https://t.co/Fp0uG8NXai",
       "source": "X",
@@ -2260,6 +2241,25 @@
       ]
     },
     {
+      "id": "cdf29e73164a243d691b",
+      "title": "NEDOが民事再生法の申し立てをした、ちとせ研究所って知らなくてNEDOの傘下なの?とわからなかったが、藤田朋宏 氏の率いる有望なベンチャー企業だったそう。 魚拓取ろうと思った経営陣のページはすでに魚拓が取られてた 代表の座右の銘は「迷った時はめんどくさい方を",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5iel92clhaZG1LaEtSVGs4OGhaN00xSFZPUkRpT3lFTGoxQ2dUWW14Sk9aYjlicTdwcTROU0VxRW1YVXFCU2wtbXk0WWZHeGtXRFhUR0xPX21PR0I0dXdHYlY0YW51MC1ERFNfYUFYbw?oc=5",
+      "first_seen": "2026-12-20T15:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "d03ceababbc9cf8d5f71",
       "title": "@sakura_is ちとせ研究所、2025年3月期単体で赤字約6.7億&債務超過約3.2億(総資産約66.2億)。 そこにNEDOから約89億の返還請求&怒りの民事再生申立てってかなり厳しいのでは?",
       "source": "X",
@@ -2358,7 +2358,6 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
-    "\"ちとせ研究所\" (不正受給 OR 補助金 OR 交付取消 OR 返還) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed); retry: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
     "Chemical Daily https://chemicaldaily.com/archives/899144: HTTPError: HTTP Error 403: Forbidden"
   ]
 }
