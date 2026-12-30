@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T17:59:33Z",
-  "updated_at_jst": "2026/12/31 02:59 JST",
+  "updated_at": "2026-12-30T18:04:47Z",
+  "updated_at_jst": "2026/12/31 03:04 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 109,
@@ -988,6 +988,25 @@
       ]
     },
     {
+      "id": "7e08d34d2f3515b54b77",
+      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て:日本経済新聞 https://t.co/0IOWsPneyS",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T20:38:59Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11akhyR1dNcklXaWVWT2VfTWNPM0ptTGotU25KazVIX3dNeV83cDBZSTNUTkNJTVFnaEl6VHl0cGxuZjAyVWVhWEhTb20tTHpmNUhjRS05U01EX1hjY0xvNA?oc=5",
+      "first_seen": "2026-12-22T05:00:48Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "2dc770bc59d67cdd957f",
       "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て - 日本経済新聞 https://t.co/6vtMpB30NI",
       "source": "X",
@@ -1211,25 +1230,6 @@
       "focus": [
         "研究開発",
         "公的資金",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
-      "id": "7e08d34d2f3515b54b77",
-      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て:日本経済新聞 https://t.co/0IOWsPneyS",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-21T08:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11akhyR1dNcklXaWVWT2VfTWNPM0ptTGotU25KazVIX3dNeV83cDBZSTNUTkNJTVFnaEl6VHl0cGxuZjAyVWVhWEhTb20tTHpmNUhjRS05U01EX1hjY0xvNA?oc=5",
-      "first_seen": "2026-12-22T05:00:48Z",
-      "focus": [
-        "研究開発",
         "措置・再生手続"
       ],
       "category_ids": [
@@ -1758,6 +1758,25 @@
       ]
     },
     {
+      "id": "13fb6a1056b5fc904a1b",
+      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) https://t.co/rWN844c5wv",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T16:50:48Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5sOVVsYlhjdUg5eUIxWlhjSFpVQ1ZGSmlRYjlGYzZtZ2FEZG95ZEpZQXMzYUp2UmpLakM0ZTZqcXBNV3VxN1ZaSmdWd2dGd0NneWtEdTlZbENSYmJXazJTQk1rTjFSUms?oc=5",
+      "first_seen": "2026-12-21T01:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "749504f7d5b86086335e",
       "title": "微細藻類の研究が問題なのではなくて、ちとせ研究所が不正してたってことですよね。 NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/0SubG8Ovpe",
       "source": "X",
@@ -1862,25 +1881,6 @@
         "研究開発"
       ],
       "category_ids": [
-        "group",
-        "laboratory"
-      ]
-    },
-    {
-      "id": "13fb6a1056b5fc904a1b",
-      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) https://t.co/rWN844c5wv",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-20T08:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5sOVVsYlhjdUg5eUIxWlhjSFpVQ1ZGSmlRYjlGYzZtZ2FEZG95ZEpZQXMzYUp2UmpLakM0ZTZqcXBNV3VxN1ZaSmdWd2dGd0NneWtEdTlZbENSYmJXazJTQk1rTjFSUms?oc=5",
-      "first_seen": "2026-12-21T01:30:45Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
         "group",
         "laboratory"
       ]
@@ -2073,26 +2073,6 @@
       "focus": [
         "研究開発",
         "資金調達",
-        "公的資金"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
-      "id": "6aa70f980fc90453d5a7",
-      "title": "【神奈川】NEDOがちとせ研究所の民事再生を申し立て、委託費約89億円を返還請求 580億円規模のバイオ事業に採択、グループで73億円調達 https://t.co/Fp0uG8NXai",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-19T23:10:20Z",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1oV1dFd3ZUb0RwcW03ZzJ5OUN0Y2RuazI2X3hBOWFUOTRIZVdrSlhPUDlYZ1g0elJzTXpHWUw0WkxUQU15al84QjRVWjFBVW9KX1N2ZDJYYWZYMFE?oc=5",
-      "first_seen": "2026-12-20T01:24:29Z",
-      "focus": [
-        "研究開発",
-        "連携・採択",
         "公的資金"
       ],
       "category_ids": [
@@ -2302,6 +2282,26 @@
       "focus": [
         "研究開発",
         "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "6aa70f980fc90453d5a7",
+      "title": "【神奈川】NEDOがちとせ研究所の民事再生を申し立て、委託費約89億円を返還請求 580億円規模のバイオ事業に採択、グループで73億円調達 https://t.co/Fp0uG8NXai",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-19T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1oV1dFd3ZUb0RwcW03ZzJ5OUN0Y2RuazI2X3hBOWFUOTRIZVdrSlhPUDlYZ1g0elJzTXpHWUw0WkxUQU15al84QjRVWjFBVW9KX1N2ZDJYYWZYMFE?oc=5",
+      "first_seen": "2026-12-20T01:24:29Z",
+      "focus": [
+        "研究開発",
+        "連携・採択",
+        "公的資金"
       ],
       "category_ids": [
         "funding",
