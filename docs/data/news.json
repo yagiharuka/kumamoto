@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T08:01:08Z",
-  "updated_at_jst": "2026/12/30 17:01 JST",
+  "updated_at": "2026-12-30T08:30:50Z",
+  "updated_at_jst": "2026/12/30 17:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 109,
@@ -640,6 +640,25 @@
       ]
     },
     {
+      "id": "ec6c828cdc70c2cf88db",
+      "title": "ちとせ研究所、「藻の燃料」用途開拓進まず NEDOが民事再生申し立て",
+      "source": "日本経済新聞",
+      "source_id": "nikkei",
+      "source_group": "全国紙",
+      "published_at": "2026-12-22T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5QUHBYVUdkeHIzSFlkSHctNUViTGhSSjZtU2FCRkpWRm01bnB6Y2JBaWdMSVZBS3dqaWRsQ0NVWEZXUFlqQ0ZGeDRTeTZUeV9yakxYV3c2LVhsOURGaHc2ZUt3b0E0NlA3MGJpag?oc=5",
+      "first_seen": "2026-12-21T17:30:52Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "6f1d12bbfc3986790671",
       "title": "NEDO「虚偽報告」で約89億円の返還請求。ちとせ研究所に民事再生の申し立て。GI基金等への影響は",
       "source": "Yahoo!ニュース",
@@ -1015,25 +1034,6 @@
       "published_at": "2026-12-21T17:00:42Z",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5pbWMzWXFIY1pkck1GWE1RckV4bER3V1NzNER5dFQySHVPZUkwQWR3Y1lCdXBHc1RERGI5NDBaUXdQSU9fd2kzZFFJWmJDMDZWdC1WVzdONnlBR0EwQjFCQnNoMA?oc=5",
       "first_seen": "2026-12-21T18:00:45Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
-      "id": "ec6c828cdc70c2cf88db",
-      "title": "ちとせ研究所、「藻の燃料」用途開拓進まず NEDOが民事再生申し立て",
-      "source": "日本経済新聞",
-      "source_id": "nikkei",
-      "source_group": "全国紙",
-      "published_at": "2026-12-21T17:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5QUHBYVUdkeHIzSFlkSHctNUViTGhSSjZtU2FCRkpWRm01bnB6Y2JBaWdMSVZBS3dqaWRsQ0NVWEZXUFlqQ0ZGeDRTeTZUeV9yakxYV3c2LVhsOURGaHc2ZUt3b0E0NlA3MGJpag?oc=5",
-      "first_seen": "2026-12-21T17:30:52Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -2427,7 +2427,6 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
-    "CHITOSE article https://chitose-bio.com/jp/news/12591/: HTTPError: HTTP Error 500: Internal Server Error",
     "Chemical Daily https://chemicaldaily.com/archives/899144: HTTPError: HTTP Error 403: Forbidden"
   ]
 }
