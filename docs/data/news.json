@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T00:00:47Z",
-  "updated_at_jst": "2026/12/30 09:00 JST",
+  "updated_at": "2026-12-30T00:31:02Z",
+  "updated_at_jst": "2026/12/30 09:31 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 107,
+  "article_count": 108,
   "source_count": 12,
   "tracked_sources": [
     {
@@ -314,7 +314,7 @@
     }
   ],
   "source_counts": {
-    "chitose": 2,
+    "chitose": 3,
     "x": 88,
     "nikkei": 4,
     "newspicks": 1,
@@ -351,11 +351,25 @@
   ],
   "category_counts": {
     "laboratory": 102,
-    "group": 105,
+    "group": 106,
     "projects": 14,
     "funding": 92
   },
   "items": [
+    {
+      "id": "8b93b22a48109fa42bd8",
+      "title": "ショッピングカート",
+      "source": "CHITOSE GROUP",
+      "source_id": "chitose",
+      "source_group": "公式発表",
+      "published_at": "2026-12-29T22:04:45Z",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE52YkkwZTF6Q2RyZExacS1xTWFYZm5Ta0tkczY5SlQwVXpEN0pCX3FXXzRUUWpna2p0LXRtTWM1VHVaclZndkhUSzdhck1oaXdDaUxOeE44SUc?oc=5",
+      "first_seen": "2026-12-30T00:31:02Z",
+      "focus": [],
+      "category_ids": [
+        "group"
+      ]
+    },
     {
       "id": "5224a4794f35cfed1c0e",
       "title": "一部報道について(続報、2026年12月28日時点)",
