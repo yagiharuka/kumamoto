@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T13:00:49Z",
-  "updated_at_jst": "2026/12/30 22:00 JST",
+  "updated_at": "2026-12-30T13:30:48Z",
+  "updated_at_jst": "2026/12/30 22:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 109,
@@ -664,8 +664,8 @@
       "source": "Yahoo!ニュース",
       "source_id": "yahoo",
       "source_group": "ニュース配信",
-      "published_at": "2026-12-22T05:43:14Z",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNb3ZRd296aUtIbmp3cUVRMnJmTnRrQXJ1TkJXQjFiN09MU3pLSUpoZWQyMy12djZmWUpkR2d4VGlFZWtGdlRJQTRaSWRtOUxBZjNjMXpPcEZ0RGNoSmo3amhTOHBDbHgwRUp5YWkzdzk3dVp0a0o0Y2pfb1FsRVFEVDVWWDF6VzFDcWFOaUJ3?oc=5",
+      "published_at": "2026-12-22T04:30:02Z",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxObDdxbjhqWnJZX1ZnUThqLWM4cnBlblNzQ0V4V2ZwaW1BWm5xWnZYWWQ1dmFPQTl0YUdpcl8wOHJLbGRkN2p0UEdsbWJHSkR0TXVLSC11QW1qbjN2aWtpbzc3bGhfOTVhelZCQmpYMlNDMHJ1MTBMMklhanBkdXFCeDFHd1V4R3lj?oc=5",
       "first_seen": "2026-12-22T05:00:48Z",
       "focus": [
         "研究開発",
@@ -988,6 +988,25 @@
       ]
     },
     {
+      "id": "7e08d34d2f3515b54b77",
+      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て:日本経済新聞 https://t.co/0IOWsPneyS",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T20:38:59Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11akhyR1dNcklXaWVWT2VfTWNPM0ptTGotU25KazVIX3dNeV83cDBZSTNUTkNJTVFnaEl6VHl0cGxuZjAyVWVhWEhTb20tTHpmNUhjRS05U01EX1hjY0xvNA?oc=5",
+      "first_seen": "2026-12-22T05:00:48Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "2dc770bc59d67cdd957f",
       "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て - 日本経済新聞 https://t.co/6vtMpB30NI",
       "source": "X",
@@ -1189,25 +1208,6 @@
       "published_at": "2026-12-21T08:00:00Z",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsYlQ1eV96NnR0elRvRXltT2FkZWhFX1hyZFpCT3EwT1hLb2wwWEcyLXBoRXhnWkFWdDktVlBuYVpwaElmX1g3QmdkQ0Z2WEZsWXJmbzJMSE4tMFB6Q29mT2xMNVU5QzZUSzdkNHJSRTdaZkppNzBSUkEtc2JaYUU?oc=5",
       "first_seen": "2026-12-19T16:00:46Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
-      "id": "7e08d34d2f3515b54b77",
-      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て:日本経済新聞 https://t.co/0IOWsPneyS",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-21T08:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11akhyR1dNcklXaWVWT2VfTWNPM0ptTGotU25KazVIX3dNeV83cDBZSTNUTkNJTVFnaEl6VHl0cGxuZjAyVWVhWEhTb20tTHpmNUhjRS05U01EX1hjY0xvNA?oc=5",
-      "first_seen": "2026-12-22T05:00:48Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -1758,25 +1758,6 @@
       ]
     },
     {
-      "id": "13fb6a1056b5fc904a1b",
-      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) https://t.co/rWN844c5wv",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-20T16:50:48Z",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5sOVVsYlhjdUg5eUIxWlhjSFpVQ1ZGSmlRYjlGYzZtZ2FEZG95ZEpZQXMzYUp2UmpLakM0ZTZqcXBNV3VxN1ZaSmdWd2dGd0NneWtEdTlZbENSYmJXazJTQk1rTjFSUms?oc=5",
-      "first_seen": "2026-12-21T01:30:45Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
       "id": "749504f7d5b86086335e",
       "title": "微細藻類の研究が問題なのではなくて、ちとせ研究所が不正してたってことですよね。 NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/0SubG8Ovpe",
       "source": "X",
@@ -1881,6 +1862,25 @@
         "研究開発"
       ],
       "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "13fb6a1056b5fc904a1b",
+      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) https://t.co/rWN844c5wv",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5sOVVsYlhjdUg5eUIxWlhjSFpVQ1ZGSmlRYjlGYzZtZ2FEZG95ZEpZQXMzYUp2UmpLakM0ZTZqcXBNV3VxN1ZaSmdWd2dGd0NneWtEdTlZbENSYmJXazJTQk1rTjFSUms?oc=5",
+      "first_seen": "2026-12-21T01:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
         "group",
         "laboratory"
       ]
@@ -2427,6 +2427,7 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
+    "Nikkei Asia direct: CollectionError: RSS fetch failed (TimeoutError): The read operation timed out",
     "Chemical Daily https://chemicaldaily.com/archives/899144: HTTPError: HTTP Error 403: Forbidden"
   ]
 }
