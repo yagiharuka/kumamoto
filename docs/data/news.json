@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T19:30:50Z",
-  "updated_at_jst": "2026/12/31 04:30 JST",
+  "updated_at": "2026-12-30T20:00:49Z",
+  "updated_at_jst": "2026/12/31 05:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 109,
@@ -1758,6 +1758,25 @@
       ]
     },
     {
+      "id": "13fb6a1056b5fc904a1b",
+      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) https://t.co/rWN844c5wv",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T16:50:48Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5sOVVsYlhjdUg5eUIxWlhjSFpVQ1ZGSmlRYjlGYzZtZ2FEZG95ZEpZQXMzYUp2UmpLakM0ZTZqcXBNV3VxN1ZaSmdWd2dGd0NneWtEdTlZbENSYmJXazJTQk1rTjFSUms?oc=5",
+      "first_seen": "2026-12-21T01:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "749504f7d5b86086335e",
       "title": "微細藻類の研究が問題なのではなくて、ちとせ研究所が不正してたってことですよね。 NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/0SubG8Ovpe",
       "source": "X",
@@ -1862,25 +1881,6 @@
         "研究開発"
       ],
       "category_ids": [
-        "group",
-        "laboratory"
-      ]
-    },
-    {
-      "id": "13fb6a1056b5fc904a1b",
-      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) https://t.co/rWN844c5wv",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-20T08:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5sOVVsYlhjdUg5eUIxWlhjSFpVQ1ZGSmlRYjlGYzZtZ2FEZG95ZEpZQXMzYUp2UmpLakM0ZTZqcXBNV3VxN1ZaSmdWd2dGd0NneWtEdTlZbENSYmJXazJTQk1rTjFSUms?oc=5",
-      "first_seen": "2026-12-21T01:30:45Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
         "group",
         "laboratory"
       ]
