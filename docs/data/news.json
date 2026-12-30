@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T05:30:55Z",
-  "updated_at_jst": "2026/12/30 14:30 JST",
+  "updated_at": "2026-12-30T06:00:48Z",
+  "updated_at_jst": "2026/12/30 15:00 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 108,
@@ -896,25 +896,6 @@
       ]
     },
     {
-      "id": "57c27f3823e18d04bdb4",
-      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て - 日本経済新聞 https://t.co/kcFk2ltNyr",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-21T22:48:16Z",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5uNEtRdVpkX21QOURRNDNKZzFidER0NmhUSGQ4MXdpU0JqbTBTUmU0X2VmaG03S0NKRy1kME92aEd0eEFwbzlpS0FINS1HVTl6OXVjUWpSWHMydnZJTmc?oc=5",
-      "first_seen": "2026-12-22T12:03:33Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
       "id": "bace539db89c2dfa1580",
       "title": "NEDOがちとせ研究所の指名停止措置と民事再生手続き開始を申し立て、工事完了の虚偽報告などを受け",
       "source": "日経バイオテクONLINE",
@@ -1191,6 +1172,25 @@
       "published_at": "2026-12-21T08:00:00Z",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84TFB2U0RaXzJPOExha1V6QzFkYUZvb3RyU2tTel9YVk04Zk1IVEJoRm5nMnBsWVF0MHVYSF96bGV0YVFZdURDVGc4eUFwWnRLOGFYMGhWZmxuVk5UQ0JveWRUNDVWSU1tUjMwZg?oc=5",
       "first_seen": "2026-12-21T00:30:56Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "57c27f3823e18d04bdb4",
+      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て - 日本経済新聞 https://t.co/kcFk2ltNyr",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5uNEtRdVpkX21QOURRNDNKZzFidER0NmhUSGQ4MXdpU0JqbTBTUmU0X2VmaG03S0NKRy1kME92aEd0eEFwbzlpS0FINS1HVTl6OXVjUWpSWHMydnZJTmc?oc=5",
+      "first_seen": "2026-12-22T12:03:33Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
@@ -1741,25 +1741,6 @@
       ]
     },
     {
-      "id": "13fb6a1056b5fc904a1b",
-      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) https://t.co/rWN844c5wv",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-20T16:50:48Z",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5sOVVsYlhjdUg5eUIxWlhjSFpVQ1ZGSmlRYjlGYzZtZ2FEZG95ZEpZQXMzYUp2UmpLakM0ZTZqcXBNV3VxN1ZaSmdWd2dGd0NneWtEdTlZbENSYmJXazJTQk1rTjFSUms?oc=5",
-      "first_seen": "2026-12-21T01:30:45Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
       "id": "749504f7d5b86086335e",
       "title": "微細藻類の研究が問題なのではなくて、ちとせ研究所が不正してたってことですよね。 NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) #Yahooニュース https://t.co/0SubG8Ovpe",
       "source": "X",
@@ -1864,6 +1845,25 @@
         "研究開発"
       ],
       "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "13fb6a1056b5fc904a1b",
+      "title": "NEDOが、ちとせ研究所に対し民事再生法の適用を申し立てたことを公表(帝国データバンク) https://t.co/rWN844c5wv",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-20T08:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5sOVVsYlhjdUg5eUIxWlhjSFpVQ1ZGSmlRYjlGYzZtZ2FEZG95ZEpZQXMzYUp2UmpLakM0ZTZqcXBNV3VxN1ZaSmdWd2dGd0NneWtEdTlZbENSYmJXazJTQk1rTjFSUms?oc=5",
+      "first_seen": "2026-12-21T01:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
         "group",
         "laboratory"
       ]
@@ -2408,28 +2408,8 @@
       ]
     }
   ],
-  "collection_status": "degraded",
+  "collection_status": "partial",
   "collection_warnings": [
-    "all primary RSS queries failed for ちとせグループ",
-    "site:chitose-bio.com/jp/news/ after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "\"ちとせグループ\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "\"CHITOSE GROUP\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 429: Too Many Requests; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "ちとせ バイオ 企業 after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "(\"チトセグループ\" OR \"CHITOSE BIO EVOLUTION\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "all primary RSS queries failed for ちとせ研究所",
-    "\"ちとせ研究所\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "\"株式会社ちとせ研究所\" after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "(\"チトセ研究所\" OR \"CHITOSE LABORATORY\") after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "all primary RSS queries failed for 事業・プロジェクト",
-    "ちとせ (MATSURI OR 微細藻類 OR バイオものづくり) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "CHITOSE (MATSURI OR algae OR bioeconomy) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "all primary RSS queries failed for 公的資金・不正受給",
-    "\"ちとせ研究所\" (不正受給 OR 補助金 OR 交付取消 OR 返還) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "ちとせ (不正受給 OR 補助金返還 OR 交付取消 OR 公的資金) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "\"CHITOSE GROUP\" (fraud OR subsidy OR repayment) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "NEDO (\"89億円\" OR \"８９億円\") (民事再生 OR 返還 OR 虚偽) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 400 (upstream status unconfirmed)",
-    "NEDO (民事再生 OR 監督命令 OR 調査命令) (バイオ OR ちとせ OR チトセ) after:2026-12-18: CollectionError: RSS fetch failed (HTTPError): HTTP Error 503: Service Unavailable; Cloudflare RSS relay also failed: Relay HTTP 502 (upstream status unconfirmed)",
-    "Google News RSS unavailable; direct publishers only",
     "Chemical Daily https://chemicaldaily.com/archives/899144: HTTPError: HTTP Error 403: Forbidden"
   ]
 }
