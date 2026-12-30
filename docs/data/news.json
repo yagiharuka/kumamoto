@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T06:00:48Z",
-  "updated_at_jst": "2026/12/30 15:00 JST",
+  "updated_at": "2026-12-30T06:30:46Z",
+  "updated_at_jst": "2026/12/30 15:30 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
-  "article_count": 108,
+  "article_count": 109,
   "source_count": 12,
   "tracked_sources": [
     {
@@ -314,8 +314,8 @@
     }
   ],
   "source_counts": {
+    "x": 89,
     "chitose": 3,
-    "x": 88,
     "nikkei": 4,
     "newspicks": 1,
     "yahoo": 4,
@@ -350,12 +350,29 @@
     }
   ],
   "category_counts": {
-    "laboratory": 102,
-    "group": 106,
+    "laboratory": 103,
+    "group": 107,
     "projects": 14,
     "funding": 92
   },
   "items": [
+    {
+      "id": "691ea39a7d01f9d892e8",
+      "title": "「合成生物学・バイオ」がさも現首相によりクローズアップされたかのように言ってるけど そんな事はなく以前から資金つぎ込まれてますよね。 それこそ昔はグリーンイノベーションだったりバイオリファイナリーだったり。 ちとせ研究所なんて、ユニコーンなんて持ち上げられるほど知名",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-30T05:00:42Z",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1SQXZfS2ptWk56T3VwWC1GUTAtWDRjTGFFUWUtNDJkQlRIR0VwdVo0cnB1X2pzeTZxSHhiNzh5aUtEWGV3dHVDUURUOC16X1dSNGlCSFVpNmtYWDg?oc=5",
+      "first_seen": "2026-12-30T06:30:46Z",
+      "focus": [
+        "研究開発"
+      ],
+      "category_ids": [
+        "group",
+        "laboratory"
+      ]
+    },
     {
       "id": "8b93b22a48109fa42bd8",
       "title": "ショッピングカート",
