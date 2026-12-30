@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:54:40Z",
-  "updated_at_jst": "2026/12/30 16:54 JST",
+  "updated_at": "2026-12-30T08:01:08Z",
+  "updated_at_jst": "2026/12/30 17:01 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 109,
@@ -2427,6 +2427,7 @@
   ],
   "collection_status": "partial",
   "collection_warnings": [
+    "CHITOSE article https://chitose-bio.com/jp/news/12591/: HTTPError: HTTP Error 500: Internal Server Error",
     "Chemical Daily https://chemicaldaily.com/archives/899144: HTTPError: HTTP Error 403: Forbidden"
   ]
 }
