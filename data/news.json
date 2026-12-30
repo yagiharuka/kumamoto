@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T10:30:48Z",
-  "updated_at_jst": "2026/12/30 19:30 JST",
+  "updated_at": "2026-12-30T11:01:02Z",
+  "updated_at_jst": "2026/12/30 20:01 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 109,
@@ -988,6 +988,25 @@
       ]
     },
     {
+      "id": "7e08d34d2f3515b54b77",
+      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て:日本経済新聞 https://t.co/0IOWsPneyS",
+      "source": "X",
+      "source_id": "x",
+      "source_group": "SNS",
+      "published_at": "2026-12-21T20:38:59Z",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11akhyR1dNcklXaWVWT2VfTWNPM0ptTGotU25KazVIX3dNeV83cDBZSTNUTkNJTVFnaEl6VHl0cGxuZjAyVWVhWEhTb20tTHpmNUhjRS05U01EX1hjY0xvNA?oc=5",
+      "first_seen": "2026-12-22T05:00:48Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "2dc770bc59d67cdd957f",
       "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て - 日本経済新聞 https://t.co/6vtMpB30NI",
       "source": "X",
@@ -1170,25 +1189,6 @@
       "published_at": "2026-12-21T08:00:00Z",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84TFB2U0RaXzJPOExha1V6QzFkYUZvb3RyU2tTel9YVk04Zk1IVEJoRm5nMnBsWVF0MHVYSF96bGV0YVFZdURDVGc4eUFwWnRLOGFYMGhWZmxuVk5UQ0JveWRUNDVWSU1tUjMwZg?oc=5",
       "first_seen": "2026-12-21T00:30:56Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
-      "id": "7e08d34d2f3515b54b77",
-      "title": "バイオ新興、量産に壁 ちとせ研究所にNEDOが民事再生申し立て:日本経済新聞 https://t.co/0IOWsPneyS",
-      "source": "X",
-      "source_id": "x",
-      "source_group": "SNS",
-      "published_at": "2026-12-21T08:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11akhyR1dNcklXaWVWT2VfTWNPM0ptTGotU25KazVIX3dNeV83cDBZSTNUTkNJTVFnaEl6VHl0cGxuZjAyVWVhWEhTb20tTHpmNUhjRS05U01EX1hjY0xvNA?oc=5",
-      "first_seen": "2026-12-22T05:00:48Z",
       "focus": [
         "研究開発",
         "措置・再生手続"
