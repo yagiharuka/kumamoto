@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T03:00:48Z",
-  "updated_at_jst": "2026/12/31 12:00 JST",
+  "updated_at": "2026-12-31T03:31:04Z",
+  "updated_at_jst": "2026/12/31 12:31 JST",
   "query": "ちとせ研究所・ちとせグループ（CHITOSE GROUP）",
   "cadence_minutes": 30,
   "article_count": 109,
@@ -1181,25 +1181,6 @@
       ]
     },
     {
-      "id": "d5146656157a5fddabf6",
-      "title": "バイオ関連受託研究ほかの(株)ちとせ研究所(神奈川)債権者から民事再生法を申し立てられる(東京商工リサーチ)",
-      "source": "Yahoo!ニュース",
-      "source_id": "yahoo",
-      "source_group": "ニュース配信",
-      "published_at": "2026-12-21T08:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE80aGJIQ1hFckZabHpGYkQyWlBDaXp5eThxTXNMRXVTTm1YUDdkdHB0b3phSlEyZGc2Nmc0Q1E0UlR4UFpxQkR3TlVLNlZjenNKd0ZodkZBZXdZUDhtU0puTEhVSTB3ajY3eGpMVG9xVjZqX3Y0aS04eEM0dXJ0aWs?oc=5",
-      "first_seen": "2026-12-21T02:30:45Z",
-      "focus": [
-        "研究開発",
-        "措置・再生手続"
-      ],
-      "category_ids": [
-        "funding",
-        "group",
-        "laboratory"
-      ]
-    },
-    {
       "id": "78a4dd15a6814dd62ce7",
       "title": "バイオ系スタートアップのちとせ研究所が、NEDOから民事再生法の適用を申し立てられる(帝国データバンク)",
       "source": "Yahoo!ニュース",
@@ -1216,20 +1197,6 @@
         "funding",
         "group",
         "laboratory"
-      ]
-    },
-    {
-      "id": "6a34c3a209df92b49a8d",
-      "title": "ちとせよしの、アイドルグループ卒業後も精力的な活動に意欲「違う忙しさを見つけたい」(WEBザテレビジョン)",
-      "source": "Yahoo!ニュース",
-      "source_id": "yahoo",
-      "source_group": "ニュース配信",
-      "published_at": "2026-12-21T08:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5VUV96cXVVUjd3NlZaNVhDQVNVNmhaMXdrVUdMOF9aQW9PY05LQmctV3NURVhsWkJuZlRsT3F2ODVWOUpmazN5RUlvWUhELWx2MHdJMkgzSlRfSC1sZjlQQi01U0MzWVlxTG9mWmdEN1BGRXpuZ3dPZnRkMWQ2Zjg?oc=5",
-      "first_seen": "2026-12-22T08:54:10Z",
-      "focus": [],
-      "category_ids": [
-        "group"
       ]
     },
     {
@@ -1510,6 +1477,25 @@
       ]
     },
     {
+      "id": "d5146656157a5fddabf6",
+      "title": "バイオ関連受託研究ほかの(株)ちとせ研究所(神奈川)債権者から民事再生法を申し立てられる(東京商工リサーチ)",
+      "source": "Yahoo!ニュース",
+      "source_id": "yahoo",
+      "source_group": "ニュース配信",
+      "published_at": "2026-12-21T02:05:00Z",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE80aGJIQ1hFckZabHpGYkQyWlBDaXp5eThxTXNMRXVTTm1YUDdkdHB0b3phSlEyZGc2Nmc0Q1E0UlR4UFpxQkR3TlVLNlZjenNKd0ZodkZBZXdZUDhtU0puTEhVSTB3ajY3eGpMVG9xVjZqX3Y0aS04eEM0dXJ0aWs?oc=5",
+      "first_seen": "2026-12-21T02:30:45Z",
+      "focus": [
+        "研究開発",
+        "措置・再生手続"
+      ],
+      "category_ids": [
+        "funding",
+        "group",
+        "laboratory"
+      ]
+    },
+    {
       "id": "65a63d10c9dd84c54029",
       "title": "バイオ関連受託研究ほかの(株)ちとせ研究所(神奈川)債権者から民事再生法を申し立てられる (2026年12月21日掲載)",
       "source": "ライブドアニュース",
@@ -1735,6 +1721,20 @@
         "funding",
         "group",
         "laboratory"
+      ]
+    },
+    {
+      "id": "6a34c3a209df92b49a8d",
+      "title": "ちとせよしの、アイドルグループ卒業後も精力的な活動に意欲「違う忙しさを見つけたい」(WEBザテレビジョン)",
+      "source": "Yahoo!ニュース",
+      "source_id": "yahoo",
+      "source_group": "ニュース配信",
+      "published_at": "2026-12-20T22:35:00Z",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5VUV96cXVVUjd3NlZaNVhDQVNVNmhaMXdrVUdMOF9aQW9PY05LQmctV3NURVhsWkJuZlRsT3F2ODVWOUpmazN5RUlvWUhELWx2MHdJMkgzSlRfSC1sZjlQQi01U0MzWVlxTG9mWmdEN1BGRXpuZ3dPZnRkMWQ2Zjg?oc=5",
+      "first_seen": "2026-12-22T08:54:10Z",
+      "focus": [],
+      "category_ids": [
+        "group"
       ]
     },
     {
